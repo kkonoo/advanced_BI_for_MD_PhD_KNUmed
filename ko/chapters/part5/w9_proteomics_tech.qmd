@@ -1,5 +1,5 @@
 ---
-title: "W9. 단백체학 — 단백질을 실제로 측정하는 방법"
+title: "W9. 단백체학 측정 기술"
 author: "Eunji Ha"
 date: last-modified
 format: html

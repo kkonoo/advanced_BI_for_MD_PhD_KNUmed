@@ -1,5 +1,5 @@
 ---
-title: "W7. 공간전사체학 — 기초"
+title: "W7. 공간전사체학 기초"
 author: "Eunji Ha"
 date: last-modified
 format: html

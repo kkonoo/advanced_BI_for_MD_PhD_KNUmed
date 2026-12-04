@@ -1,5 +1,5 @@
 ---
-title: "W7. Spatial Transcriptomics — The Basics"
+title: "W7. Spatial Transcriptomics Basics"
 author: "Eunji Ha"
 date: last-modified
 format: html

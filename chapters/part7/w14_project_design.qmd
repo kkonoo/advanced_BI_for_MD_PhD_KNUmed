@@ -1,5 +1,5 @@
 ---
-title: "W14. Designing Your Own Project"
+title: "W14. Individual Project Design"
 author: "Eunji Ha"
 date: last-modified
 format: html

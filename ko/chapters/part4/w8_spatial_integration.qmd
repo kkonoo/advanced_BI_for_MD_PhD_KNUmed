@@ -1,5 +1,5 @@
 ---
-title: "W8. deconvolution과 공간 integration"
+title: "W8. Deconvolution과 공간 통합"
 author: "Eunji Ha"
 date: last-modified
 format: html

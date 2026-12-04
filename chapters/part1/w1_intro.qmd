@@ -307,7 +307,7 @@ BiocManager::install(c("DESeq2", "SingleR", "celldex"))
 
 ## 4) Preparing for W2 {#w1-s5-4}
 
-**W2: R scripts, AI-assisted coding, and work that survives review.** Bring a script you have actually written, however messy. We will make it reproducible together.
+**W2: R scripts, AI-assisted coding and reproducibility.** Bring a script you have actually written, however messy. We will make it reproducible together.
 
 ------------------------------------------------------------------------
 

@@ -1,5 +1,5 @@
 ---
-title: "W5. Single-cell RNA-seq — Technology, QC, Clustering"
+title: "W5. Single-cell RNA-seq: Technology, QC, Clustering"
 author: "Eunji Ha"
 date: last-modified
 format: html

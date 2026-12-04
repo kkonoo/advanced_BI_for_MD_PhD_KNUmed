@@ -1,5 +1,5 @@
 ---
-title: "W4. 다유전자 위험 점수(PRS)"
+title: "W4. 다유전자 위험 점수 (Polygenic Risk Score, PRS)"
 author: "Eunji Ha"
 date: last-modified
 format: html

@@ -9,14 +9,14 @@ editor: visual
 categories: [의학연구, 생물정보학, R, 오믹스]
 ---
 
-## 이 수업의 목표
+## 수업 소개
 
 지난 학기에는 조직에서 카운트 데이터를 얻고 순위가 매겨진 유전자 목록을 만드는 법을 배웠습니다. 꼭 필요한 역량입니다.
 
 이번 수업은 그다음 단계인 **오믹스 결과가 잘못되었는지 판단하는 능력**을 다룹니다.
 
 ::: {.callout-note collapse="true"}
-## 두 가지 깊이와 이 수업이 가르치는 것
+## 실행의 깊이와 판단의 깊이
 
 **실행의 깊이(execution depth)** — doublet detector를 조정하고, LD reference panel을 구축하며, spot deconvolution을 구현하는 일입니다. 전업으로 해야 하는 일이고, 생물정보학자의 역할입니다.
 
@@ -28,7 +28,7 @@ categories: [의학연구, 생물정보학, R, 오믹스]
 ✅ 대신 자기 이름이 들어갈 분석을 스스로 평가할 수 있게 하겠다고 약속합니다.
 :::
 
-## 12월에 할 수 있어야 하는 것
+## 학기 목표
 
 -   ✅ Methods section을 읽고, 말없이 생략된 내용까지 포함해 **실제로 무엇을 했는지** 말할 수 있다
 -   ✅ 새 데이터를 만들기 위한 연구비를 신청하기 전에 공개 데이터가 이미 질문에 답하는지 확인할 수 있다
@@ -40,7 +40,7 @@ categories: [의학연구, 생물정보학, R, 오믹스]
 
 | 모듈 | 주차 | 내용 | 주요 도구 |
 |-----------------|--------|--------------------------|------------------|
-| **시작** | [W1](chapters/part1/w1_intro.qmd) | 복습, 로드맵, 데이터가 생기기 전의 연구 설계 | R, Bioconductor |
+| **시작** | [W1](chapters/part1/w1_intro.qmd) | 복습, 로드맵, 연구 설계 | R, Bioconductor |
 |  | [W2](chapters/part1/w2_scripts_ai.qmd) | R 스크립트, AI 보조 코딩, 재현성 | Quarto, git |
 | **임상유전체학** | [W3](chapters/part2/w3_gwas.qmd) | GWAS와 post-GWAS | GWAS Catalog, Open Targets |
 |  | [W4](chapters/part2/w4_prs.qmd) | 다유전자 위험 점수와 임상 적용 | PGS Catalog, PRSice-2 |
@@ -48,12 +48,12 @@ categories: [의학연구, 생물정보학, R, 오믹스]
 |  | [W6](chapters/part3/w6_scrna_dynamics.qmd) | 통합, Trajectory, 유전자 조절, 세포 간 소통 | Harmony, Monocle3, SCENIC / decoupleR, CellChat |
 | **공간오믹스** | [W7](chapters/part4/w7_spatial_basics.qmd) | Spatial transcriptomics의 기초 | Seurat, Squidpy |
 |  | [W8](chapters/part4/w8_spatial_integration.qmd) | Deconvolution과 공간 통합 | RCTD, cell2location, CARD |
-| **단백체학** | [W9](chapters/part5/w9_proteomics_tech.qmd) | 단백질을 실제로 측정하는 방법 | MS, Olink, SomaScan |
+| **단백체학** | [W9](chapters/part5/w9_proteomics_tech.qmd) | 단백체학 측정 기술 | MS, Olink, SomaScan |
 |  | [W10](chapters/part5/w10_clinical_proteomics.qmd) | 임상 단백체학과 바이오마커 | limma, MSstats |
 | **통합 분석** | [W11](chapters/part6/w11_multiomics.qmd) | Multi-omics integration | MOFA+, mixOmics |
 |  | [W12](chapters/part6/w12_network_drug.qmd) | Network analysis와 drug target | STRING, igraph, Open Targets |
 | **종합 프로젝트** | [W13](chapters/part7/w13_visualization.qmd) | 해석과 시각화 | ggplot2, clusterProfiler |
-|  | [W14](chapters/part7/w14_project_design.qmd) | 나만의 프로젝트 설계 | — |
+|  | [W14](chapters/part7/w14_project_design.qmd) | 개인 프로젝트 설계 | — |
 
 W1–W14의 한국어 페이지가 모두 연결되었습니다.
 

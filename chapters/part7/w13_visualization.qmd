@@ -390,7 +390,7 @@ plt.show()
 
 ## 5) Preparing for W14 {#w13-s4-5}
 
-**[W14: your own project](w14_project_design.qmd).** Bring a one-sentence research question and a note of what data you could realistically get hold of. Bring your order cards from hands-on 1) too, if you have them.
+**[W14: individual project design](w14_project_design.qmd).** Bring a one-sentence research question and a note of what data you could realistically get hold of. Bring your order cards from hands-on 1) too, if you have them.
 
 ------------------------------------------------------------------------
 

@@ -1,5 +1,5 @@
 ---
-title: "W14. 나만의 프로젝트 설계"
+title: "W14. 개인 프로젝트 설계"
 author: "Eunji Ha"
 date: last-modified
 format: html
