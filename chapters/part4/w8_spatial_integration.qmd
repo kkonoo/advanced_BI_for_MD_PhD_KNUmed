@@ -31,9 +31,9 @@ By the end of this chapter you should be able to:
 
 ------------------------------------------------------------------------
 
-# 1. Deconvolution 🧩 {#w8-s1}
+# 1. Deconvolution {#w8-s1}
 
-## 1) The problem, restated {#w8-s1-1}
+## 1) How deconvolution works {#w8-s1-1}
 
 From 🔗 [W7 §3](w7_spatial_basics.qmd#w7-s3): a Visium spot is a **mixture**. Deconvolution asks what mixture of cell types best explains the observed profile, using single-cell data as the reference for what each cell type looks like.
 
@@ -49,10 +49,10 @@ From 🔗 [W7 §3](w7_spatial_basics.qmd#w7-s3): a Visium spot is a **mixture**.
 
 💡 Method choice matters less than reference choice. Benchmarks separate these methods by modest margins; a wrong reference changes the answer entirely.
 
-## 2) ⚠️ Reference bias {#w8-s1-2}
+## 2) Reference bias {#w8-s1-2}
 
 ::: {.callout-important collapse="true"}
-## The failure mode with no error message
+## Cell types missing from the reference
 
 Deconvolution returns proportions that **sum to one over the cell types you supplied**. It has no way to report "there is something here I have never seen".
 
@@ -67,14 +67,14 @@ Deconvolution returns proportions that **sum to one over the cell types you supp
 -   Ask whether a rare-but-important population is in the reference at all
 :::
 
-## 3) What proportions can and cannot tell you {#w8-s1-3}
+## 3) Interpreting estimated proportions {#w8-s1-3}
 
 -   ✅ "This region is enriched for macrophage signal relative to that region": solid
 -   ✅ "Macrophage proportion correlates with distance from the invasion front": solid, and interesting
 -   ⚠️ "This spot contains 2.3 macrophages": only cell2location-style methods attempt absolute numbers, and with wide uncertainty
 -   ❌ "These particular macrophages express gene X": you cannot get cell-type-specific expression out of a mixture without much stronger assumptions
 
-## 4) Single-cell resolution: annotate, don't deconvolve {#w8-s1-4}
+## 4) Annotation on single-cell platforms {#w8-s1-4}
 
 ![](/assets/img/w8/cell_annotation.svg){fig-align="center"}
 
@@ -88,9 +88,9 @@ On Xenium, CosMx or Visium HD the unit is a segmented cell (🔗 [W7 §3.2](w7_s
 
 ------------------------------------------------------------------------
 
-# 2. From Cell Types to Niches 🏘️ {#w8-s2}
+# 2. Niche Analysis {#w8-s2}
 
-## 1) The question that spatial data is actually for {#w8-s2-1}
+## 1) What spatial data can address {#w8-s2-1}
 
 A per-spot cell-type map is useful, and it is still one location at a time. The step that uses the geometry is asking what each location is **surrounded by**.
 
@@ -102,10 +102,10 @@ A per-spot cell-type map is useful, and it is still one location at a time. The 
 
 💡 Notice what the left panel hides. T cells and macrophages are present almost everywhere and **dominate almost nowhere**, so a "dominant cell type" map erases them entirely. The immune biology is invisible until you look at composition rather than identity.
 
-## 2) ⚠️ Testing co-localisation honestly {#w8-s2-2}
+## 2) Co-localisation analysis {#w8-s2-2}
 
 ::: {.callout-warning collapse="true"}
-## Against which null?
+## Choosing the null model
 
 Co-localisation ("cell type A and cell type B co-occur more than expected") requires a definition of *expected*.
 
@@ -126,7 +126,7 @@ The reverse direction: take a cluster you found in scRNA-seq and ask where it si
 -   ✅ Genuinely useful for testing a specific hypothesis: *"the exhausted CD8 state we found: is it inside the tumour or at the margin?"*
 -   ⚠️ Circularity risk: if the mapping uses the same genes that defined the cluster, finding the cluster is not independent evidence
 
-## 4) ⚠️ Comparing niches between patients {#w8-s2-4}
+## 4) Comparing niches between patients {#w8-s2-4}
 
 ![One large section can produce a tiny p on its own, simply because it has so many spots/cells.](/assets/img/w8/patient_level.svg){fig-align="center"}
 
@@ -139,7 +139,7 @@ The reverse direction: take a cluster you found in scRNA-seq and ask where it si
 -   ⚠️ If a patient has several sections, average them or model the patient as a random effect. Never count them as extra patients
 -   ✅ Report the **effect size with an interval**, and show one dot per patient
 
-## 5) ⚠️ Ligand–receptor, now with distance {#w8-s2-5}
+## 5) Distance-aware ligand–receptor analysis {#w8-s2-5}
 
 ![Distance removes pairs that could never meet. It proves none of the rest.](/assets/img/w8/spatial_ccc.svg){fig-align="center"}
 
@@ -155,12 +155,12 @@ W6's cell–cell communication (🔗 [W6 §3.2](../part3/w6_scrna_dynamics.qmd#w
 
 ------------------------------------------------------------------------
 
-# 3. ⚠️ Where This Sits in the Evidence 🪜 {#w8-s3}
+# 3. Levels of Evidence {#w8-s3}
 
 ![](/assets/img/w8/evidence_ladder.svg){fig-align="center"}
 
 ::: {.callout-tip collapse="true"}
-## What spatial validation does and does not give you
+## Scope of spatial validation
 
 Spatial data moves a claim from **② hypothesis** to **③ consistent with**. That is a meaningful step up, but it is not proof.
 
@@ -173,7 +173,7 @@ Spatial data moves a claim from **② hypothesis** to **③ consistent with**. T
 
 ------------------------------------------------------------------------
 
-# 4. Designing a Spatial Study 📋 {#w8-s4}
+# 4. Designing a Spatial Study {#w8-s4}
 
 You now have enough to design one. The order matters.
 
@@ -197,7 +197,7 @@ You now have enough to design one. The order matters.
 
 ------------------------------------------------------------------------
 
-# 5. Hands-On 💻 {#w8-s5}
+# 5. Hands-On {#w8-s5}
 
 ## 1) Deconvolve, then check the reference {#w8-s5-1}
 
@@ -238,7 +238,7 @@ props = props.div(props.sum(axis=1), axis=0)            # per-spot proportions
 
 ⚠️ **Before believing any of it**, ask what a PBMC reference implies for a tissue section. Tissue-resident macrophages, fibroblasts and endothelium are not in it. Where did their signal go?
 
-## 2) ✅ The verification that should be reflexive {#w8-s5-2}
+## 2) Checking against marker genes {#w8-s5-2}
 
 ::: {.panel-tabset group="lang"}
 
@@ -302,7 +302,7 @@ sq.pl.spatial_scatter(sp, color="niche")
 
 :::
 
-## 4) ✅ Change one thing {#w8-s5-4}
+## 4) Changing one setting {#w8-s5-4}
 
 ::: {.panel-tabset group="lang"}
 
@@ -338,7 +338,7 @@ print("observed:", round(observed, 3), " null 95%:", np.round(np.quantile(null, 
 
 ⚠️ Then discuss: this permutation destroys **all** tissue structure, so it is the too-easy null from §2.2. What would a better one look like? (Hint: permute within anatomical region, or shift the whole label map rigidly.)
 
-## 5) Before next week {#w8-s5-5}
+## 5) Preparing for W9 {#w8-s5-5}
 
 **[W9 — proteomics](../part5/w9_proteomics_tech.qmd).** Everything so far measured RNA. Next we ask whether the protein was ever made, and find out how often the answer is no.
 

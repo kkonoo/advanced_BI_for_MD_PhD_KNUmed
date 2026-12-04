@@ -32,9 +32,9 @@ By the end of this chapter you should be able to:
 
 ------------------------------------------------------------------------
 
-# 1. What a PRS Is 🧬 {#w4-s1}
+# 1. PRS Basics {#w4-s1}
 
-## 1) One variant is useless. A million are not {#w4-s1-1}
+## 1) Summing variant effects {#w4-s1-1}
 
 From 🔗 [W3](w3_gwas.qmd): GWAS reports variants at *p* \< 5×10⁻⁸, each with an odds ratio of roughly **1.02–1.15**. No single one is worth acting on.
 
@@ -44,7 +44,7 @@ $$\text{PRS}_i = \sum_{j=1}^{M} \hat\beta_j \, G_{ij}$$
 
 💡 Individually they are noise; in aggregate they carry real signal. .. the omnigenic model (🔗 [W3 §1.3](w3_gwas.qmd#w3-s1-3)).
 
-## 2) What it actually changes {#w4-s1-2}
+## 2) What a PRS means {#w4-s1-2}
 
 A PRS does **not** tell you whether someone has a disease. It shifts a **pre-test probability**, the same thing a family history does, arrived at differently.
 
@@ -54,7 +54,7 @@ A PRS does **not** tell you whether someone has a disease. It shifts a **pre-tes
 | **Fixed** from birth, measured once | A monitoring biomarker |
 
 ::: {.callout-tip collapse="true"}
-## Can PRS Guide Clinical Decisions?
+## Clinical usefulness of PRS
 
 **High CAD PRS → ↑ CAD risk → ↑ absolute benefit from statin → ↓ Number Needed to Treat**\
 *Mega et al., Lancet 2015; Natarajan et al., Circulation 2017*
@@ -62,16 +62,16 @@ A PRS does **not** tell you whether someone has a disease. It shifts a **pre-tes
 
 ------------------------------------------------------------------------
 
-# 2. How a PRS Gets Built 🏗️ {#w4-s2}
+# 2. Building a PRS {#w4-s2}
 
 Things to check when you read PRS papers...
 
-## 1) ⚠️ Two datasets (GWAS & target samples) must be independent {#w4-s2-1}
+## 1) Separating GWAS and target data {#w4-s2-1}
 
 ![](/assets/img/w4/prs_construction.svg){fig-align="center"}
 
 ::: {.callout-important collapse="true"}
-## ⚠️Overfitting
+## Overfitting
 
 If any of the **target** individuals also contributed to the **base** GWAS, the score has partly memorised their disease status. Performance is inflated, sometimes dramatically.
 
@@ -88,7 +88,7 @@ If any of the **target** individuals also contributed to the **base** GWAS, the 
 | **PRS-CSx** | Continuous shrinkage across **multiple ancestries** at once | The one that matters for non-European cohorts |
 
 ::: {.callout-note collapse="true"}
-## Does the method choice change your reading?
+## Differences between methods
 
 Mostly no. Differences between modern methods are much smaller than the differences that follow from ancestry and cohort
 
@@ -100,11 +100,11 @@ Two exceptions worth flagging:
 
 ------------------------------------------------------------------------
 
-# 3. ⚠️ Reading a PRS Paper 🔍 {#w4-s3}
+# 3. Reading a PRS Paper {#w4-s3}
 
 ![](/assets/img/w4/discrimination_vs_calibration.svg){fig-align="center"}
 
-## 1) Incremental value, not the PRS alone {#w4-s3-1}
+## 1) Incremental value over existing risk factors {#w4-s3-1}
 
 A PRS **alone** reaching AUC 0.64 sounds respectable. Age and sex alone reach about that for many diseases.
 
@@ -123,7 +123,7 @@ Model B (clinical + PRS)
 
 💡 ΔAUC of 0.01–0.03 is typical for a good PRS. In a biobank of 400,000 that is comfortably significant, and for one patient it is often negligible.
 
-## 2) Calibration: the metric nobody shows {#w4-s3-2}
+## 2) Calibration {#w4-s3-2}
 
 **Discrimination** asks: does the model rank people correctly? \
 **Calibration** asks: are the predicted probabilities *right*? (prob = PRS + clinical data...)
@@ -131,7 +131,7 @@ Model B (clinical + PRS)
 Of the people told "10% risk over 10 years", do about 10% develop the disease?
 
 ::: {.callout-warning collapse="true"}
-## Good discrimination with terrible calibration is easy
+## Discrimination vs. calibration
 
 Look at the right-hand panel above. Both lines rank patients identically. One of them tells patients a number that is twice the truth.
 
@@ -142,7 +142,7 @@ Look at the right-hand panel above. Both lines rank patients identically. One of
 If a paper reports AUC and no calibration plot, the absolute risks it quotes are not trustworthy.
 :::
 
-## 3) The framing decides what the patient hears {#w4-s3-3}
+## 3) Framing risk {#w4-s3-3}
 
 | Framing | Example | ⚠️ Caveat |
 |-------------------|--------------------|---------------------------------|
@@ -150,7 +150,7 @@ If a paper reports AUC and no calibration plot, the absolute risks it quotes are
 | **Relative risk / OR** | "2.3× the population average" | 2.3 × a 0.4% baseline is still 0.9% |
 | **Absolute risk** ✅ | "18% over 10 years" | Needs incidence data for *your* population |
 
-## 4) ⚠️ Which deciles are being compared? {#w4-s3-4}
+## 4) How deciles are compared {#w4-s3-4}
 
 ![Nothing here is fabricated. All three numbers describe the same ten bars.](/assets/img/w4/decile_trick.svg){fig-align="center"}
 
@@ -158,15 +158,15 @@ If a paper reports AUC and no calibration plot, the absolute risks it quotes are
 
 💡 Also check whether risk rises **smoothly** across deciles or only in the extreme tail. A score that separates only the top 1% is a screening tool for very few people.
 
-## 5) Whose genomes built it? {#w4-s3-5}
+## 5) Ancestry of the development cohort {#w4-s3-5}
 
 Look for the **ancestry** of the **base** GWAS before anything else. §5 is entirely about why.
 
 ------------------------------------------------------------------------
 
-# 4. Is It Ready for the Clinic? 🏥 {#w4-s4}
+# 4. Clinical Use of PRS {#w4-s4}
 
-## 1) ACCE, not AUC {#w4-s4-1}
+## 1) The ACCE framework {#w4-s4-1}
 
 The standard framework for judging a genomic test:
 
@@ -177,7 +177,7 @@ The standard framework for judging a genomic test:
 
 💡 Most published PRSs clear the first two. The bottleneck is **utility** and **ELSI**, which is why PRS is not yet routine care despite twenty years of GWAS.
 
-## 2) What the trials actually show {#w4-s4-2}
+## 2) Evidence from trials {#w4-s4-2}
 
 | Trial | Setting | What it found / is testing |
 |-----------------|-------------------|------------------------------------|
@@ -187,7 +187,7 @@ The standard framework for judging a genomic test:
 | **eMERGE**, **Our Future Health** | 10 conditions / 5 M participants | Implementation at scale, not efficacy |
 
 ::: {.callout-note collapse="true"}
-## Read MI-GENES carefully
+## The MI-GENES trial
 
 The mechanism of benefit was **behavioural**: patients told they were high-risk took statins earlier and stayed on them.
 
@@ -196,13 +196,13 @@ That is a real clinical effect. But note what it implies: much of the demonstrat
 Keep this in mind when a paper claims PRS "reveals a new high-risk phenotype".
 :::
 
-## 3) Where PRS is already inside a clinical equation {#w4-s4-3}
+## 3) Clinical risk models that include PRS {#w4-s4-3}
 
 -   ✅ **Breast cancer, BOADICEA / CanRisk**: the one widely used equation combining PRS **with** family history, rare variants (BRCA1/2), and clinical factors. Lifetime risk of ER-positive disease ranges roughly **2% to 31%** between bottom and top centile
 -   ✅ **CHD, Pooled Cohort Equations**: PRS is close to orthogonal to the clinical factors, so it can be added log-additively
 -   ⚠️ **Everything else**: no validated absolute-risk equation. Absolute risk has to be reconstructed from population incidence, which is exactly where calibration problems enter
 
-## 4) The human barriers {#w4-s4-4}
+## 4) Barriers to implementation {#w4-s4-4}
 
 ::: {.callout-warning collapse="true"}
 -   ⚠️ **Patients hear genetics as destiny.** Risk is probabilistic and modifiable, and MI-GENES succeeded partly by framing it that way explicitly
@@ -212,9 +212,9 @@ Keep this in mind when a paper claims PRS "reveals a new high-risk phenotype".
 
 ------------------------------------------------------------------------
 
-# 5. ⚠️ Portability: The Korean Problem 🌏 {#w4-s5}
+# 5. Portability to Korean Patients {#w4-s5}
 
-## 1) PRS does not transfer across ancestries {#w4-s5-1}
+## 1) Performance across ancestries {#w4-s5-1}
 
 ![Nothing about the score changed. Only the patients did.](/assets/img/w4/portability.svg){fig-align="center"}
 
@@ -224,7 +224,7 @@ The reasons are structural, not fixable by collecting more of the same people:
 -   **LD patterns differ**: the tag SNP no longer tags the causal variant (🔗 [W3 §3.1](w3_gwas.qmd#w3-s3-1))
 -   **Effect sizes differ**: gene–environment and genetic-background interactions
 
-## 2) What to do instead {#w4-s5-2}
+## 2) Ways to improve portability {#w4-s5-2}
 
 -   ✅ Prefer an **ancestry-matched base GWAS**, Korean or East Asian
 -   ✅ Use **PRS-CSx** or multi-ancestry meta-analysis when a matched base is too small
@@ -233,7 +233,7 @@ The reasons are structural, not fixable by collecting more of the same people:
 
 ------------------------------------------------------------------------
 
-# 6. limitations of PRS 🚫 {#w4-s6}
+# 6. Limitations of PRS {#w4-s6}
 
 -   ❌ **Not a diagnosis**: a high PRS does not mean disease
 -   ❌ **Misses rare high-penetrance variants**: BRCA1/2, Lynch syndrome need dedicated testing
@@ -258,9 +258,9 @@ So the PRS is not useless here. It is **not sufficient on its own**, and the per
 
 ------------------------------------------------------------------------
 
-# 7. Hands-On 💻 {#w4-s7}
+# 7. Hands-On {#w4-s7}
 
-## 1) No code: read a real score in the PGS Catalog {#w4-s7-1}
+## 1) Reading a score in the PGS Catalog {#w4-s7-1}
 
 The **PGS Catalog** ([pgscatalog.org](https://www.pgscatalog.org)) is the public registry of published scores: weights, metadata, and evaluated performance.
 
@@ -272,7 +272,7 @@ Pick a disease relevant to your specialty, then answer:
 -   ④ Is calibration reported anywhere, or only discrimination?
 -   ⑤ Are there several scores for the same disease? Do they agree on which individuals are high-risk?
 
-## 2) Minimal code: turn a score into a clinical figure {#w4-s7-2}
+## 2) Visualising a PRS {#w4-s7-2}
 
 `prs_scores.tsv` : pre-computed score table (n=40k) + clinical info `IID`, `PRS`, `disease`, `age`, `sex`⚠️ Individual genotypes cannot be shared, so these data are simulated
 
@@ -397,7 +397,7 @@ plt.show()
 ✅ **Now change one thing:** re-run with `decile == 1` as the reference and compare the top bar. That difference is the one you will meet in abstracts.
 
 ::: {.callout-tip collapse="true"}
-## If you want to build one yourself
+## Computing a PRS yourself (optional)
 
 Not required for this course, but the entry points are:
 
@@ -408,7 +408,7 @@ Not required for this course, but the entry points are:
 ⚠️ Each needs an LD reference panel matched to your target ancestry. That requirement, not the modelling, is what usually stops a clinical project.
 :::
 
-## 3) Before next week {#w4-s7-3}
+## 3) Preparing for W5 {#w4-s7-3}
 
 **W5, single-cell RNA-seq: technology, QC, clustering.** Install in advance:
 

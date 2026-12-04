@@ -31,16 +31,16 @@ By the end of this chapter you should be able to:
 
 ------------------------------------------------------------------------
 
-# 1. Is Transcriptomics Enough? 🧬 {#w9-s1}
+# 1. mRNA and Protein {#w9-s1}
 
-## 1) How well does mRNA predict protein? {#w9-s1-1}
+## 1) Correlation between mRNA and protein {#w9-s1-1}
 
 ![](/assets/img/w9/mrna_vs_protein.svg){fig-align="center"}
 
 Across genes within a sample, mRNA and protein abundance typically correlate at roughly **r = 0.4–0.6**. Correlation across samples for a single gene varies enormously: strong for some genes, effectively zero for others.
 
 ::: {.callout-important collapse="true"}
-## Neither result in the motivating question is wrong
+## The two results in the motivating question
 
 They are measurements of different things.
 
@@ -52,7 +52,7 @@ A 3-fold mRNA increase with no protein change means that translation, or somethi
 ⚠️ The discrepancy is not the problem. Talking about a transcript result as if it were protein is.
 :::
 
-## 2) Why protein matters clinically {#w9-s1-2}
+## 2) Clinical relevance of protein {#w9-s1-2}
 
 -   **Drugs act on proteins.** A target chosen from transcripts alone may not act at all
 -   **Every biomarker you order** (troponin, PSA, CRP, HbA1c) is a protein or a protein modification
@@ -61,7 +61,7 @@ A 3-fold mRNA increase with no protein change means that translation, or somethi
 
 ------------------------------------------------------------------------
 
-# 2. Measuring Protein by MS 🔬 {#w9-s2}
+# 2. MS-Based Protein Measurement {#w9-s2}
 
 ## 1) The measurement process {#w9-s2-1}
 
@@ -92,7 +92,7 @@ protein mixture
 -   **DIA** (data-independent acquisition): step through fixed m/z windows and fragment everything in each
 
 ::: {.callout-warning collapse="true"}
-## Why DDA missingness is dangerous
+## Missing values in DDA
 
 In DDA the instrument selects the most intense precursors in each cycle. What is "most intense" depends on everything else coming off the column at that instant.
 
@@ -120,7 +120,7 @@ In DDA the instrument selects the most intense precursors in each cycle. What is
 
 ------------------------------------------------------------------------
 
-# 3. Measuring Protein by Affinity 🧪 {#w9-s3}
+# 3. Affinity-Based Protein Measurement {#w9-s3}
 
 ## 1) Affinity-based + NGS {#w9-s3-1}
 
@@ -129,7 +129,7 @@ In DDA the instrument selects the most intense precursors in each cycle. What is
 Two antibodies must bind the same protein before a DNA barcode is made → counted by NGS (Olink). SomaScan: one aptamer → read on a DNA array
 
 ::: {.callout-important collapse="true"}
-## The epitope artifact, and why it matters in W11
+## Epitope artifacts
 
 An antibody or aptamer reports **how much reagent bound**. Usually that tracks protein abundance. Sometimes it does not.
 
@@ -151,7 +151,7 @@ Studies comparing affinity platforms with each other, and with MS, routinely fin
 
 ------------------------------------------------------------------------
 
-# 4. Other Proteomics 🧩 {#w9-s4}
+# 4. Other Proteomics {#w9-s4}
 
 ## 1) In situ protein: spatial proteomics {#w9-s4-1}
 
@@ -180,7 +180,7 @@ Discovery proteomics (DIA, TMT) measures thousands of proteins in tens of sample
 
 ------------------------------------------------------------------------
 
-# 5. Plasma 🩸: Clinically the Best, but Hard {#w9-s5}
+# 5. Plasma Proteomics {#w9-s5}
 
 ![](/assets/img/w9/dynamic_range.svg){fig-align="center"}
 
@@ -199,7 +199,7 @@ Plasma spans **more than ten orders of magnitude** in protein concentration. Alb
 
 ------------------------------------------------------------------------
 
-# 6. What to Consider in a Proteomics Study 📋 {#w9-s6}
+# 6. What to Consider in a Proteomics Study {#w9-s6}
 
 **① Platform**: MS vs. affinity panel (🔗 [§3.2](#w9-s3-2))
 
@@ -217,11 +217,11 @@ Plasma spans **more than ten orders of magnitude** in protein concentration. Alb
 
 ------------------------------------------------------------------------
 
-# 7. Hands-On 💻 {#w9-s7}
+# 7. Hands-On {#w9-s7}
 
 No installation this week. Two browser exercises and one design task.
 
-## 1) Look up a protein you order {#w9-s7-1}
+## 1) Looking up a clinical test protein {#w9-s7-1}
 
 [**Human Protein Atlas**](https://www.proteinatlas.org) → search a biomarker you use clinically (troponin I, PSA, CA-125, NT-proBNP…).
 
@@ -229,7 +229,7 @@ No installation this week. Two browser exercises and one design task.
 -   ② Compare the **RNA** and **protein** tissue profiles on the same page. Where do they disagree?
 -   ③ Look at the pathology section: is expression associated with survival in any cancer?
 
-## 2) Check a proteomics dataset before trusting it {#w9-s7-2}
+## 2) Checking a proteomics dataset {#w9-s7-2}
 
 Pick any plasma proteomics paper in your field and answer:
 

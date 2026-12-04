@@ -33,9 +33,9 @@ By the end of this chapter you should be able to:
 
 ------------------------------------------------------------------------
 
-# 1. Why GWAS Belongs in a Clinical Course 🩺 {#w3-s1}
+# 1. GWAS Overview {#w3-s1}
 
-## 1) Five ways it already affects your practice {#w3-s1-1}
+## 1) Clinical uses of GWAS {#w3-s1-1}
 
 -   **Drug target validation**: targets with human genetic support are roughly **twice** as likely to survive to approval
 -   **Disease subtyping**: the same ICD code can cover different genetic architectures and different biology
@@ -45,7 +45,7 @@ By the end of this chapter you should be able to:
 
 💡 Open any recent *Nature Medicine* issue. There is a good chance GWAS data supports the clinical claim, three citations down.
 
-## 2) What a GWAS actually asks {#w3-s1-2}
+## 2) Basic concepts of GWAS {#w3-s1-2}
 
 > **"Which genetic variants are more common in people with disease X than in matched people without it?"**
 
@@ -57,7 +57,7 @@ SNP (single-nucleotide polymorphism)
 
 :   A base-pair position where two or more alleles occur commonly (MAF ≥ 1%). Humans carry \~10 million common SNPs; arrays measure 0.5–5 M directly and **impute** the rest from a reference panel.
 
-## 3) Genetic architecture decides the design {#w3-s1-3}
+## 3) Genetic architecture {#w3-s1-3}
 
 | Architecture | Variants involved | Example | What you need |
 |--------------------|--------------------|--------------------|--------------------|
@@ -67,7 +67,7 @@ SNP (single-nucleotide polymorphism)
 | **Omnigenic** | nearly all expressed genes | most complex traits | a huge GWAS + networks |
 
 ::: {.callout-important collapse="true"}
-## Sample size is destiny, and it is not a criticism
+## Sample size and power
 
 Schizophrenia GWAS found essentially **nothing** at n in the hundreds, and **108 loci** at n in the tens of thousands. The biology did not change.
 
@@ -79,9 +79,9 @@ Effect size and druggability are also unrelated. The common *HMGCR* variant expl
 
 ------------------------------------------------------------------------
 
-# 2. ⚠️ Reading the Two Plots 📊 {#w3-s2}
+# 2. QQ Plots and Manhattan Plots {#w3-s2}
 
-## 1) Look at the QQ plot first {#w3-s2-1}
+## 1) QQ plot {#w3-s2-1}
 
 Every GWAS paper shows a Manhattan plot. The QQ plot is the more informative one, and it is often in the supplement.
 
@@ -94,14 +94,14 @@ Every GWAS paper shows a Manhattan plot. The QQ plot is the more informative one
 -   ⚠️ **λ \< 0.95**: over-conservative QC, so you threw away power
 
 ::: {.callout-note collapse="true"}
-## The exception worth knowing
+## Inflation and polygenicity
 
 At very large n, mild inflation can be **genuine polygenicity**. If thousands of variants truly have tiny effects, the null is not the right comparison.
 
 ✅ **LD-score regression** separates the two by asking whether the inflation scales with LD score (polygenicity) or is uniform (confounding). A modern paper reports the LDSC intercept alongside λ. Its absence is a fair question at review.
 :::
 
-## 2) Then the Manhattan plot {#w3-s2-2}
+## 2) Manhattan plot {#w3-s2-2}
 
 ![Each point is a variant; height is −log₁₀(p), not effect size.](/assets/img/w3/manhattan_anatomy.svg){fig-align="center"}
 
@@ -111,7 +111,7 @@ At very large n, mild inflation can be **genuine polygenicity**. If thousands of
 -   ⚠️ "Suggestive" (*p* \< 1×10⁻⁵) is a convention, not a finding. Treat a suggestive-only result as a hypothesis
 
 ::: {.callout-warning collapse="true"}
-## Population stratification: the confounder that produces beautiful false positives
+## Population stratification
 
 If cases and controls differ systematically in ancestry, then *any* ancestry-associated variant looks like a disease hit. With a Korean case group and a mixed control group, you will find "hits" for chopstick use.
 
@@ -171,7 +171,7 @@ smf.logit("disease ~ SNP"
 ```
 :::
 
-## 3) The QC that happened before the plot {#w3-s2-3}
+## 3) GWAS QC {#w3-s2-3}
 
 | QC step | Typical threshold | What it removes |
 |------------------------|------------------------|------------------------|
@@ -188,16 +188,16 @@ smf.logit("disease ~ SNP"
 
 ------------------------------------------------------------------------
 
-# 3. ⚠️ The Hit Is Not the Cause 🎯 {#w3-s3}
+# 3. Post-GWAS Analysis {#w3-s3}
 
-## 1) What linkage disequilibrium does to you {#w3-s3-1}
+## 1) Linkage disequilibrium {#w3-s3-1}
 
 LD both **enables** GWAS, because one measured variant tags dozens of unmeasured ones, and **ruins** its interpretation, because the tag and the cause are statistically identical.
 
 ![Same locus, same biology, two populations.](/assets/img/w3/tag_vs_causal.svg){fig-align="center"}
 
 ::: {.callout-important collapse="true"}
-## What this means when you read a paper
+## What to check in a paper
 
 "We identified rs1234567 as associated with disease X" almost always means:
 
@@ -208,7 +208,7 @@ LD both **enables** GWAS, because one measured variant tags dozens of unmeasured
 -   ✅ Correct phrasing is "the locus", and modern papers use it
 :::
 
-## 2) The four steps from postcode to mechanism {#w3-s3-2}
+## 2) From locus to mechanism {#w3-s3-2}
 
 ![Each step narrows the claim. Skipping one leaves a gap that reviewers find.](/assets/img/w3/postgwas_pipeline.svg){fig-align="center"}
 
@@ -310,7 +310,7 @@ Genetic variants  →  LDL level  →  CAD
 
 ------------------------------------------------------------------------
 
-# 4. Beyond SNPs 🧬 {#w3-s4}
+# 4. Variants Other Than SNPs {#w3-s4}
 
 For some traits common-SNP GWAS is nearing saturation. What arrays capture poorly is the next frontier, and much of it is more clinically actionable.
 
@@ -322,7 +322,7 @@ For some traits common-SNP GWAS is nearing saturation. What arrays capture poorl
 | **HLA / MHC** | hyper-polymorphic region | contributes to every autoimmune signal |
 
 ::: {.callout-tip collapse="true"}
-## Two examples worth remembering at the bedside
+## Clinical examples
 
 -   **UGT2B17 deletion → prostate cancer.** Alters testosterone metabolism. Deletion frequency varies enormously by population, ⚠️ so this is **population-specific risk that is invisible to SNP-only analysis**
 -   **CYP2D6 copy number → drug dosing.** Deletions and duplications shift how much codeine is converted to morphine, from poor to ultra-rapid metabolizers. 💡 This is pharmacogenetics in its purest form: the variant does not change *whether* you treat, it changes the **dose**
@@ -332,7 +332,7 @@ Aggregating loss-of-function variants across biobanks (gnomAD **LOEUF**) produce
 
 ------------------------------------------------------------------------
 
-# 5. From Locus to Drug 💊 {#w3-s5}
+# 5. From Locus to Drug {#w3-s5}
 
 Human genetic evidence roughly doubles clinical success rates, so loci get mined systematically.
 
@@ -350,7 +350,7 @@ Human genetic evidence roughly doubles clinical success rates, so loci get mined
 💡 Read that table in the other direction. Several of these drugs existed **before** the genetics, and the GWAS confirmed a target we had stumbled onto. The interesting cases are the ones where genetics came first, which is what W12 is about.
 
 ::: {.callout-note collapse="true"}
-## PheWAS: the same data, the question reversed
+## PheWAS
 
 ```
 GWAS   : one disease → scan all variants   → "which variants?"
@@ -366,7 +366,7 @@ Run across electronic health records, with ICD codes as phenotypes.
 
 ------------------------------------------------------------------------
 
-# 6. ⚠️ One Ancestry Is Not Enough 🌏 {#w3-s6}
+# 6. Ancestry Diversity {#w3-s6}
 
 Most GWAS, and therefore most fine-mapping and most polygenic scores, are European-ancestry. This is a scientific problem before it is an equity problem.
 
@@ -375,7 +375,7 @@ Most GWAS, and therefore most fine-mapping and most polygenic scores, are Europe
 -   ❌ **Poor portability**: effect sizes and risk scores do not transfer, and deploying them anyway widens disparities (🔗 [W4 §5](w4_prs.qmd#w4-s5))
 
 ::: {.callout-important collapse="true"}
-## For Korean cohorts, concretely
+## Considerations for Korean cohorts
 
 -   Use Korean and East Asian resources: **KoGES**, the Korea Biobank Array (**KCHIP**), the **National Biobank of Korea**; regionally Biobank Japan and China Kadoorie
 -   ✅ Before trusting an association, a credible set, or a PRS: **check that the base GWAS ancestry matches your patients**
@@ -384,11 +384,11 @@ Most GWAS, and therefore most fine-mapping and most polygenic scores, are Europe
 
 ------------------------------------------------------------------------
 
-# 7. Hands-On 💻 {#w3-s7}
+# 7. Hands-On {#w3-s7}
 
 No installation. Bring one disease you actually treat.
 
-## 1) GWAS Catalog: what is known? {#w3-s7-1}
+## 1) Searching the GWAS Catalog {#w3-s7-1}
 
 [**ebi.ac.uk/gwas**](https://www.ebi.ac.uk/gwas) → search your disease.
 
@@ -397,7 +397,7 @@ No installation. Bring one disease you actually treat.
 -   ③ Look at the reported variants. How many are labelled with a gene, and how many are intergenic?
 -   ④ ⚠️ Is there **any** East Asian study for your disease? What was its n compared with the European one?
 
-## 2) Open Targets: is there a drug? {#w3-s7-2}
+## 2) Searching Open Targets {#w3-s7-2}
 
 [**platform.opentargets.org**](https://platform.opentargets.org) → your disease → the target list.
 
@@ -405,7 +405,7 @@ No installation. Bring one disease you actually treat.
 -   ⑥ Is there an approved or trial drug against it? For which indication?
 -   ⑦ 💡 Find a target with strong genetic evidence and **no** drug. That is a research question with a built-in justification paragraph.
 
-## 3) Interrogating any locus: the checklist {#w3-s7-3}
+## 3) Locus checklist {#w3-s7-3}
 
 Keep this for journal club:
 
@@ -416,7 +416,7 @@ Keep this for journal club:
 -   ⑤ **Effect size and direction**: direction determines the drug strategy
 -   ⑥ **Which ancestry**, and does it match the patients you would apply it to?
 
-## 4) If you want to touch summary statistics {#w3-s7-4}
+## 4) Working with summary statistics (optional) {#w3-s7-4}
 
 Public summary statistics have one row per variant and no individual genotypes, so they are freely shareable. Download the study you chose in §7.1. The script `scripts/download_public_data.R` handles the column-name mess for you.
 
@@ -528,7 +528,7 @@ print("lambda_1000 :", round(1 + (lam(clean.P) - 1) * 1000 / n_eff, 4))
 
 💡 ③ is the one worth remembering. A large biobank GWAS can show λ = 1.15 and be perfectly well calibrated, because λ grows with n under genuine polygenicity. **λ₁₀₀₀ is what makes two studies comparable.** If a paper does not report it, it is fair to ask why.
 
-## 5) Before next week {#w3-s7-5}
+## 5) Preparing for W4 {#w3-s7-5}
 
 **W4: Polygenic Risk Scores.** Browse [**pgscatalog.org**](https://www.pgscatalog.org) for one disease and note the development-cohort ancestry. We start there.
 

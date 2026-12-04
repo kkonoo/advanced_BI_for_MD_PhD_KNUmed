@@ -28,9 +28,9 @@ By the end of this chapter you should be able to:
 
 ------------------------------------------------------------------------
 
-# 1. Code That Outlives the Analysis 📜 {#w2-s1}
+# 1. Organising R Scripts {#w2-s1}
 
-## 1) The reviewer arrives 14 months later {#w2-s1-1}
+## 1) Problems with typical analysis code {#w2-s1-1}
 
 Analysis code written under deadline has a predictable shape, and a predictable fate.
 
@@ -38,7 +38,7 @@ Analysis code written under deadline has a predictable shape, and a predictable 
 
 ⚠️ Note which detail actually makes the left-hand script unusable. It is not the messy names but the **undocumented exclusion**. `df_final[-c(3,17,22), ]` is a scientific decision with no recorded reason, and it is the first thing a careful reviewer will ask about.
 
-## 2) One file, one job {#w2-s1-2}
+## 2) Splitting scripts {#w2-s1-2}
 
 ```
 scripts/
@@ -81,7 +81,7 @@ dds <- DESeq(dds)
 
 ✅ Sections appear in RStudio's outline pane. ✅ And note the third one: the **reason lives in the section title**, where it cannot be separated from the code.
 
-## 4) Functions: when to bother {#w2-s1-4}
+## 4) Writing functions {#w2-s1-4}
 
 The rule is not "always write functions." It is: **the third time you copy-paste, stop.**
 
@@ -105,9 +105,9 @@ all_markers <- map_dfr(c("CD8 T", "CD4 T", "NK"), \(x) get_markers(seurat, x))
 
 ------------------------------------------------------------------------
 
-# 2. Working With AI ⚙️ {#w2-s2}
+# 2. AI-Assisted Coding {#w2-s2}
 
-## 1) What actually changed {#w2-s2-1}
+## 1) Vibe coding: strengths and limits {#w2-s2-1}
 
 **Vibe coding** means describing what you want in natural language and iterating on what comes back. It became a mainstream working style in 2025. For clinicians it removes a real barrier: syntax was never the interesting part of your question.
 
@@ -118,7 +118,7 @@ all_markers <- map_dfr(c("CD8 T", "CD4 T", "NK"), \(x) get_markers(seurat, x))
 | Reading error messages | ⚠️ Noticing when there is **no** error message |
 | Translating between R and Python | Responsibility for what you publish |
 
-## 2) A prompt that works {#w2-s2-2}
+## 2) Writing prompts {#w2-s2-2}
 
 Three components: **context, task, constraints.**
 
@@ -139,12 +139,12 @@ Constraints: dplyr + DESeq2 + here. Return a tibble sorted by padj.
 
 💡 That last constraint line is worth adding every time. Forcing the model to mark its own design choices makes them visible to you.
 
-## 3) ⚠️ The gate {#w2-s2-3}
+## 3) Verification {#w2-s2-3}
 
 ![Everything in this course depends on step ③ actually happening.](/assets/img/w2/ai_verification.svg){fig-align="center"}
 
 ::: {.callout-important collapse="true"}
-## Why "it ran" is worthless as evidence
+## Running without errors vs. being correct
 
 Traditional coding errors are **loud**: the script stops. That trained a whole generation to treat "no error" as "correct."
 
@@ -156,11 +156,11 @@ Generated code inverts this. It is fluent, idiomatic, and usually syntactically 
 So your verification cannot be "did it run." It has to be **"is the output the shape and magnitude I expected?"**, which requires you to have formed an expectation first.
 :::
 
-## 4) ⚠️ Three silent failures {#w2-s2-4}
+## 4) Three silent failures {#w2-s2-4}
 
 ![All three of these run cleanly, return the right class of object, and are wrong.](/assets/img/w2/silent_failures.svg){fig-align="center"}
 
-## 5) Where it is reliable, and where it is not {#w2-s2-5}
+## 5) What AI does well and poorly {#w2-s2-5}
 
 -   ✅ **Reliable**: plotting code, data reshaping, explaining an error message, translating between languages, writing the boilerplate around a well-known package
 -   ⚠️ **Check carefully**: anything involving a statistical choice, a multiple-testing correction, a join key, or a package that changed API recently
@@ -168,13 +168,13 @@ So your verification cannot be "did it run." It has to be **"is the output the s
 
 ------------------------------------------------------------------------
 
-# 3. Reproducible Documents 📄 {#w2-s3}
+# 3. Reproducible Documents {#w2-s3}
 
 ## 1) The copy-paste problem {#w2-s3-1}
 
 ![One filter line versus five manual edits and a wrong abstract.](/assets/img/w2/copy_paste_vs_quarto.svg){fig-align="center"}
 
-## 2) Quarto, minimally {#w2-s3-2}
+## 2) Quarto basics {#w2-s3-2}
 
 A `.qmd` file is prose with executable code blocks. Render it and you get HTML, PDF, or Word.
 
@@ -222,9 +222,9 @@ Written as a comment at the top of a chunk, prefixed with a hash and a pipe:
 
 ------------------------------------------------------------------------
 
-# 4. Version Control, Minimally 🔀 {#w2-s4}
+# 4. Version Control (git) {#w2-s4}
 
-## 1) Why a clinician should care {#w2-s4-1}
+## 1) Why version control {#w2-s4-1}
 
 Not because you are a software developer. Because:
 
@@ -233,7 +233,7 @@ Not because you are a software developer. Because:
 -   ✅ **A reviewer or collaborator can run your code** without you emailing a zip file
 -   ✅ **GitHub Pages hosts your report at a URL** you can put in a paper
 
-## 2) The five commands {#w2-s4-2}
+## 2) Basic git commands {#w2-s4-2}
 
 ```{bash}
 # once per machine
@@ -260,7 +260,7 @@ renv/library/
 ```
 
 ::: {.callout-warning collapse="true"}
-## Once it is in the history, it is in the history
+## Keeping patient data out of git
 
 Deleting a file in a later commit does **not** remove it from the repository. The earlier version is still recoverable, and on a public repo, still public.
 
@@ -279,7 +279,7 @@ Renders your `.qmd` files, pushes the HTML, and serves it at `https://<username>
 
 ------------------------------------------------------------------------
 
-# 5. Hands-On 💻 {#w2-s5}
+# 5. Hands-On {#w2-s5}
 
 ## 1) Rescue a script of your own {#w2-s5-1}
 
@@ -291,7 +291,7 @@ Bring a real script, the messier the better. In 20 minutes:
 -   ④ Replace every absolute path with `here::here()`
 -   ⑤ `renv::snapshot()`
 
-## 2) ⚠️ Verify code you did not write {#w2-s5-2}
+## 2) Verify code you did not write {#w2-s5-2}
 
 We will give you a 30-line script that runs cleanly and contains one planted error of the type in §2.4. Your task is to find it **without being told which line**.
 
@@ -307,11 +307,11 @@ cat("unmatched       :", sum(is.na(merged$gene_1)), "\n")
 
 💡 Time yourself. Most people find it in under five minutes **with** the shape checks, and not at all without them.
 
-## 3) One Quarto report {#w2-s5-3}
+## 3) Making a Quarto report {#w2-s5-3}
 
 Take any result you already have and write a one-page `.qmd` in which **no number is typed by hand**. Render to HTML and to Word.
 
-## 4) Before next week {#w2-s5-4}
+## 4) Preparing for W3 {#w2-s5-4}
 
 **W3: GWAS & post-GWAS.** No installation needed; we start in the browser.
 

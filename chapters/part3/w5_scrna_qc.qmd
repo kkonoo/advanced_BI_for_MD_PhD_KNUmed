@@ -34,9 +34,9 @@ By the end of this chapter you should be able to:
 
 ------------------------------------------------------------------------
 
-# 1. What Bulk Cannot See 🔬 {#w5-s1}
+# 1. Bulk vs. Single-Cell {#w5-s1}
 
-## 1) three biologies in a single number {#w5-s1-1}
+## 1) Limits of bulk data {#w5-s1-1}
 
 ![](/assets/img/w5/bulk_vs_singlecell.svg){fig-align="center"}
 
@@ -64,7 +64,7 @@ Single cell is expensive –\> Be specific! Bulk can be enough in many cases
 -   **Large cohorts**: n = 200 patients, where 200 single-cell runs is unaffordable
 
 ::: {.callout-tip collapse="true"}
-## Sorting first is badly underrated
+## Advantages of sorting first
 
 Already know which cell type you care about?
 
@@ -75,7 +75,7 @@ Then FACS-sort it and run deep bulk RNA-seq. This is often **cheaper, deeper, an
 
 ------------------------------------------------------------------------
 
-# 2. Decisions Made Before the Machine 🤔 {#w5-s2}
+# 2. Experimental Design {#w5-s2}
 
 ## 1) The platform trade-off {#w5-s2-1}
 
@@ -118,7 +118,7 @@ scRNA-seq needs **fresh**, viable tissue dissociated into intact cells
 | Intronic reads | low | high; nuclei are rich in unspliced pre-mRNA |
 
 ::: {.callout-warning collapse="true"}
-## Two consequences worth carrying into a design meeting
+## Dissociation artifacts
 
 -   ⚠️ **Immediate-early genes are the classic false positive.** A cluster defined by *FOS*, *JUN* and *EGR1* is very often a dissociation artifact, not an "activated" state. If one condition sat on the bench longer, it will look more activated
 -   ⚠️ **Depletion claims need scrutiny.** "Cell type X is depleted in disease" and "cell type X is harder to release from diseased tissue" produce identical data
@@ -134,7 +134,7 @@ scRNA-seq needs **fresh**, viable tissue dissociated into intact cells
 
 ------------------------------------------------------------------------
 
-# 3. Data pre-processing 🧮 {#w5-s3}
+# 3. Data pre-processing {#w5-s3}
 
 ## 1) the standard pipeline: from Droplets to a Matrix {#w5-s3-1}
 
@@ -235,7 +235,7 @@ Three numbers per cell:
 ![](/assets/img/w5/qc_thresholds.svg){fig-align="center"}
 
 ::: {.callout-important collapse="true"}
-## Every threshold needs its rationale
+## Setting thresholds
 
 -   A mito cutoff of 5% is conventional, and **wrong for cardiomyocytes**, which are genuinely mitochondria-rich. need to set your **data-specific cutoffs**
 -   `min.features = 500` removes debris, **and also** platelets, some granulocytes, and any small low-RNA cell
@@ -382,7 +382,7 @@ ad.obs.doublet.value_counts()
 +--------------------+----------------------------------------------------------------+------------------------------------------------------------------+
 
 ::: {.callout-tip collapse="true"}
-## Which comes first: doublets or QC?
+## Order of doublet removal and QC
 
 The two tools' own documentation points in opposite directions:
 
@@ -451,7 +451,7 @@ The corrected embedding is then used for neighbours, clustering and UMAP.
 ⚠️ Over-correction can erase a disease-specific state (🔗 [W6 §1](w6_scrna_dynamics.qmd#w6-s1))
 
 ::: {.callout-note collapse="true"}
-## The VI universe: one engine, many models
+## The scvi-tools model family
 
 scVI is the first member of a family (the **scvi-tools** library). All share one engine:
 
@@ -498,9 +498,9 @@ scVI is the first member of a family (the **scvi-tools** library). All share one
 ```
 :::
 
-# 4. Finding Cell Types 🗺️ {#w5-s4}
+# 4. Finding Cell Types {#w5-s4}
 
-## 1) neighbors for grouping cells {#w5-s4-1}
+## 1) Neighbor graph {#w5-s4-1}
 
 > Clustering and UMAP never see genes. They see a **graph of which cells are near which**, built in PC space.
 
@@ -545,7 +545,7 @@ Resolution is a term inside the modularity score: higher values reward smaller c
 -   Ask whether a ‘new’ cluster at higher resolution has genuinely distinct markers, or just gradations of the same ones
 
 ::: {.callout-note collapse="true"}
-## A cluster is not a cell type
+## Clusters vs. cell types
 
 Clusters can equally reflect:
 
@@ -574,7 +574,7 @@ Why UMAP became the default for complex tissue:
 ⚠️ The t-distribution is not what makes t-SNE look round. Its heavy tail is in fact what lets t-SNE separate groups at all. The rounder, looser look comes from a **weaker pull between neighbours**, and the arbitrary arrangement from the **random start**. Start t-SNE from PCA and strengthen the pull, and it looks UMAP-like.
 
 ::: {.callout-note collapse="true"}
-## What a UMAP does *not* tell you
+## Caveats in reading a UMAP
 
 ❌ **Distances between clusters are not meaningful.** Two clusters far apart are not necessarily more different than two that are close\
 ❌ **Cluster areas are not meaningful.** Size reflects the embedding, not cell number\
@@ -621,7 +621,7 @@ A UMAP is a **picture** of your data, not a **measurement** of it. Any claim tha
 
 ------------------------------------------------------------------------
 
-# 5. Statistics (DEG analysis) 📊 {#w5-s5}
+# 5. Statistics (DEG analysis) {#w5-s5}
 
 ## 1) values to use {#w5-s5-1}
 
@@ -660,7 +660,7 @@ By now each cell carries several versions of its expression (§3.4). Testing on 
 ![](/assets/img/w5/pseudobulk.svg){fig-align="center"}
 
 ::: {.callout-important collapse="true"}
-## Cells from one donor are not independent samples
+## Pseudoreplication
 
 A Wilcoxon test across 5,400 cells from 6 donors treats those cells as 5,400 independent observations. They are not, because cells from the same person share that person's genetics, environment, medication, batch and processing.
 
@@ -727,7 +727,7 @@ pb.shape   # (cell type, donor) pseudo-samples × genes
 -   Benchmarks consistently find pseudobulk controls false positives far better than per-cell tests
 -   **Mixed models** with a donor random effect are a reasonable alternative: more power retained, more computation
 
-## 4) Differential abundance is compositional {#w5-s5-4}
+## 4) Differential abundance: compositional data {#w5-s5-4}
 
 Often the interesting result is not that a cell type changed its expression, but that **there is more or less of it**.
 
@@ -739,9 +739,9 @@ Often the interesting result is not that a cell type changed its expression, but
 
 ------------------------------------------------------------------------
 
-# 6. Hands-On 💻 {#w5-s6}
+# 6. Hands-On {#w5-s6}
 
-## 1) No code: does the atlas already answer it? {#w5-s6-1}
+## 1) Searching a cell atlas {#w5-s6-1}
 
 [**CELLxGENE**](https://cellxgene.cziscience.com) → search a gene from your specialty.
 
@@ -817,7 +817,7 @@ sc.pl.umap(ad, color="leiden", legend_loc="on data")
 
 :::
 
-## 3) ✅ Change one thing {#w5-s6-3}
+## 3) Changing one setting {#w5-s6-3}
 
 ::: {.panel-tabset group="lang"}
 
@@ -861,7 +861,7 @@ sc.pl.umap(ad, color="leiden", legend_loc="on data")
 
 :::
 
-## 4) Save for next week {#w5-s6-4}
+## 4) Saving the results {#w5-s6-4}
 
 ::: {.panel-tabset group="lang"}
 

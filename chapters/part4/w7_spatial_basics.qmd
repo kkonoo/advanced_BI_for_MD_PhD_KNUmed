@@ -34,15 +34,15 @@ By the end of this chapter you should be able to:
 
 ------------------------------------------------------------------------
 
-# 1. What Dissociation Threw Away 🗺️ {#w7-s1}
+# 1. The Value of Spatial Information {#w7-s1}
 
-## 1) The same cell type, two different cells {#w7-s1-1}
+## 1) Cell state differences by location {#w7-s1-1}
 
 ![Both are annotated identically in the single-cell object.](/assets/img/w7/what_spatial_adds.svg){fig-align="center"}
 
 Everything through W6 was done on cells in suspension. The protocol's first step destroys the variable that most of your clinical intuition runs on: **where the cell was**.
 
-## 2) Questions only spatial can answer {#w7-s1-2}
+## 2) Questions spatial data can answer {#w7-s1-2}
 
 -   **Architecture**: is the immune infiltrate inside the tumour, or stuck at the margin? (immune-excluded vs inflamed vs desert)
 -   **Neighbourhoods**: which cell types are actually adjacent, as opposed to merely co-present
@@ -54,21 +54,21 @@ Everything through W6 was done on cells in suspension. The protocol's first step
 
 ------------------------------------------------------------------------
 
-# 2. The Platforms 🔬 {#w7-s2}
+# 2. Platforms {#w7-s2}
 
-## 1) One trade-off, everything else is detail {#w7-s2-1}
+## 1) Sequencing-based vs. imaging-based {#w7-s2-1}
 
 ![Resolution and breadth trade off against each other.](/assets/img/w7/platform_tradeoff.svg){fig-align="center"}
 
 -   **Sequencing-based** (Visium, Visium HD, GeoMx, Slide-seq): capture transcripts on a grid or in chosen regions. ✅ Whole transcriptome. ⚠️ Each capture area may contain several cells
 -   **Imaging-based ST** (Xenium, MERFISH, CosMx): image individual molecules in place. ✅ Single-cell, sometimes subcellular. ⚠️ A targeted panel of a few hundred to a few thousand genes, chosen in advance
 
-## 2) ⚠️ FFPE is the fact that matters most to you {#w7-s2-2}
+## 2) FFPE samples {#w7-s2-2}
 
 Almost every current platform works on **formalin-fixed paraffin-embedded** tissue.
 
 ::: {.callout-important collapse="true"}
-## Why this changes what is possible in a hospital
+## Clinical implications of FFPE compatibility
 
 Your pathology department is storing blocks going back years or decades, and every one of them is attached to an outcome: who responded, who relapsed, who survived.
 
@@ -80,7 +80,7 @@ Your pathology department is storing blocks going back years or decades, and eve
 💡 This is the concrete answer to "what could I actually do with this?" for most residents in this course.
 :::
 
-## 3) Choosing {#w7-s2-3}
+## 3) Choosing a platform {#w7-s2-3}
 
 | Your question | Platform class |
 |-----------------------------------|-------------------------------------|
@@ -92,16 +92,16 @@ Your pathology department is storing blocks going back years or decades, and eve
 
 ------------------------------------------------------------------------
 
-# 3. ⚠️ A Spot Is Not a Cell 🔍 {#w7-s3}
+# 3. Units of Measurement: Spots and Cells {#w7-s3}
 
-## 1) Spot-based platforms: a composition {#w7-s3-1}
+## 1) Spot-based platforms {#w7-s3-1}
 
 ![The single most misread feature of spot-based spatial data.](/assets/img/w7/spot_is_not_a_cell.svg){fig-align="center"}
 
 A standard Visium spot is 55 µm across and typically contains **1–10 cells**, often of several types. What you measure is their **sum**.
 
 ::: {.callout-warning collapse="true"}
-## Three claims that do not follow from a spot
+## Limits of spot-level data
 
 -   ❌ **"These two genes are co-expressed"**: they may be in different cells in the same spot. The single-cell co-expression fallacy (🔗 [W6 §3](../part3/w6_scrna_dynamics.qmd#w6-s3)) returns in a new form
 -   ❌ **"This spot is a macrophage"**: a spot has no cell type. It has a composition
@@ -110,7 +110,7 @@ A standard Visium spot is 55 µm across and typically contains **1–10 cells**,
 ✅ What you can say: *this region is enriched for macrophage signal.* That is a real, useful, defensible claim. Getting from there to proportions is what W8 is about.
 :::
 
-## 2) ⚠️ Single-cell platforms: a cell is a drawn line {#w7-s3-2}
+## 2) Single-cell platforms and segmentation {#w7-s3-2}
 
 ![Imaging platforms measure molecules. The cell is drawn in afterwards.](/assets/img/w7/segmentation.svg){fig-align="center"}
 
@@ -122,7 +122,7 @@ Xenium, CosMx and MERFISH do not measure cells either, and neither does Visium H
 -   **Visium HD**: 2 µm bins regrouped into cells (`bin2cell`, or 10x's own segmentation), which gives the same problem with a different input
 
 ::: {.callout-warning collapse="true"}
-## Two claims a segmented cell does not support on its own
+## Limits of segmented cells
 
 -   ❌ **"Macrophages in the tumour nest express epithelial genes"**: the classic transcript spillover artefact. A thin cell squeezed between tumour cells picks up their transcripts: a doublet (🔗 [W5 §3.3](../part3/w5_scrna_qc.qmd#w5-s3-3)) in a new form
 -   ❌ **"These two cell types touch, so they are signalling"**: contact is exactly where outlines are most wrong, so a ligand–receptor pair can be created by the segmentation itself
@@ -132,7 +132,7 @@ Xenium, CosMx and MERFISH do not measure cells either, and neither does Visium H
 
 ------------------------------------------------------------------------
 
-# 4. Analysing Spatial Data 📐 {#w7-s4}
+# 4. Analysing Spatial Data {#w7-s4}
 
 ## 1) The pipeline {#w7-s4-1}
 
@@ -152,10 +152,10 @@ Different question from differential expression: not *"does this gene differ bet
 -   Tools: `SpatialDE`, `nnSVG`, Moran's I, `SPARK`
 -   ✅ Useful for discovery when you do not yet know which regions matter
 
-## 3) ⚠️ Neighbouring spots are not independent {#w7-s4-3}
+## 3) Dependence between neighbouring spots {#w7-s4-3}
 
 ::: {.callout-important collapse="true"}
-## Spatial autocorrelation, and why it inflates everything
+## Spatial autocorrelation
 
 Adjacent spots share diffused transcripts, share the same local tissue, and sometimes physically share cells. They are **positively correlated by construction**.
 
@@ -166,7 +166,7 @@ Any test that treats 4,000 spots as 4,000 independent observations will produce 
 -   ✅ And across patients, the fix is the same one as always: **aggregate to the patient, then compare patients**
 :::
 
-## 4) Domains that use the coordinates, and niches {#w7-s4-4}
+## 4) Spatial domains and niches {#w7-s4-4}
 
 ![A spot's neighbours are a second measurement of the same tissue.](/assets/img/w7/spatial_domains.svg){fig-align="center"}
 
@@ -185,12 +185,12 @@ The spatial autocorrelation that inflates p-values in §4.3 is, for clustering, 
 
 ------------------------------------------------------------------------
 
-# 5. ⚠️ Tissue Reality 🧪 {#w7-s5}
+# 5. Tissue Artifacts {#w7-s5}
 
 ![Every panel here has been published as biology at least once.](/assets/img/w7/tissue_reality.svg){fig-align="center"}
 
 ::: {.callout-tip collapse="true"}
-## The reviewing question that catches most of these
+## Checking against the H&E image
 
 *"Please show the H&E image beside the expression map, at the same scale."*
 
@@ -203,9 +203,9 @@ If a "novel spatial domain" coincides exactly with the edge of the section, a fo
 
 ------------------------------------------------------------------------
 
-# 6. Hands-On 💻 {#w7-s6}
+# 6. Hands-On {#w7-s6}
 
-## 1) No code: look at a real section {#w7-s6-1}
+## 1) Exploring a real section {#w7-s6-1}
 
 [**10x Genomics datasets**](https://www.10xgenomics.com/datasets) → pick any Visium or Xenium dataset with an H&E image.
 
@@ -308,7 +308,7 @@ sq.pl.spatial_scatter(ad, color=top, ncols=3)
 
 :::
 
-## 4) ✅ Change one thing {#w7-s6-4}
+## 4) Changing one setting {#w7-s6-4}
 
 ::: {.panel-tabset group="lang"}
 
@@ -380,7 +380,7 @@ sq.pl.spatial_scatter(ad, color=["expr_cluster", "banksy_cluster"])
 
 💡 Rerun with `lambda = 0.2`. Which domains survive at both settings, and does anything small vanish at 0.8?
 
-## 6) Before next week {#w7-s6-6}
+## 6) Preparing for W8 {#w7-s6-6}
 
 **W8: deconvolution and integration.** Bring the answer to the question from W6: how many FFPE blocks with linked outcomes does your department hold?
 

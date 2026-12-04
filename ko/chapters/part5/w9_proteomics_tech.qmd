@@ -31,16 +31,16 @@ execute:
 
 ------------------------------------------------------------------------
 
-# 1. Transcriptomics만으로는 부족하다? 🧬 {#w9-s1}
+# 1. mRNA와 단백질 {#w9-s1}
 
-## 1) mRNA는 protein을 얼마나 잘 예측하나? {#w9-s1-1}
+## 1) mRNA와 protein의 상관관계 {#w9-s1-1}
 
 ![](../../../assets/img/w9/mrna_vs_protein.svg){fig-align="center"}
 
 한 sample 안에서 gene별 mRNA vs protein abundance 상관은 보통 **r = 0.4–0.6** 정도. Gene 하나를 여러 sample에 걸쳐 본 상관은 gene마다 천차만별. 강한 gene도 있고, 사실상 0인 gene도 있음
 
 ::: {.callout-important collapse="true"}
-## 동기 질문의 두 결과, 둘 다 틀리지 않음
+## 동기 질문의 두 결과
 
 서로 다른 걸 측정한 것
 
@@ -52,7 +52,7 @@ mRNA 3배 ↑인데 protein 변화 x = translation이나 기타 뭔가가 일어
 ⚠️ 문제는 불일치가 아님. Transcript 결과를 protein처럼 이야기하는 게 문제
 :::
 
-## 2) Protein이 임상적으로 중요한 이유 {#w9-s1-2}
+## 2) Protein의 임상적 의미 {#w9-s1-2}
 
 -   **약은 protein에 작용.** Transcript만으로 고른 target = 실제로 action을 할지 알 수 없음..
 -   **처방하는 biomarker 전부**(troponin, PSA, CRP, HbA1c) = protein이거나 protein 변형
@@ -61,7 +61,7 @@ mRNA 3배 ↑인데 protein 변화 x = translation이나 기타 뭔가가 일어
 
 ------------------------------------------------------------------------
 
-# 2. 단백질 측정 by MS 🔬 {#w9-s2}
+# 2. MS 기반 단백질 측정 {#w9-s2}
 
 ## 1) 측정 과정 {#w9-s2-1}
 
@@ -92,7 +92,7 @@ mRNA 3배 ↑인데 protein 변화 x = translation이나 기타 뭔가가 일어
 -   **DIA** (data-independent acquisition): 정해진 m/z 구간(window)마다 그 안의 precursor를 전부 fragment
 
 ::: {.callout-warning collapse="true"}
-## DDA의 missing이 위험한 이유
+## DDA의 missing value
 
 DDA = 매 cycle마다 장비가 intensity 가장 높은 precursor를 고름. 뭐가 "가장 높은지"는 그 순간 같이 나오는 다른 모든 것에 따라 달라짐
 
@@ -120,7 +120,7 @@ DDA = 매 cycle마다 장비가 intensity 가장 높은 precursor를 고름. 뭐
 
 ------------------------------------------------------------------------
 
-# 3. 단백질 측정 by affinity 🧪 {#w9-s3}
+# 3. Affinity 기반 단백질 측정 {#w9-s3}
 
 ## 1) Affinity-based + NGS {#w9-s3-1}
 
@@ -129,7 +129,7 @@ DDA = 매 cycle마다 장비가 intensity 가장 높은 precursor를 고름. 뭐
 항체 2개가 같은 protein에 붙어야 DNA barcode가 생김 → NGS로 셈 (Olink). SomaScan은 aptamer 하나 → DNA array로 읽음
 
 ::: {.callout-important collapse="true"}
-## Epitope artifact, 그리고 W11에서 중요한 이유
+## Epitope artifact
 
 항체나 aptamer가 보고하는 값 = **시약이 결합한 정도**. 대개는 protein abundance를 따라가지만, 아닐 때도 있음
 
@@ -151,7 +151,7 @@ Affinity platform끼리, 또는 affinity vs MS를 비교한 연구를 보면 상
 
 ------------------------------------------------------------------------
 
-# 4. 그 외 proteomics 🧩 {#w9-s4}
+# 4. 그 외 proteomics {#w9-s4}
 
 ## 1) In situ protein 측정: spatial proteomics {#w9-s4-1}
 
@@ -180,7 +180,7 @@ Discovery proteomics(DIA, TMT)는 sample 수십 개에서 protein 수천 개를 
 
 ------------------------------------------------------------------------
 
-# 5. Plasma 🩸: 임상적으로 가장 좋지만 어려움 {#w9-s5}
+# 5. Plasma proteomics {#w9-s5}
 
 ![](../../../assets/img/w9/dynamic_range.svg){fig-align="center"}
 
@@ -199,7 +199,7 @@ Plasma protein 농도 범위 = **10자릿수 이상**. Albumin 하나가 총 pro
 
 ------------------------------------------------------------------------
 
-# 6. Proteomics 분석 시 고려할 것들 📋 {#w9-s6}
+# 6. Proteomics 분석 시 고려할 것들 {#w9-s6}
 
 **① Platform**: MS vs. affinity panel (🔗 [§3.2](#w9-s3-2))
 
@@ -217,11 +217,11 @@ Plasma protein 농도 범위 = **10자릿수 이상**. Albumin 하나가 총 pro
 
 ------------------------------------------------------------------------
 
-# 7. 실습 💻 {#w9-s7}
+# 7. 실습 {#w9-s7}
 
 이번 주 설치할 것 없음. 브라우저 실습 2개 + 설계 과제 1개
 
-## 1) 처방하는 protein 찾아보기 {#w9-s7-1}
+## 1) 임상 검사 protein 찾아보기 {#w9-s7-1}
 
 [**Human Protein Atlas**](https://www.proteinatlas.org) → 진료에서 쓰는 biomarker 하나 검색 (troponin I, PSA, CA-125, NT-proBNP…)
 
@@ -229,7 +229,7 @@ Plasma protein 농도 범위 = **10자릿수 이상**. Albumin 하나가 총 pro
 -   ② 같은 페이지에서 **RNA**와 **protein** 조직 profile 비교. 어디서 안 맞나?
 -   ③ Pathology 항목 보기: 어떤 암에서든 발현이 생존과 연관되나?
 
-## 2) Proteomics dataset 믿기 전에 확인하기 {#w9-s7-2}
+## 2) Proteomics dataset 점검 {#w9-s7-2}
 
 내 분야의 plasma proteomics 논문 하나 골라서 답해보기:
 

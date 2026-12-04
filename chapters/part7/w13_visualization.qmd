@@ -31,11 +31,11 @@ By the end of this chapter you should be able to:
 
 ------------------------------------------------------------------------
 
-# 1. Figure Principles 📐 {#w13-s1}
+# 1. Figure Principles {#w13-s1}
 
 Four principles. The two examples that follow (§2, §3) apply them.
 
-## 1) Write one conclusion sentence per figure {#w13-s1-1}
+## 1) A conclusion sentence for each figure {#w13-s1-1}
 
 ![The left-hand version is what the analysis produced. The right-hand version is what the reader needs.](/assets/img/w13/one_message.svg){fig-align="center"}
 
@@ -56,7 +56,7 @@ Four principles. The two examples that follow (§2, §3) apply them.
 -   ✅ **Supplement**: QC, parameter comparisons, the marker plots used for annotation, robustness checks that do not change the claim, full gene lists (as tables)
 -   ⚠️ A six-panel "characterisation" figure asks the reader to do your interpreting for you. QC panels are not wasted; they belong in the supplement
 
-## 2) Order the figures by the argument {#w13-s1-2}
+## 2) Ordering the figures {#w13-s1-2}
 
 ![Figure order cards for a simulated example study. Each figure has one question it answers and one conclusion sentence.](/assets/img/w13/storyboard.svg){fig-align="center"}
 
@@ -65,7 +65,7 @@ Four principles. The two examples that follow (§2, §3) apply them.
 -   ✅ Read only the conclusion sentences, in order: they should read like the results part of the abstract
 -   ✅ The same holds for panels inside a figure. Left to right, top to bottom is the order of the argument
 
-## 3) Choose the plot from the comparison to show {#w13-s1-3}
+## 3) Choosing a plot type {#w13-s1-3}
 
 Don't pick from habit. First decide **what the reader has to compare with what**, then pick the plot.
 
@@ -78,14 +78,14 @@ Don't pick from habit. First decide **what the reader has to compare with what**
 -   ⚠️ UMAP is a map for orientation. Don't read meaning into distances between clusters
 
 ::: {.callout-tip collapse="true"}
-## Three habits that fix most omics figures
+## Basic rules for omics figures
 
 -   ✅ **Show the patients.** Points per patient, coloured by nothing else, are more convincing than any summary statistic
 -   ✅ **Direct labelling.** With two to four series, labels on the plot beat a legend the reader has to keep glancing back at
 -   ✅ **Tone down the background.** Grid lines and axes in light grey; the data is the only thing that should be dark. Use the accent colour for the one thing the claim needs
 :::
 
-## 4) Show trends in figures and values to look up in tables {#w13-s1-4}
+## 4) Figures vs. tables {#w13-s1-4}
 
 -   A figure shows a difference, trend or pattern at a glance. A table is for exact values, or for many items side by side
 -   ⚠️ Don't show the same data in a figure and a table
@@ -111,7 +111,7 @@ To cut 40 plots down to five main figures:
 
 ------------------------------------------------------------------------
 
-# 2. Example I: GSEA and a Heatmap of the Key Genes 🧾 {#w13-s2}
+# 2. Example I: GSEA and a Heatmap of the Key Genes {#w13-s2}
 
 A standard figure in RNA-seq papers: DE between patients and controls → GSEA to find the gene sets that move most (a) → the running score of one of them (b) → a heatmap of the genes that drive it, the **leading edge** (c).
 
@@ -139,13 +139,13 @@ Where they turn up in this example:
 
 Steps before the drawing that change the figure.
 
-### ① How the genes were chosen creates the blocks
+### ① Gene selection and block structure
 
 -   ⚠️ If genes are selected *because* they differ between the groups, a heatmap of them is guaranteed to show blocks: the selection created the pattern. This is **circular selection**, and it is extremely common
 -   ⚠️ A leading-edge heatmap is no different. The GSEA chose those genes, so they will look split. The heatmap shows which genes drive the score; it is not evidence that the groups differ. That evidence is the NES and FDR from the GSEA
 -   ✅ To show the difference itself as a heatmap, select genes on one split of the data and display them on the other. Or show an unselected set alongside
 
-### ② The background determines the result
+### ② Choosing the background
 
 ![Seven terms. One fact. And the fact may be an artifact of the background.](/assets/img/w13/enrichment_traps.svg){fig-align="center"}
 
@@ -205,7 +205,7 @@ print(ego.results.sort_values("Adjusted P-value")[["Term", "Odds Ratio", "Adjust
 
 :::
 
-### ③ GSEA on the ranked list, not a cut-off list
+### ③ GSEA on a ranked list
 
 ✅ Often better than an over-representation test: it uses the whole ranking rather than a thresholded list, so there is no arbitrary cut-off, and modest coordinated shifts are detectable. The leading edge in panel b above comes from here.
 
@@ -236,17 +236,17 @@ gseaGO.res2d[["Term", "NES", "FDR q-val"]].head(6)
 
 :::
 
-### ④ Name genes, not terms
+### ④ Naming the driver genes
 
 "Enriched for immune response" is compatible with almost any inflammatory tissue. **"Interferon signalling, driven by *IFI44L*, *ISG15* and *MX1*"** is a sentence a reader can act on, and check. The leading edge gives you those gene names.
 
 ------------------------------------------------------------------------
 
-# 3. Example II: Cell Type Composition 🧩 {#w13-s3}
+# 3. Example II: Cell Type Composition {#w13-s3}
 
 These are Figures 1–2 of the order cards in §1. Almost every scRNA-seq paper has a figure comparing cell composition between conditions. Even for the same kind of data, a different question needs a different figure. The two figures below rebuild a revision from a real analysis with simulated data (infected vs control mouse spleen).
 
-## 1) Which cell type changes most? {#w13-s3-1}
+## 1) Comparing change across cell types {#w13-s3-1}
 
 ![Same data, same bars. Sorting and labelling alone put the answer in the first row.](/assets/img/w13/composition_celltypes.svg){fig-align="center"}
 
@@ -257,7 +257,7 @@ The question is "which cell type changes most between conditions?", so the figur
 -   ✅ **Write the fold as a number.** Don't make the reader compare bar ends by eye
 -   ⚠️ **Scale both samples to the same size before splitting the bar.** On raw counts, every bar leans toward the sample with more cells, and 0.5 no longer means "no change"
 
-## 2) What grows within neutrophils? {#w13-s3-2}
+## 2) Comparing neutrophil subsets {#w13-s3-2}
 
 Neutrophils changed most, so the next question is which neutrophils. The data has the same form as in 1) (composition by condition), but now the subsets are the subject.
 
@@ -269,7 +269,7 @@ Neutrophils changed most, so the next question is which neutrophils. The data ha
 -   ⚠️ **Check the cell numbers behind each fold.** Only 13 control neutrophils are proliferating. A fold resting on a handful of cells needs a per-animal check such as FACS (Figure 3 of the order cards). With one library per condition, a fold describes; it does not test
 
 ::: {.callout-tip collapse="true"}
-## Same composition, different figure
+## Comparing composition plot types
 
 | | 1) All cell types | 2) Neutrophil subsets |
 |--------------|-----------------------------|-----------------------------|
@@ -283,7 +283,7 @@ Neutrophils changed most, so the next question is which neutrophils. The data ha
 
 ------------------------------------------------------------------------
 
-# 4. Hands-On 💻 {#w13-s4}
+# 4. Hands-On {#w13-s4}
 
 ## 1) Write your figure order cards {#w13-s4-1}
 
@@ -293,7 +293,7 @@ Three to five cards, for your W14 project or an analysis you are doing now.
 -   ② Read only the conclusion sentences, in order. Do they read like the results of an abstract?
 -   ③ Swap cards with a partner and say where the argument stalls when read in order
 
-## 2) Take apart the figure you brought {#w13-s4-2}
+## 2) Reviewing the figure you brought {#w13-s4-2}
 
 Work in pairs. For your neighbour's figure:
 
@@ -388,7 +388,7 @@ plt.show()
 
 💡 This takes two minutes and changes results often enough to be worth doing every time.
 
-## 5) Before next week {#w13-s4-5}
+## 5) Preparing for W14 {#w13-s4-5}
 
 **[W14: your own project](w14_project_design.qmd).** Bring a one-sentence research question and a note of what data you could realistically get hold of. Bring your order cards from hands-on 1) too, if you have them.
 

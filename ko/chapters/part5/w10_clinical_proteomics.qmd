@@ -32,7 +32,7 @@ knitr:
 
 ------------------------------------------------------------------------
 
-# 1. ⚠️ Missing values 🕳️ {#w10-s1}
+# 1. Missing values {#w10-s1}
 
 본격적인 분석 전에, missing value 처리를 먼저 해야 함! (RNA-seq와 다른 점)
 
@@ -61,9 +61,9 @@ knitr:
 
 ------------------------------------------------------------------------
 
-# 2. Statistical test 📊 {#w10-s2}
+# 2. Statistical test {#w10-s2}
 
-## 1) t-test 말고 `limma`인 이유 {#w10-s2-1}
+## 1) `limma`와 t-test {#w10-s2-1}
 
 Proteomics dataset은 넓고 짧음: protein 수천 개, sample 수십 개. Protein별 t-test를 하면 분산 추정이 아주 적은 관측치에 기대서 불안정
 
@@ -135,13 +135,13 @@ res.head(10)
 
 ------------------------------------------------------------------------
 
-# 3. ⚠️ DEP towards biomarker 🪜 {#w10-s3}
+# 3. DEP에서 biomarker로 {#w10-s3}
 
 Condition 간 유의한 protein(DEP; differentially expressed protein)은 이제 시작일 뿐임 (단계마다 측정법이 어떻게 바뀌는지: 🔗 [W9 §4.2](w9_proteomics_tech.qmd#w9-s4-2))
 
 ![](../../../assets/img/w10/biomarker_funnel.svg){fig-align="center"}
 
-## 1) 자주 헷갈리는 biomarker 세 종류 {#w10-s3-1}
+## 1) Biomarker의 세 종류 {#w10-s3-1}
 
 | 종류 | 묻는 것 | 필요한 것 |
 |--------------------|--------------------------|--------------------------|
@@ -151,7 +151,7 @@ Condition 간 유의한 protein(DEP; differentially expressed protein)은 이제
 
 ⚠️ **Predictive biomarker가 가장 어려운데 가장 자주 주장됨.** "반응자가 비반응자보다 수치가 높았다"는 결과는 치료와 무관하게 그냥 예후 좋은 병을 가리키는 marker여도 똑같이 나옴
 
-## 2) ⚠️ AUC 0.94 = useful biomarker? {#w10-s3-2}
+## 2) AUC와 임상적 유용성 {#w10-s3-2}
 
 ![](../../../assets/img/w10/wrong_comparison.svg){fig-align="center"}
 
@@ -160,7 +160,7 @@ Condition 간 유의한 protein(DEP; differentially expressed protein)은 이제
 -   **보통의 논문: patient vs. healthy control** (대개 진행성 암 vs 건강한 자원자). 눈앞의 환자는 둘 다 아님
 
 ::: {.callout-warning collapse="true"}
-## 두 번째 문제: 어디서 채혈했나
+## 채혈 조건의 차이
 
 환자군은 종양 병동에서, 대조군은 건강검진센터에서 채혈함. 그래서 채혈 tube, 처리까지 시간, 공복 여부가 군 간에 전부 체계적으로 다름 (🔗 [W9 §6](w9_proteomics_tech.qmd#w9-s6)). AUC의 일부는 **어디서 채혈했는지**를 잰 것
 :::
@@ -169,7 +169,7 @@ Condition 간 유의한 protein(DEP; differentially expressed protein)은 이제
 
 -   **유용한 biomarker란 조기 진단, 또는 비슷한 증상을 보이는 질환들 사이의 정확한 진단에 쓸 수 있는 것**. 그러려면 내원 시점의 조기 암과 증상이 비슷한 다른 질환을 갈라야 함
 
-## 3) 유병률 >>> AUC {#w10-s3-3}
+## 3) 유병률과 양성예측도 {#w10-s3-3}
 
 AUC는 유병률과 무관하지만 **PPV(양성예측도)는 유병률에 좌우됨**
 
@@ -186,7 +186,7 @@ AUC는 유병률과 무관하지만 **PPV(양성예측도)는 유병률에 좌�
 
 ------------------------------------------------------------------------
 
-# 4. 실제 가능한 study design 📋 {#w10-s4}
+# 4. Study design {#w10-s4}
 
 **① 임상 결정을 명시.** "X의 biomarker 찾기" x → *"지금 추측에 기대는 바로 그 시점에 A와 B를 구분"*
 
@@ -201,7 +201,7 @@ AUC는 유병률과 무관하지만 **PPV(양성예측도)는 유병률에 좌�
 **⑥ 성공 기준을 미리 정하기**: AUC 기준이 아니라 어떤 결정이 바뀌는지로
 
 ::: {.callout-tip collapse="true"}
-## 전공의가 실제로 할 수 있는 버전
+## 전공의 연구를 위한 축소 설계
 
 새 전향적 cohort가 없어도 시작 가능
 
@@ -213,9 +213,9 @@ AUC는 유병률과 무관하지만 **PPV(양성예측도)는 유병률에 좌�
 
 ------------------------------------------------------------------------
 
-# 5. 실습 💻 {#w10-s5}
+# 5. 실습 {#w10-s5}
 
-## 1) Missing 느껴보기 {#w10-s5-1}
+## 1) Missing value 확인 {#w10-s5-1}
 
 ⚠️ 이 dataset은 simulation (환자 검체는 공유 불가). **Batch와 condition이 일부 교란:**
 
@@ -270,7 +270,7 @@ plt.show()
 
 💡 두 번째 plot에서 뚜렷한 음의 추세가 보이면 MNAR. Supplement에 넣기
 
-## 2) Confounder factor 보정하기 {#w10-s5-2}
+## 2) Confounder 보정 {#w10-s5-2}
 
 ::: {.panel-tabset group="lang"}
 
@@ -301,7 +301,7 @@ int((res.adj_P < 0.05).sum())
 
 :::
 
-## 3) ✅ 한 가지를 세 번 바꾸기 {#w10-s5-3}
+## 3) 설정 바꿔 보기 {#w10-s5-3}
 
 ::: {.panel-tabset group="lang"}
 
@@ -329,7 +329,7 @@ int((res.adj_P < 0.05).sum())
 
 ⚠️ ③이 핵심. In-sample AUC와 held-out AUC의 차이가 곧 overfitting의 크기. 보통 예상보다 큼
 
-## 4) 설계 과제 이어서 {#w10-s5-4}
+## 4) 설계 과제 {#w10-s5-4}
 
 🔗 [W9 §7.3](w9_proteomics_tech.qmd#w9-s7-3)에서 설계한 연구에 추가:
 

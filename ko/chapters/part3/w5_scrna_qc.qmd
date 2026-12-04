@@ -34,9 +34,9 @@ knitr:
 
 ------------------------------------------------------------------------
 
-# 1. Bulk가 볼 수 없는 것 🔬 {#w5-s1}
+# 1. Bulk와 single-cell의 차이 {#w5-s1}
 
-## 1) 숫자(gene count)는 하나인데 세 가지 시나리오가 가능.. {#w5-s1-1}
+## 1) Bulk 데이터의 한계 {#w5-s1-1}
 
 ![](../../../assets/img/w5/bulk_vs_singlecell.svg){fig-align="center"}
 
@@ -75,7 +75,7 @@ Single cell은 비싸기 때문에 bulk로 충분한 경우는 굳이x
 
 ------------------------------------------------------------------------
 
-# 2. 장비에 넣기 전에 내리는 결정 🤔 {#w5-s2}
+# 2. 실험 설계 {#w5-s2}
 
 ## 1) Platform의 trade-off {#w5-s2-1}
 
@@ -114,7 +114,7 @@ scRNA-seq는 **fresh**한 살아 있는 조직을 온전한 cell로 dissociation
 | Intronic read | 낮음 | 높음. nucleus에는 unspliced pre-mRNA가 많음 |
 
 ::: {.callout-warning collapse="true"}
-## 연구를 설계할 때 기억할 두 가지
+## Dissociation artifact
 
 -   ⚠️ **Immediate-early gene은 대표적인 false positive.** *FOS*, *JUN*, *EGR1*로 정의된 cluster는 "activated" state가 아니라 dissociation artifact인 경우가 매우 많음! 한 condition이 bench에 더 오래 있었다면 더 활성화된 것처럼 보이는..
 -   ⚠️ **Depletion 주장은 자세히 볼 것.** 데이터만으로는 "질환에서 cell type X가 감소했다"와 "질환 조직에서 cell type X를 분리하기 더 어렵다"를 구분할 수 없음
@@ -130,7 +130,7 @@ scRNA-seq는 **fresh**한 살아 있는 조직을 온전한 cell로 dissociation
 
 ------------------------------------------------------------------------
 
-# 3. 데이터 전처리 🧮 {#w5-s3}
+# 3. 데이터 전처리 {#w5-s3}
 
 ## 1) standard pipeline: droplet에서 matrix까지 {#w5-s3-1}
 
@@ -223,7 +223,7 @@ Cell마다 숫자 3개:
 ![](../../../assets/img/w5/qc_thresholds.svg){fig-align="center"}
 
 ::: {.callout-important collapse="true"}
-## 모든 threshold는 각자 데이터 특성에 맞게! (QC 자동화는 말도 안 되는 소리)
+## Threshold 설정 원칙
 
 -   Mito cutoff 5%는 많이 쓰지만, mitochondria가 실제로 많은 **cardiomyocyte에는 틀린 기준**. tissue/celltype마다 다르게 해야함!!
 -   `min.features = 500`은 debris뿐 아니라 **platelet, 일부 granulocyte, 작고 RNA가 적은 cell**도 제거
@@ -359,7 +359,7 @@ ad.obs.doublet.value_counts()
 | **Dying cell** | 높은 mitochondrial fraction, 낮은 gene count | 조직에 맞는 mito % threshold |
 
 ::: {.callout-tip collapse="true"}
-## Doublet이 먼저? QC가 먼저?
+## Doublet 제거와 QC의 순서
 
 두 tool의 공식 문서가 서로 반대:
 
@@ -424,7 +424,7 @@ Sample이 여러 개면 cell이 cell type보다 **donor나 batch**별로 먼저 
 ⚠️ 과보정하면 질환 특이적인 state가 지워질 수 있음 (🔗 [W6 §1](w6_scrna_dynamics.qmd#w6-s1))
 
 ::: {.callout-note collapse="true"}
-## VI universe: 엔진 하나, model 여러 개
+## scvi-tools 계열 모델
 
 scVI는 한 family(**scvi-tools** library)의 첫 번째 member. 모두 같은 엔진을 씀:
 
@@ -460,9 +460,9 @@ scVI는 한 family(**scvi-tools** library)의 첫 번째 member. 모두 같은 �
 ```
 :::
 
-# 4. Cell type 찾기 🗺️ {#w5-s4}
+# 4. Cell type 찾기 {#w5-s4}
 
-## 1) cell을 묶기 위한 neighbor {#w5-s4-1}
+## 1) Neighbor graph {#w5-s4-1}
 
 > Clustering과 UMAP은 gene을 직접 안 봄. PC space에서 만든, **어느 cell이 어느 cell과 가까운지를 나타낸 graph**를 봄
 
@@ -507,7 +507,7 @@ Resolution은 modularity score 안의 항. 값이 클수록 작은 community를 
 -   높은 resolution에서 생긴 새 cluster가 실제로 고유한 marker를 가지는지, 아니면 같은 marker의 정도 차이인지
 
 ::: {.callout-note collapse="true"}
-## Cluster는 cell type이 아니다
+## Cluster와 cell type의 차이
 
 Cluster에는 아래와 같은 것도 반영될 수 있음:
 
@@ -537,7 +537,7 @@ Cluster에는 아래와 같은 것도 반영될 수 있음:
 ⚠️ t-SNE가 둥글게 보이는 건 t-분포 때문이 아님. 오히려 heavy tail 덕분에 간격이 생김. 둥글고 느슨한 모양은 **neighbour끼리 당기는 힘이 약해서**이고, 배치가 제멋대로인 건 **random start** 때문. t-SNE를 PCA로 시작하고 당기는 힘을 키우면 UMAP처럼 보임
 
 ::: {.callout-note collapse="true"}
-## UMAP이 알려주지 않는 것
+## UMAP 해석 시 주의점
 
 ❌ **Cluster 사이 거리 중요x.** 멀리 떨어진 두 cluster가 가까운 두 cluster보다 더 다르다 (x)\
 ❌ **Cluster 면적 중요x.** 크기 from embedding, not from cell number\
@@ -577,7 +577,7 @@ UMAP은 시각화일 뿐. 통계 분석은 high-dimensional space에서 계산�
 
 ------------------------------------------------------------------------
 
-# 5. 통계 분석 (DEG) 📊 {#w5-s5}
+# 5. 통계 분석 (DEG) {#w5-s5}
 
 ## 1) 사용할 값 {#w5-s5-1}
 
@@ -608,7 +608,7 @@ UMAP은 시각화일 뿐. 통계 분석은 high-dimensional space에서 계산�
 ![](../../../assets/img/w5/pseudobulk.svg){fig-align="center"}
 
 ::: {.callout-important collapse="true"}
-## Donor 한 명에서 나온 cell은 독립적인 sample이 아니다
+## Pseudoreplication
 
 Donor 6명에서 나온 cell 5,400개에 Wilcoxon test를 적용하면 cell을 5,400개의 독립 관측치로 취급함. 실제로는 같은 사람의 cell이 그 사람의 genetics, environment, medication, batch, processing을 공유하므로 독립적이지 않음
 
@@ -687,9 +687,9 @@ pb.shape   # (cell type, donor) pseudo-samples × genes
 
 ------------------------------------------------------------------------
 
-# 6. 실습 💻 {#w5-s6}
+# 6. 실습 {#w5-s6}
 
-## 1) 코딩 없이: atlas가 이미 답하고 있는가? {#w5-s6-1}
+## 1) Cell atlas 검색 {#w5-s6-1}
 
 [**CELLxGENE**](https://cellxgene.cziscience.com) → 전문 분야와 관련된 gene 검색
 
@@ -765,7 +765,7 @@ sc.pl.umap(ad, color="leiden", legend_loc="on data")
 
 :::
 
-## 3) ✅ 한 가지 바꾸기 {#w5-s6-3}
+## 3) 설정 하나 바꿔 보기 {#w5-s6-3}
 
 ::: {.panel-tabset group="lang"}
 
@@ -809,7 +809,7 @@ sc.pl.umap(ad, color="leiden", legend_loc="on data")
 
 :::
 
-## 4) 다음 주를 위해 저장하기 {#w5-s6-4}
+## 4) 결과 저장 {#w5-s6-4}
 
 ::: {.panel-tabset group="lang"}
 

@@ -27,7 +27,7 @@ By the end of this chapter you should be able to:
 
 ------------------------------------------------------------------------
 
-# 1. Narrowing the Question 🎯 {#w14-s1}
+# 1. Narrowing the Question {#w14-s1}
 
 ![Each step narrows the scope, and the last version is the only one you can act on.](/assets/img/w14/scoping.svg){fig-align="center"}
 
@@ -50,11 +50,11 @@ If you cannot fill every blank, the missing blank is your next task, and it is u
 
 ------------------------------------------------------------------------
 
-# 2. ⚠️ Feasibility, Honestly 🗺️ {#w14-s2}
+# 2. Feasibility {#w14-s2}
 
 ![Most first projects fail in the bottom-left, and almost nobody notices until month five.](/assets/img/w14/feasibility.svg){fig-align="center"}
 
-## 1) What "data you already have" actually includes {#w14-s2-1}
+## 1) Checking the data you have {#w14-s2-1}
 
 Residents consistently underestimate this list:
 
@@ -66,7 +66,7 @@ Residents consistently underestimate this list:
 
 💡 The best resident projects usually combine **one existing dataset** with **one clinical question nobody in the original study cared about**.
 
-## 2) The honest costs {#w14-s2-2}
+## 2) Time and cost {#w14-s2-2}
 
 | Step | Realistic time |
 |-------------------------|-----------------------------------------|
@@ -81,11 +81,11 @@ Residents consistently underestimate this list:
 
 ------------------------------------------------------------------------
 
-# 3. Plan the Figures First 🖼️ {#w14-s3}
+# 3. Planning the Figures {#w14-s3}
 
 ![If you cannot describe Figure 2 before starting, the question is not specific enough.](/assets/img/w14/capstone_plan.svg){fig-align="center"}
 
-## 1) Name your rung {#w14-s3-1}
+## 1) Choosing your level of evidence {#w14-s3-1}
 
 From 🔗 [W8 §3](../part4/w8_spatial_integration.qmd#w8-s3): description → hypothesis → consistent with → supported → demonstrated.
 
@@ -93,10 +93,10 @@ A resident project realistically reaches **③ consistent with**. That is publis
 
 ⚠️ What fails at review is not stopping at ③. It is using ⑤'s verb with ③'s evidence.
 
-## 2) ✅ A negative result is a complete project {#w14-s3-2}
+## 2) Negative results {#w14-s3-2}
 
 ::: {.callout-tip collapse="true"}
-## What makes a negative result complete
+## What a negative result needs
 
 Not "we found nothing". Rather:
 
@@ -110,7 +110,7 @@ That is a better contribution than a fishing expedition that found a p-value. An
 
 ------------------------------------------------------------------------
 
-# 4. The One-Page Protocol 📄 {#w14-s4}
+# 4. One-Page Protocol {#w14-s4}
 
 Write this before you touch data. One page, ten headings.
 
@@ -128,7 +128,7 @@ Write this before you touch data. One page, ten headings.
 ```
 
 ::: {.callout-important collapse="true"}
-## Heading 10 is the one people skip, and the one that saves months
+## Item 10: stopping rules
 
 Decide now what result would make you stop.
 
@@ -141,9 +141,9 @@ Decide now what result would make you stop.
 
 ------------------------------------------------------------------------
 
-# 5. Workshop 💻 {#w14-s5}
+# 5. Workshop {#w14-s5}
 
-## 1) Ten minutes each, in pairs {#w14-s5-1}
+## 1) Paired feedback {#w14-s5-1}
 
 -   ① **State your question** in one sentence. Your partner repeats it back. Did they get it right?
 -   ② **Which quadrant** is it in (§2)? Be honest
@@ -153,14 +153,14 @@ Decide now what result would make you stop.
 -   ⑥ **Heading 10 (stopping rule)**: what would make you stop?
 
 ::: {.callout-warning collapse="true"}
-## The three failure modes you will hear most often today
+## Common failure modes
 
 -   ❌ **Too broad.** "I want to look at the immune microenvironment." Apply §1 until a comparison appears
 -   ❌ **n is wrong.** "I have 40,000 cells." From how many patients? (🔗 [W5 §5](../part3/w5_scrna_qc.qmd#w5-s5))
 -   ❌ **Data does not exist yet.** "I'll collect fresh samples." How many will you have in six months? Usually the honest number is under ten
 :::
 
-## 2) Before the final session {#w14-s5-2}
+## 2) Preparing for the final session {#w14-s5-2}
 
 **Deliverables:**
 
@@ -183,7 +183,7 @@ Clinical implication  1 min   what changes if this is true
 
 ------------------------------------------------------------------------
 
-# 6. Where This Leaves You 🎓 {#w14-s6}
+# 6. Course Wrap-Up {#w14-s6}
 
 You started this course able to run bulk RNA-seq and produce a gene list.
 
@@ -192,7 +192,7 @@ You can now read a GWAS and say what it does not show; judge whether a PRS appli
 None of that is coding. All of it is judgment, and it is the part that could not be delegated.
 
 ::: {.callout-tip collapse="true"}
-## The three habits worth keeping
+## Three research habits
 
 -   ✅ **Ask what the unit of replication is.** In every paper, every meeting, every design. It is the single highest-yield question in this field
 -   ✅ **Look up whether the answer already exists** before generating data. One hour in the browser, routinely, has saved entire grants

@@ -33,15 +33,15 @@ By the end of this chapter you should be able to:
 
 ------------------------------------------------------------------------
 
-# 1. Integration and What It Costs 🔗 {#w6-s1}
+# 1. Integration {#w6-s1}
 
-## 1) The problem integration solves {#w6-s1-1}
+## 1) Purpose of integration {#w6-s1-1}
 
 In single-cell data the **donor** is usually the dominant source of variation. Cells cluster by patient before they cluster by cell type. That makes the data uninterpretable as biology.
 
 **Integration methods** (Harmony, scVI, Seurat RPCA, scANVI) find a shared representation in which cells of the same type from different donors sit together.
 
-## 2) ⚠️ The assumption hidden in integration {#w6-s1-2}
+## 2) Assumptions of integration {#w6-s1-2}
 
 ![Both right-hand panels look perfectly mixed. Only one colouring reveals what happened.](/assets/img/w6/integration_overcorrection.svg){fig-align="center"}
 
@@ -56,7 +56,7 @@ The assumption: **the same cell types exist in every batch, and any batch-associ
 So aggressive integration merges these differences away, and the resulting UMAP looks beautifully mixed.
 
 ::: {.callout-important collapse="true"}
-## The diagnostic, and why it is rarely shown
+## Diagnosing integration
 
 -   ✅ Colour by batch **and** by cell type. Publish both
 -   ✅ Confirm that known cell-type markers still separate after integration
@@ -68,15 +68,15 @@ So aggressive integration merges these differences away, and the resulting UMAP 
 💡 Back to the motivating question: a perfectly mixed UMAP and a disease-specific state are **in tension**. Not impossible, but the paper owes you the second colouring.
 :::
 
-## 3) ⚠️ When integration cannot help at all {#w6-s1-3}
+## 3) Limits of integration {#w6-s1-3}
 
 If disease status is perfectly confounded with batch (all patients processed on one day, all controls on another), **no integration method can separate them.** Exactly the argument from 🔗 [W1 §3.3](../part1/w1_intro.qmd#w1-s3-3), and just as unrecoverable here.
 
 ------------------------------------------------------------------------
 
-# 2. Trajectory and Pseudotime 🧭 {#w6-s2}
+# 2. Trajectory and Pseudotime {#w6-s2}
 
-## 1) The idea {#w6-s2-1}
+## 1) Basic concept {#w6-s2-1}
 
 Biology is dynamic; a single-cell experiment is a snapshot. If cells were caught mid-process, they can be **ordered** along an axis of transcriptional similarity, giving a **pseudotime**.
 
@@ -86,12 +86,12 @@ Biology is dynamic; a single-cell experiment is a snapshot. If cells were caught
 
 Tools: **Monocle3**, **Slingshot**, **PAGA**.
 
-## 2) ⚠️ The algorithm always succeeds {#w6-s2-2}
+## 2) Validating a trajectory {#w6-s2-2}
 
 ![Same tool, same settings, same confident output.](/assets/img/w6/trajectory_caveats.svg){fig-align="center"}
 
 ::: {.callout-warning collapse="true"}
-## Three caveats worth stating plainly
+## Three caveats
 
 -   ⚠️ **A trajectory inference algorithm returns a trajectory for any dataset**, including one with no underlying process. There is no "no trajectory found" output
 -   ⚠️ **Pseudotime is not time.** It measures neither rate nor duration. Two cells far apart in pseudotime may be minutes or months apart in reality. The ordering may also be reversed
@@ -112,7 +112,7 @@ RNA velocity adds **direction** by comparing unspliced (new) to spliced (mature)
 
 ------------------------------------------------------------------------
 
-# 3. Inferring Mechanism from Co-expression 📡 {#w6-s3}
+# 3. Inferring Mechanism from Co-expression {#w6-s3}
 
 Same raw material: **co-expression** within one snapshot. Only where you look differs:
 
@@ -175,7 +175,7 @@ Tools: **pySCENIC** (Python, the one used in practice), SCENIC (R, the original,
 -   Applied: tumour **meta-programs**. Run NMF per tumour → programs that recur across a thousand tumours (cell cycle, stress, hypoxia, EMT-like, IFN…)
 
 ::: {.callout-note collapse="true"}
-## Why WGCNA, standard in bulk, is used less in single cells
+## WGCNA and single-cell data
 
 WGCNA = gene × gene correlation network → soft threshold → modules (eigengenes) → module–trait correlation. The standard tool in bulk RNA-seq.
 
@@ -202,7 +202,7 @@ CellPhoneDB, CellChat and NicheNet score ligand–receptor pairs between cluster
 
 💡 NicheNet is different in kind, because it links the two axes: it asks whether a ligand's (between cells) *downstream target genes* are induced inside the receiver cell (within a cell). Still correlative, but a stronger correlation than co-expression alone.
 
-## 3) Using them honestly (both) {#w6-s3-3}
+## 3) Interpreting both approaches {#w6-s3-3}
 
 -   ✅ **As a hypothesis generator**: "which TF / which program / which axis is worth testing?" is exactly what these tools are for
 -   ✅ **Validated spatially (CCC)**: if the two cell types are physically adjacent (🔗 [W7](../part4/w7_spatial_basics.qmd)), the prediction becomes plausible
@@ -211,7 +211,7 @@ CellPhoneDB, CellChat and NicheNet score ligand–receptor pairs between cluster
 
 ------------------------------------------------------------------------
 
-# 4. Putting the Week Together 🧩 {#w6-s4}
+# 4. Strength of Evidence {#w6-s4}
 
 Everything in this chapter produces a confident-looking output from data that cannot fully support it. That is not a reason to avoid these methods. It is a reason to be precise about what they are.
 
@@ -226,7 +226,7 @@ Everything in this chapter produces a confident-looking output from data that ca
 | Ligand–receptor prediction | ❌ Hypothesis only | Discussion, or a grant aim |
 
 ::: {.callout-tip collapse="true"}
-## The sentence that gets a paper into trouble
+## An example of overclaiming
 
 *"Trajectory analysis revealed that fibroblasts differentiate into myofibroblasts, and cell–cell communication analysis showed that macrophage-derived TGF-β drives this transition."*
 
@@ -239,9 +239,9 @@ The second version is also the one that reads like a fundable next step.
 
 ------------------------------------------------------------------------
 
-# 5. Hands-On 💻 {#w6-s5}
+# 5. Hands-On {#w6-s5}
 
-## 1) Integration, with the honest diagnostic {#w6-s5-1}
+## 1) Integration and diagnostics {#w6-s5-1}
 
 ::: {.panel-tabset group="lang"}
 
@@ -464,7 +464,7 @@ plt.show()
 
 ✅ **Change one thing:** swap SPI1 (PU.1) for a TF you care about and compare its mRNA with its activity. How different are they? To compare conditions, average per donor, not per cell.
 
-## 5) Before next week {#w6-s5-5}
+## 5) Preparing for W7 {#w6-s5-5}
 
 **W7: spatial transcriptomics.** Come with an answer to one question about your own department:
 

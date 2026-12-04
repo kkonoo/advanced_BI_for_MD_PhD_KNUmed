@@ -33,7 +33,7 @@ By the end of this chapter you should be able to:
 
 ------------------------------------------------------------------------
 
-# 1. Network Basics 🕸️ {#w12-s1}
+# 1. Network Basics {#w12-s1}
 
 ## 1) Network and graph: nodes and edges {#w12-s1-1}
 
@@ -118,7 +118,7 @@ Biological networks differ by where their edges come from.
 -   ⚠️ The **resolution** setting decides how many modules you get, and there is no statistically correct value. So trust only modules that survive a change of resolution and seed
 -   💡 A module is a more stable result than a single gene: measurement noise is spread over many genes, and the result reads as "which process changed"
 
-## 6) ⚠️ The bias, and what networks are still good for {#w12-s1-6}
+## 6) Bias in network data, and its uses {#w12-s1-6}
 
 A protein–protein interaction network (PPI network) is an accumulation of **published experiments**. STRING, BioGRID and IntAct are curated literature, plus predictions trained on that literature.
 
@@ -127,7 +127,7 @@ Experiments concentrate on genes people already study. So node degree tracks **p
 ![The correlation is not subtle.](/assets/img/w12/network_bias.svg){fig-align="center"}
 
 ::: {.callout-important collapse="true"}
-## The answer to the motivating question is: not at all surprised
+## Answer to the motivating question
 
 TP53, EGFR and AKT1 come out as hubs for nearly every disease that has ever been studied with network analysis. They have tens of thousands of papers each, so they have edges to everything.
 
@@ -153,7 +153,7 @@ What networks are still good for:
 
 ------------------------------------------------------------------------
 
-# 2. From Gene to Drug 💊 {#w12-s2}
+# 2. From Gene to Drug {#w12-s2}
 
 There are three routes from your gene to an existing drug, and they give very different levels of evidence.
 
@@ -173,7 +173,7 @@ Targets with human genetic support are roughly **twice as likely** to succeed th
 -   **IL6R**: a variant mimicking IL-6 blockade associates with lower CHD risk, which supports tocilizumab's cardiovascular signal
 
 ::: {.callout-warning collapse="false"}
-## Direction of effect: the mistake with the worst consequences in this course
+## Direction of effect
 
 If the risk allele **increases** target activity, you want an inhibitor. If it **decreases** it, the target may be protective, and inhibiting it would make patients worse. What you need then is a drug that raises its activity (an agonist or activator), or replacement.
 
@@ -243,12 +243,12 @@ Measure how close a drug's targets sit to the disease genes in the network.
 
 ------------------------------------------------------------------------
 
-# 3. Six Questions Before Calling It a Target ✅ {#w12-s3}
+# 3. Drug Target Checklist {#w12-s3}
 
 ![Answering all six for one gene is a complete piece of work.](/assets/img/w12/target_checklist.svg){fig-align="center"}
 
 ::: {.callout-tip collapse="true"}
-## Question 5 in more detail: humans have already run your safety study
+## Question 5: safety from LoF carriers
 
 People carrying natural loss-of-function variants in your target are a preview of what inhibiting it does over a lifetime.
 
@@ -261,11 +261,11 @@ People carrying natural loss-of-function variants in your target are a preview o
 
 ------------------------------------------------------------------------
 
-# 4. Hands-On 💻 {#w12-s4}
+# 4. Hands-On {#w12-s4}
 
 Bring the prioritisation table from 🔗 [W11 §6.1](w11_multiomics.qmd#w11-s6-1).
 
-## 1) No code: profile your surviving gene {#w12-s4-1}
+## 1) Reviewing a candidate gene {#w12-s4-1}
 
 [**Open Targets**](https://platform.opentargets.org) → your gene → its target profile.
 
@@ -277,7 +277,7 @@ Bring the prioritisation table from 🔗 [W11 §6.1](w11_multiomics.qmd#w11-s6-1
 
 ✅ Write the answers as five sentences. That is §3's checklist, done.
 
-## 2) Build a small network, then check yourself {#w12-s4-2}
+## 2) Building a small network {#w12-s4-2}
 
 ::: {.panel-tabset group="lang"}
 
@@ -416,7 +416,7 @@ print("observed:", round(observed, 2), " null mean:", round(np.mean(null), 2))
 ```
 :::
 
-## 4) Before next week {#w12-s4-4}
+## 4) Preparing for W13 {#w12-s4-4}
 
 **[W13 — interpretation and visualisation](../part7/w13_visualization.qmd).** Bring **one figure** from your own work or from a paper you are reading. We will take it apart.
 

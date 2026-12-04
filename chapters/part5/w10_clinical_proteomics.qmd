@@ -32,7 +32,7 @@ By the end of this chapter you should be able to:
 
 ------------------------------------------------------------------------
 
-# 1. ⚠️ Missing Values 🕳️ {#w10-s1}
+# 1. Missing Values {#w10-s1}
 
 Before the real analysis starts, you have to deal with missing values first! (unlike RNA-seq)
 
@@ -61,9 +61,9 @@ All four are **assumptions**, not cleaning steps.
 
 ------------------------------------------------------------------------
 
-# 2. Statistical Test 📊 {#w10-s2}
+# 2. Statistical Test {#w10-s2}
 
-## 1) Why `limma` and not a t-test {#w10-s2-1}
+## 1) `limma` vs. t-test {#w10-s2-1}
 
 Proteomics datasets are wide and short: thousands of proteins, tens of samples. A per-protein t-test is unstable because each variance estimate rests on very few observations.
 
@@ -135,13 +135,13 @@ res.head(10)
 
 ------------------------------------------------------------------------
 
-# 3. ⚠️ From DEP towards a Biomarker 🪜 {#w10-s3}
+# 3. From DEP to Biomarker {#w10-s3}
 
 A protein that is significant between conditions (a DEP; differentially expressed protein) is only the start (how the measurement changes along the way: 🔗 [W9 §4.2](w9_proteomics_tech.qmd#w9-s4-2)).
 
 ![](/assets/img/w10/biomarker_funnel.svg){fig-align="center"}
 
-## 1) Three kinds of biomarker, often confused {#w10-s3-1}
+## 1) Three types of biomarker {#w10-s3-1}
 
 | Type | Asks | Requires |
 |--------------------|--------------------------|--------------------------|
@@ -151,7 +151,7 @@ A protein that is significant between conditions (a DEP; differentially expresse
 
 ⚠️ **Predictive is the hardest and the most often claimed.** "Responders had higher levels than non-responders" is compatible with the marker simply indicating better-prognosis disease, regardless of treatment.
 
-## 2) ⚠️ AUC 0.94 = a useful biomarker? {#w10-s3-2}
+## 2) AUC and clinical usefulness {#w10-s3-2}
 
 ![](/assets/img/w10/wrong_comparison.svg){fig-align="center"}
 
@@ -160,7 +160,7 @@ The answer to the motivating question: **no**, not from that study.
 -   **The typical paper: patients vs. healthy controls** (usually advanced cancer vs healthy volunteers). Your patient is neither
 
 ::: {.callout-warning collapse="true"}
-## The second problem: where the blood was drawn
+## Differences in sample collection
 
 Cases were bled in an oncology ward and controls at a screening centre, so collection tube, time to processing and fasting state all differ systematically between groups (🔗 [W9 §6](w9_proteomics_tech.qmd#w9-s6)). Some of that AUC reflects **where the blood was drawn**.
 :::
@@ -169,7 +169,7 @@ Cases were bled in an oncology ward and controls at a screening centre, so colle
 
 -   **A useful biomarker is one you can use for earlier diagnosis, or for an accurate diagnosis among conditions with similar symptoms**. To do that, it must separate early cancer from the conditions that mimic it, sampled at presentation
 
-## 3) Prevalence >>> AUC {#w10-s3-3}
+## 3) Prevalence and PPV {#w10-s3-3}
 
 AUC is prevalence-independent; **positive predictive value is not**.
 
@@ -186,7 +186,7 @@ Sensitivity 90%, specificity 90%:
 
 ------------------------------------------------------------------------
 
-# 4. A Study Design You Could Actually Run 📋 {#w10-s4}
+# 4. Study Design {#w10-s4}
 
 **① Name the clinical decision.** Not "find biomarkers for X" but *"distinguish A from B, at the moment I currently have to guess."*
 
@@ -201,7 +201,7 @@ Sensitivity 90%, specificity 90%:
 **⑥ Decide in advance what would count as success**, in terms of a decision changed, not an AUC threshold.
 
 ::: {.callout-tip collapse="true"}
-## The version of this a resident can actually do
+## A scaled-down design for residents
 
 You do not need a new prospective cohort to start.
 
@@ -213,9 +213,9 @@ You do not need a new prospective cohort to start.
 
 ------------------------------------------------------------------------
 
-# 5. Hands-On 💻 {#w10-s5}
+# 5. Hands-On {#w10-s5}
 
-## 1) Get a feel for the missingness {#w10-s5-1}
+## 1) Exploring missing values {#w10-s5-1}
 
 ⚠️ The dataset is simulated (patient specimens cannot be shared). **Batch is partly confounded with condition:**
 
@@ -270,7 +270,7 @@ plt.show()
 
 💡 A clear negative trend in the second plot means MNAR. Put it in your supplement.
 
-## 2) Adjust for confounders {#w10-s5-2}
+## 2) Adjusting for confounders {#w10-s5-2}
 
 ::: {.panel-tabset group="lang"}
 
@@ -301,7 +301,7 @@ int((res.adj_P < 0.05).sum())
 
 :::
 
-## 3) ✅ Change one thing, three times {#w10-s5-3}
+## 3) Changing settings {#w10-s5-3}
 
 ::: {.panel-tabset group="lang"}
 
@@ -329,7 +329,7 @@ int((res.adj_P < 0.05).sum())
 
 ⚠️ Start with ③. The gap between the in-sample AUC and the held-out AUC is the size of your overfitting, and it is usually larger than people expect.
 
-## 4) Design task, continued {#w10-s5-4}
+## 4) Design task {#w10-s5-4}
 
 Take the study you designed in 🔗 [W9 §7.3](w9_proteomics_tech.qmd#w9-s7-3) and add:
 

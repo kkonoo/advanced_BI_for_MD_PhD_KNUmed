@@ -28,9 +28,9 @@ execute:
 
 ------------------------------------------------------------------------
 
-# 1. 분석이 끝난 뒤에도 다시 쓸 수 있는 코드 📜 {#w2-s1}
+# 1. R 스크립트 구성 {#w2-s1}
 
-## 1) 14개월 뒤 reviewer가 찾아온다 {#w2-s1-1}
+## 1) 흔한 분석 코드의 문제 {#w2-s1-1}
 
 마감에 쫓겨 작성한 분석 코드는 모습도 비슷하고, 나중에 겪는 일도 비슷합니다.
 
@@ -38,7 +38,7 @@ execute:
 
 ⚠️ 왼쪽 스크립트를 실제로 못 쓰게 만드는 것이 무엇인지 보세요. 정리되지 않은 이름이 아니라 **문서화되지 않은 제외 기준**입니다. `df_final[-c(3,17,22), ]`은 이유가 기록되지 않은 과학적 결정이며, 꼼꼼한 reviewer가 가장 먼저 물어볼 내용입니다.
 
-## 2) 파일 하나에 역할 하나 {#w2-s1-2}
+## 2) 스크립트 나누기 {#w2-s1-2}
 
 ```
 scripts/
@@ -81,7 +81,7 @@ dds <- DESeq(dds)
 
 ✅ Section은 RStudio의 outline pane에 나타납니다. ✅ 세 번째 section에 주목하세요. 결정의 **이유가 section 제목 안에** 있으므로 코드와 떨어질 수 없습니다.
 
-## 4) 함수: 언제 만들 것인가 {#w2-s1-4}
+## 4) 함수 만들기 {#w2-s1-4}
 
 규칙은 “항상 함수를 작성하라”가 아닙니다. **세 번째로 copy-paste할 때 멈추라**는 것입니다.
 
@@ -105,9 +105,9 @@ all_markers <- map_dfr(c("CD8 T", "CD4 T", "NK"), \(x) get_markers(seurat, x))
 
 ------------------------------------------------------------------------
 
-# 2. AI와 함께 일하기 ⚙️ {#w2-s2}
+# 2. AI 보조 코딩 {#w2-s2}
 
-## 1) 실제로 달라진 것 {#w2-s2-1}
+## 1) Vibe coding의 장점과 한계 {#w2-s2-1}
 
 자연어로 원하는 것을 설명하고 결과를 반복해서 개선하는 **vibe coding**은 2025년에 주류 작업 방식이 되었습니다. 임상의에게는 장벽 하나를 실제로 없애 줍니다. 질문에서 흥미로운 부분은 애초에 문법이 아니었습니다.
 
@@ -118,7 +118,7 @@ all_markers <- map_dfr(c("CD8 T", "CD4 T", "NK"), \(x) get_markers(seurat, x))
 | Error message 읽기 | ⚠️ Error message가 **없을 때** 문제를 알아차리기 |
 | R과 Python 사이 번역 | 출판한 내용에 대한 책임 |
 
-## 2) 작동하는 prompt {#w2-s2-2}
+## 2) Prompt 작성법 {#w2-s2-2}
 
 세 가지 요소가 필요합니다. **Context, task, constraints**입니다.
 
@@ -140,12 +140,12 @@ Constraints: dplyr + DESeq2 + here를 사용하라. padj 순으로 정렬한
 
 💡 마지막 constraints 줄은 매번 추가할 가치가 있습니다. Model이 design choice를 밝히게 하면 그 결정을 여러분이 확인할 수 있습니다.
 
-## 3) ⚠️ Verification gate {#w2-s2-3}
+## 3) 결과 검증 (Verification) {#w2-s2-3}
 
 ![이 수업의 모든 내용은 ③ 단계가 실제로 수행되는지에 달려 있습니다.](../../../assets/img/w2/ai_verification.svg){fig-align="center"}
 
 ::: {.callout-important collapse="true"}
-## “실행되었다”는 사실이 근거가 되지 못하는 이유
+## 실행 성공과 결과의 정확성
 
 전통적인 coding error는 **요란합니다**. 스크립트가 멈춥니다. 그래서 한 세대 전체가 “error가 없음”을 “정답”으로 여기게 되었습니다.
 
@@ -157,11 +157,11 @@ Constraints: dplyr + DESeq2 + here를 사용하라. padj 순으로 정렬한
 그래서 검증 질문은 “실행되었는가?”일 수 없습니다. **“출력의 형태와 크기가 내가 예상한 것인가?”**여야 합니다. 그러려면 먼저 기대값을 만들어 두어야 합니다.
 :::
 
-## 4) ⚠️ 세 가지 silent failure {#w2-s2-4}
+## 4) 세 가지 silent failure {#w2-s2-4}
 
 ![세 경우 모두 오류 없이 실행되고 올바른 class의 object를 반환하지만, 결과는 틀렸습니다.](../../../assets/img/w2/silent_failures.svg){fig-align="center"}
 
-## 5) 신뢰할 수 있는 영역과 그렇지 않은 영역 {#w2-s2-5}
+## 5) AI가 잘하는 일과 못하는 일 {#w2-s2-5}
 
 -   ✅ **신뢰할 만함**: plotting code, data reshaping, error message 설명, 언어 간 번역, 잘 알려진 package를 쓸 때 필요한 boilerplate 작성
 -   ⚠️ **주의 깊게 확인**: 통계적 선택, multiple-testing correction, join key, 최근 API가 바뀐 package가 포함된 모든 작업
@@ -169,13 +169,13 @@ Constraints: dplyr + DESeq2 + here를 사용하라. padj 순으로 정렬한
 
 ------------------------------------------------------------------------
 
-# 3. 재현 가능한 문서 📄 {#w2-s3}
+# 3. 재현 가능한 문서 {#w2-s3}
 
 ## 1) Copy-paste의 문제 {#w2-s3-1}
 
 ![Filter 한 줄만 추가하면 끝나는 쪽과, 다섯 군데를 손으로 고치다 초록이 틀리는 쪽의 차이입니다.](../../../assets/img/w2/copy_paste_vs_quarto.svg){fig-align="center"}
 
-## 2) 최소한으로 배우는 Quarto {#w2-s3-2}
+## 2) Quarto 기초 {#w2-s3-2}
 
 `.qmd` 파일은 실행 가능한 code block을 포함한 글입니다. Render하면 HTML, PDF 또는 Word가 됩니다.
 
@@ -223,9 +223,9 @@ Chunk 맨 위에 hash와 pipe가 붙은 comment로 작성합니다.
 
 ------------------------------------------------------------------------
 
-# 4. 최소한의 버전 관리 🔀 {#w2-s4}
+# 4. 버전 관리 (git) {#w2-s4}
 
-## 1) 임상의가 관심을 가져야 하는 이유 {#w2-s4-1}
+## 1) 버전 관리의 필요성 {#w2-s4-1}
 
 Software developer가 되기 위해서가 아닙니다. 다음이 가능해지기 때문입니다.
 
@@ -234,7 +234,7 @@ Software developer가 되기 위해서가 아닙니다. 다음이 가능해지�
 -   ✅ **Reviewer나 공동연구자가 코드를 실행할 수 있음**: zip 파일을 이메일로 보낼 필요가 없음
 -   ✅ **GitHub Pages로 보고서를 URL로 공개함**: 논문에 주소를 넣을 수 있음
 
-## 2) 다섯 가지 명령 {#w2-s4-2}
+## 2) 기본 git 명령어 {#w2-s4-2}
 
 ```{bash}
 # once per machine
@@ -261,7 +261,7 @@ renv/library/
 ```
 
 ::: {.callout-warning collapse="true"}
-## History에 한 번 들어가면 history에 남는다
+## 환자 데이터를 commit하지 않기
 
 나중 commit에서 파일을 삭제해도 repository에서 없어지지 않습니다. 이전 version을 복구할 수 있으며, public repository라면 여전히 공개된 상태입니다.
 
@@ -280,7 +280,7 @@ quarto publish gh-pages
 
 ------------------------------------------------------------------------
 
-# 5. 실습 💻 {#w2-s5}
+# 5. 실습 {#w2-s5}
 
 ## 1) 내 스크립트 손보기 {#w2-s5-1}
 
@@ -292,7 +292,7 @@ quarto publish gh-pages
 -   ④ 모든 absolute path를 `here::here()`로 바꾸기
 -   ⑤ `renv::snapshot()`
 
-## 2) ⚠️ 자신이 작성하지 않은 코드 검증하기 {#w2-s5-2}
+## 2) 자신이 작성하지 않은 코드 검증하기 {#w2-s5-2}
 
 오류 없이 실행되지만 §2.4에서 설명한 유형의 오류 하나가 숨겨진 30줄짜리 스크립트를 드립니다. **어느 줄인지 알려주지 않은 상태에서** 오류를 찾아야 합니다.
 
@@ -308,11 +308,11 @@ cat("unmatched       :", sum(is.na(merged$gene_1)), "\n")
 
 💡 시간을 재어보세요. 대부분은 shape check를 사용하면 5분 안에 찾지만, 검사 없이는 전혀 찾지 못합니다.
 
-## 3) Quarto 보고서 하나 {#w2-s5-3}
+## 3) Quarto 보고서 만들기 {#w2-s5-3}
 
 이미 가지고 있는 결과 중 하나를 골라 **어떤 숫자도 손으로 입력하지 않은** 한 페이지짜리 `.qmd`를 작성하세요. HTML과 Word로 render합니다.
 
-## 4) 다음 주 전까지 {#w2-s5-4}
+## 4) 3주차 준비 {#w2-s5-4}
 
 **W3: GWAS와 post-GWAS.** 설치할 것은 없습니다. 브라우저에서 시작합니다.
 

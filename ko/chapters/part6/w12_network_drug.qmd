@@ -33,7 +33,7 @@ knitr:
 
 ------------------------------------------------------------------------
 
-# 1. Network 기초 🕸️ {#w12-s1}
+# 1. Network 기초 {#w12-s1}
 
 ## 1) Network와 graph: node와 edge {#w12-s1-1}
 
@@ -118,7 +118,7 @@ Edge에 어떤 정보가 붙느냐에 따라 graph 종류가 나뉨
 -   ⚠️ Module 개수는 **resolution** 값이 정하고, 통계적으로 옳은 값은 없음. 그래서 resolution과 seed를 바꿔도 살아남는 module만 믿기
 -   💡 Gene 하나보다 module 하나가 더 안정적인 결과. 측정 잡음이 여러 gene에 나뉘고, "어떤 과정이 바뀌었나"로 해석할 수 있음
 
-## 6) ⚠️ 편향, 그리고 그래도 쓸모 있는 곳 {#w12-s1-6}
+## 6) Network 데이터의 편향과 활용 {#w12-s1-6}
 
 PPI network는 **출판된 실험**을 모아 놓은 것. STRING, BioGRID, IntAct는 정리된 문헌과 그 문헌으로 학습한 예측으로 이루어짐
 
@@ -127,7 +127,7 @@ PPI network는 **출판된 실험**을 모아 놓은 것. STRING, BioGRID, IntAc
 ![상관관계가 아주 뚜렷함](../../../assets/img/w12/network_bias.svg){fig-align="center"}
 
 ::: {.callout-important collapse="true"}
-## 동기 질문의 답: 하나도 안 놀라움
+## 동기 질문의 답
 
 TP53, EGFR, AKT1은 network 분석을 해본 거의 모든 질병에서 hub로 나옴. 각각 논문이 수만 편이라서 모든 것과 연결돼 있음
 
@@ -153,7 +153,7 @@ TP53, EGFR, AKT1은 network 분석을 해본 거의 모든 질병에서 hub로 �
 
 ------------------------------------------------------------------------
 
-# 2. Gene에서 약물로 💊 {#w12-s2}
+# 2. Gene에서 약물로 {#w12-s2}
 
 내 gene에서 이미 있는 약물로 가는 경로는 세 가지. 근거 수준이 서로 많이 다름
 
@@ -173,7 +173,7 @@ TP53, EGFR, AKT1은 network 분석을 해본 거의 모든 질병에서 hub로 �
 -   **IL6R**: IL-6 차단과 같은 효과를 내는 variant가 관상동맥질환 위험 감소와 연관됨. tocilizumab의 심혈관 signal을 뒷받침하는 근거
 
 ::: {.callout-warning collapse="false"}
-## 효과 방향: 이 수업에서 결과가 가장 나쁜 실수
+## 효과 방향 (Direction of Effect)
 
 위험 allele이 표적 활성을 **올리면** inhibitor를 써야 함. **낮추면** 표적이 보호 역할일 수 있어서, 억제하면 환자가 더 나빠짐. 이때 필요한 것은 활성을 올리는 약(agonist, activator)이나 보충
 
@@ -243,12 +243,12 @@ MR 결과는 보통 "exposure가 1 단위(또는 1 SD) 바뀔 때 질병의 OR"�
 
 ------------------------------------------------------------------------
 
-# 3. 표적이라 부르기 전 여섯 가지 질문 ✅ {#w12-s3}
+# 3. 약물 표적 점검 항목 {#w12-s3}
 
 ![Gene 하나로 여섯 질문에 다 답하면 그 자체로 완결된 연구](../../../assets/img/w12/target_checklist.svg){fig-align="center"}
 
 ::: {.callout-tip collapse="true"}
-## 5번 질문 자세히: 안전성 연구는 사람이 이미 해둠
+## 5번 질문: LoF 보인자로 본 안전성
 
 표적에 자연적인 loss-of-function variant를 가진 사람은 그 표적을 평생 억제하면 무슨 일이 생기는지 미리 보여 주는 사례
 
@@ -261,11 +261,11 @@ MR 결과는 보통 "exposure가 1 단위(또는 1 SD) 바뀔 때 질병의 OR"�
 
 ------------------------------------------------------------------------
 
-# 4. 실습 💻 {#w12-s4}
+# 4. 실습 {#w12-s4}
 
 🔗 [W11 §6.1](w11_multiomics.qmd#w11-s6-1)에서 만든 우선순위화 표 가져오기
 
-## 1) 코드 없이: 살아남은 gene 검토 {#w12-s4-1}
+## 1) 후보 유전자 검토 {#w12-s4-1}
 
 [**Open Targets**](https://platform.opentargets.org) → 내 gene → target profile
 
@@ -277,7 +277,7 @@ MR 결과는 보통 "exposure가 1 단위(또는 1 SD) 바뀔 때 질병의 OR"�
 
 ✅ 답을 다섯 문장으로 쓰기. 그러면 §3 checklist 완료
 
-## 2) 작은 network 만들고 스스로 점검 {#w12-s4-2}
+## 2) 작은 network 만들기 {#w12-s4-2}
 
 ::: {.panel-tabset group="lang"}
 
@@ -416,7 +416,7 @@ print("observed:", round(observed, 2), " null mean:", round(np.mean(null), 2))
 ```
 :::
 
-## 4) 다음 주 전까지 {#w12-s4-4}
+## 4) 13주차 준비 {#w12-s4-4}
 
 **[W13 — 해석과 시각화](../part7/w13_visualization.qmd).** 내 연구나 읽고 있는 논문에서 **그림 하나** 가져오기. 같이 뜯어봄
 

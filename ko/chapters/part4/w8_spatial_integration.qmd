@@ -31,9 +31,9 @@ execute:
 
 ------------------------------------------------------------------------
 
-# 1. Deconvolution 🧩 {#w8-s1}
+# 1. Deconvolution {#w8-s1}
 
-## 1) 문제 다시 보기 {#w8-s1-1}
+## 1) Deconvolution의 원리 {#w8-s1-1}
 
 🔗 [W7 §3](w7_spatial_basics.qmd#w7-s3)에서 본 대로 Visium spot = **mixture**. Deconvolution은 single-cell data를 cell type별 발현 profile의 reference로 써서, 관측된 profile을 가장 잘 설명하는 cell type 혼합을 추정함
 
@@ -49,10 +49,10 @@ execute:
 
 💡 Method보다 reference 선택이 더 중요. Benchmark에서 method 간 차이는 크지 않지만, reference가 틀리면 답 자체가 바뀜
 
-## 2) Reference bias⚠️  {#w8-s1-2}
+## 2) Reference bias {#w8-s1-2}
 
 ::: {.callout-important collapse="true"}
-## Error message 없지만 잘못된 분석
+## Reference에 없는 cell type
 
 Deconvolution 결과는 **내가 넣어 준 cell type들 안에서 합이 1**인 비율. "처음 보는 뭔가가 여기 있다"고 알려줄 방법 x
 
@@ -67,14 +67,14 @@ Deconvolution 결과는 **내가 넣어 준 cell type들 안에서 합이 1**인
 - 드물지만 중요한 population이 reference에 아예 들어 있긴 한지
 :::
 
-## 3) 비율로 말할 수 있는 것, 없는 것 {#w8-s1-3}
+## 3) 추정 비율의 해석 {#w8-s1-3}
 
 - ✅ "이 영역이 저 영역보다 macrophage signal이 풍부하다": robust
 - ✅ "Macrophage 비율이 invasion front로부터의 거리와 상관있다": robust and interesting
 - ⚠️ "이 spot엔 macrophage가 2.3개 있다": cell 수는 cell2location 같은 방법만 추정하고, 불확실성도 큼
 - ❌ "바로 이 macrophage들이 gene X를 발현한다": experimental validation 없이는 정확히 단정x
 
-## 4) Single-cell platform: deconvolution (x), annotation (o) {#w8-s1-4}
+## 4) Single-cell platform의 annotation {#w8-s1-4}
 
 ![](../../../assets/img/w8/cell_annotation.svg){fig-align="center"}
 
@@ -89,7 +89,7 @@ Xenium, CosMx, Visium HD에선 단위가 mixture가 아니라 segmentation된 ce
 
 ------------------------------------------------------------------------
 
-# 2. Cell type에서 niche로 🏘️ {#w8-s2}
+# 2. Niche 분석 {#w8-s2}
 
 ## 1) Spatial data로 할 수 있는 것 {#w8-s2-1}
 
@@ -103,10 +103,10 @@ Spot별 cell type 지도도 유용하지만 여전히 한 번에 한 위치만 �
 
 💡 왼쪽 패널에서 빠지는 것을 보기. T cell과 macrophage는 거의 어디에나 있지만 **거의 어디서도 우세하지 않음**. 그래서 "우세 cell type" 지도에선 완전히 사라짐. 정체성(identity)이 아니라 조성(composition)을 봐야 면역 biology가 보임
 
-## 2) ⚠️ Co-localisation 제대로 분석하기 {#w8-s2-2}
+## 2) Co-localisation 분석 {#w8-s2-2}
 
 ::: {.callout-warning collapse="true"}
-## 어떤 null과 비교하나?
+## Null model 선택
 
 Co-localisation("Cell type A와 B가 기대보다 자주 같이 나온다")을 말하려면 먼저 *기대*를 정의해야 함
 
@@ -127,7 +127,7 @@ Co-localisation("Cell type A와 B가 기대보다 자주 같이 나온다")을 �
 - ✅ 구체적 가설 검정에 진짜 유용: *"우리가 찾은 exhausted CD8 state, 종양 안에 있나 경계에 있나?"*
 - ⚠️ 순환논리 위험: cluster를 정의한 gene으로 mapping했다면, 그 cluster를 다시 찾아도 독립적 근거 x
 
-## 4) ⚠️ 환자 간 niche 비교 {#w8-s2-4}
+## 4) 환자 간 niche 비교 {#w8-s2-4}
 
 ![큰 slide 하나가 혼자서 아주 작은 p를 만들 수 있음 (spot/cell 수가 많으니까)](../../../assets/img/w8/patient_level.svg){fig-align="center"}
 
@@ -140,7 +140,7 @@ Co-localisation("Cell type A와 B가 기대보다 자주 같이 나온다")을 �
 - ⚠️ 환자당 slide가 여러 장이면 평균을 내거나 환자를 random effect로. Slide 수를 절대 환자 수로 세지 않기 (slide는 서로 독립된 개체가 아님)
 - ✅ **Effect size + 구간**으로 보고, 환자당 점 하나씩 보여주기
 
-## 5) ⚠️ Ligand–receptor + distance {#w8-s2-5}
+## 5) 거리를 고려한 ligand–receptor 분석 {#w8-s2-5}
 
 ![거리 제한은 만날 수 없던 짝을 걸러낼 뿐, 나머지를 증명하진 않음](../../../assets/img/w8/spatial_ccc.svg){fig-align="center"}
 
@@ -156,12 +156,12 @@ W6의 cell–cell communication(🔗 [W6 §3.2](../part3/w6_scrna_dynamics.qmd#w
 
 ------------------------------------------------------------------------
 
-# 3. evidence levels 🪜 {#w8-s3}
+# 3. 근거 수준 (Evidence Level) {#w8-s3}
 
 ![](../../../assets/img/w8/evidence_ladder.svg){fig-align="center"}
 
 ::: {.callout-tip collapse="true"}
-## Spatial 검증으로 얻는 것과 못 얻는 것
+## Spatial 검증의 범위
 
 Spatial data는 주장을 **② 가설(hypothesis)**에서 **③ 일치(consistent with)**로 올려줌. 좀 더 의미 있지만 증명은 아님
 
@@ -174,7 +174,7 @@ Spatial data는 주장을 **② 가설(hypothesis)**에서 **③ 일치(consiste
 
 ------------------------------------------------------------------------
 
-# 4. Spatial 연구 설계 📋 {#w8-s4}
+# 4. Spatial 연구 설계 {#w8-s4}
 
 이제 설계할 재료는 다 있음. 순서가 중요
 
@@ -198,7 +198,7 @@ Spatial data는 주장을 **② 가설(hypothesis)**에서 **③ 일치(consiste
 
 ------------------------------------------------------------------------
 
-# 5. 실습 💻 {#w8-s5}
+# 5. 실습 {#w8-s5}
 
 ## 1) Deconvolution 후 reference 점검 {#w8-s5-1}
 
@@ -237,7 +237,7 @@ props = props.div(props.sum(axis=1), axis=0)            # per-spot proportions
 
 ⚠️ **믿기 전에**: PBMC reference를 조직 절편에 쓴다는 게 무슨 뜻인지 생각해보기. Tissue-resident macrophage, fibroblast, endothelium은 reference에 없음. 이들의 signal은 어디로 갔나?
 
-## 2) ✅ 반사적으로 해야 할 검증 {#w8-s5-2}
+## 2) Marker gene으로 검증하기 {#w8-s5-2}
 
 ::: {.panel-tabset group="lang"}
 ### R
@@ -297,7 +297,7 @@ sq.pl.spatial_scatter(sp, color="niche")
 ```
 :::
 
-## 4) ✅ 한 가지 바꾸기 {#w8-s5-4}
+## 4) 설정 하나 바꿔 보기 {#w8-s5-4}
 
 ::: {.panel-tabset group="lang"}
 ### R
@@ -331,7 +331,7 @@ print("observed:", round(observed, 3), " null 95%:", np.round(np.quantile(null, 
 
 ⚠️ 그다음 토론: 이 permutation은 조직 구조를 **전부** 파괴하므로 §2.2에서 말한 너무 쉬운 null. 더 나은 null은? (힌트: 해부학적 영역 안에서만 permutation, 또는 label 지도 전체를 통째로 평행 이동)
 
-## 5) 다음 주 전까지 {#w8-s5-5}
+## 5) 9주차 준비 {#w8-s5-5}
 
 [**W9 — 단백체학**](../part5/w9_proteomics_tech.qmd)**.** 지금까지는 전부 RNA를 측정. 다음 주엔 protein이 실제로 만들어졌는지 묻고, 답이 "아니오"인 경우가 얼마나 많은지 확인
 

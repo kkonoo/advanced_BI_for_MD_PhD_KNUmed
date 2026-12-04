@@ -33,15 +33,15 @@ knitr:
 
 ------------------------------------------------------------------------
 
-# 1. Integration과 그 대가 🔗 {#w6-s1}
+# 1. Integration {#w6-s1}
 
-## 1) Integration이 해결하는 문제 {#w6-s1-1}
+## 1) Integration의 목적 {#w6-s1-1}
 
 Single-cell data에서 가장 큰 variation source는 대개 **donor** 차이. Cell type보다 환자별로 먼저 clustering되기 때문에 이대로는 biology로 해석 불가
 
 **Integration method**(Harmony, scVI, Seurat RPCA, scANVI)는 서로 다른 donor에서 온 같은 cell type이 한곳에 모이는 shared representation을 찾음
 
-## 2) ⚠️ Integration에 숨어 있는 가정 {#w6-s1-2}
+## 2) Integration의 가정 {#w6-s1-2}
 
 ![](../../../assets/img/w6/integration_overcorrection.svg){fig-align="center"}
 
@@ -56,7 +56,7 @@ Single-cell data에서 가장 큰 variation source는 대개 **donor** 차이. C
 그래서 aggressive integration은 이런 차이를 합쳐서 없애버림. 그런데 결과 UMAP은 아름답게 섞여 보임..
 
 ::: {.callout-important collapse="true"}
-## 진단 방법, 그리고 이걸 거의 안 보여주는 이유
+## Integration 진단 방법
 
 -   ✅ Batch **와** cell type으로 각각 colouring. 둘 다 논문에 실을 것
 -   ✅ Integration 후에도 알려진 cell-type marker가 분리되는지 확인
@@ -68,15 +68,15 @@ Single-cell data에서 가장 큰 variation source는 대개 **donor** 차이. C
 💡 동기 질문으로 돌아가면: 완벽하게 섞인 UMAP과 질환 특이적 state는 **서로 어긋남**. 불가능은 아니지만, 그렇다면 논문이 두 번째 colouring을 보여줘야 함
 :::
 
-## 3) ⚠️ Integration이 전혀 못 도와주는 경우 {#w6-s1-3}
+## 3) Integration의 한계 {#w6-s1-3}
 
 Disease status와 batch가 완전히 confounded되어 있으면(환자는 전부 하루에, 대조군은 전부 다른 날에 처리) **어떤 integration method로도 둘을 분리 불가.** 🔗 [W1 §3.3](../part1/w1_intro.qmd#w1-s3-3)과 똑같은 논리이고, 여기서도 되돌릴 방법이 없음
 
 ------------------------------------------------------------------------
 
-# 2. Trajectory와 Pseudotime 🧭 {#w6-s2}
+# 2. Trajectory와 Pseudotime {#w6-s2}
 
-## 1) 아이디어 {#w6-s2-1}
+## 1) 기본 개념 {#w6-s2-1}
 
 Biology는 동적인데 single-cell experiment는 snapshot. 진행 중인 process의 여러 지점에서 cell이 잡혔다면 transcriptional similarity 축을 따라 **순서를 매길** 수 있음. 이 순서가 **pseudotime**
 
@@ -86,12 +86,12 @@ Biology는 동적인데 single-cell experiment는 snapshot. 진행 중인 proces
 
 도구: **Monocle3**, **Slingshot**, **PAGA**
 
-## 2) ⚠️ Algorithm은 항상 성공한다 {#w6-s2-2}
+## 2) Trajectory 결과의 검증 {#w6-s2-2}
 
 ![](../../../assets/img/w6/trajectory_caveats.svg){fig-align="center"}
 
 ::: {.callout-warning collapse="true"}
-## 분명히 짚고 갈 세 가지 주의점
+## 세 가지 주의점
 
 -   ⚠️ **Trajectory inference algorithm은 어떤 dataset에서든 trajectory를 반환함.** Underlying process가 없는 데이터에서도 마찬가지. "Trajectory 없음"이라는 출력은 없음!
 -   ⚠️ **Pseudotime은 시간이 아님.** Rate도 duration도 측정 x. Pseudotime상 멀리 떨어진 두 cell이 실제로는 몇 분 차이일 수도, 몇 달 차이일 수도 있고, 순서가 거꾸로일 수도 있음
@@ -112,7 +112,7 @@ RNA velocity는 gene별로 unspliced(new)와 spliced(mature) transcript를 비�
 
 ------------------------------------------------------------------------
 
-# 3. Co-expression으로 기전 추론하기 📡 {#w6-s3}
+# 3. Co-expression으로 기전 추론하기 {#w6-s3}
 
 재료는 모두 같은 snapshot 안의 **co-expression**이고, 어디를 보느냐만 다름:
 
@@ -175,7 +175,7 @@ Tool: **pySCENIC**(Python, 실제로 가장 많이 씀), SCENIC(R, 원조, 느�
 -   응용: 종양 **meta-program**. 종양마다 NMF를 돌려 1,000개 종양에서 반복해서 나오는 program 모음 (cell cycle, stress, hypoxia, EMT-like, IFN 등)
 
 ::: {.callout-note collapse="true"}
-## Bulk에서 쓰던 WGCNA는 왜 single-cell에서 덜 쓰나?
+## WGCNA와 single-cell 데이터
 
 WGCNA = gene × gene 상관 network → soft threshold → module(eigengene) → module–trait 상관. Bulk RNA-seq에서는 표준
 
@@ -202,7 +202,7 @@ CellPhoneDB, CellChat, NicheNet은 cluster 쌍 사이의 ligand–receptor pair�
 
 💡 NicheNet은 결이 좀 다름. 두 축을 잇는 방법임: ligand(cell 사이)의 *downstream target gene*이 receiver cell 안에서 실제로 유도되는지(cell 안)를 봄. 여전히 correlative지만, co-expression만 보는 것보단 강한 correlation
 
-## 3) 적절한 사용법 (둘 다) {#w6-s3-3}
+## 3) 두 방법의 해석 {#w6-s3-3}
 
 -   ✅ **Hypothesis generator로 쓰기**: "어떤 TF / 어떤 program / 어떤 axis를 검정해 볼 만한가?"를 찾는 것이 바로 이 도구들의 용도
 -   ✅ **공간적으로 검증 (CCC)**: 두 cell type이 물리적으로 붙어 있다면(🔗 [W7](../part4/w7_spatial_basics.qmd)) 예측이 그럴듯해짐
@@ -211,7 +211,7 @@ CellPhoneDB, CellChat, NicheNet은 cluster 쌍 사이의 ligand–receptor pair�
 
 ------------------------------------------------------------------------
 
-# 4. 이번 주 정리 🧩 {#w6-s4}
+# 4. 분석 결과의 근거 수준 {#w6-s4}
 
 이 장의 방법들은 전부 데이터가 다 받쳐주지 못하는데도 그럴듯해 보이는 결과를 냄. 쓰지 말라는 게 아니라, 결과가 정확히 무엇인지 정확하게 표현하라는 것
 
@@ -226,7 +226,7 @@ CellPhoneDB, CellChat, NicheNet은 cluster 쌍 사이의 ligand–receptor pair�
 | Ligand–receptor prediction | ❌ Hypothesis일 뿐 | Discussion 또는 grant aim |
 
 ::: {.callout-tip collapse="true"}
-## 논문을 곤란하게 만드는 문장
+## 과장된 결과 서술의 예
 
 *"Trajectory analysis revealed that fibroblasts differentiate into myofibroblasts, and cell–cell communication analysis showed that macrophage-derived TGF-β drives this transition."*
 
@@ -239,9 +239,9 @@ CellPhoneDB, CellChat, NicheNet은 cluster 쌍 사이의 ligand–receptor pair�
 
 ------------------------------------------------------------------------
 
-# 5. 실습 💻 {#w6-s5}
+# 5. 실습 {#w6-s5}
 
-## 1) 정직한 진단을 포함한 integration {#w6-s5-1}
+## 1) Integration과 진단 {#w6-s5-1}
 
 ::: {.panel-tabset group="lang"}
 
@@ -464,7 +464,7 @@ plt.show()
 
 ✅ **한 가지 바꾸기:** SPI1(PU.1) 말고 관심 있는 TF 하나로 바꿔서 mRNA와 activity를 비교. 얼마나 다른가? Condition을 비교하고 싶다면 cell이 아니라 donor별 평균으로
 
-## 5) 다음 주 전까지 {#w6-s5-5}
+## 5) 7주차 준비 {#w6-s5-5}
 
 **W7: spatial transcriptomics.** 내 진료과 기준으로 다음 질문의 답을 생각해 오기:
 

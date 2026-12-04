@@ -32,7 +32,7 @@ By the end of this chapter you should be able to:
 
 ------------------------------------------------------------------------
 
-# 1. Why Multi-omics? 🧬 {#w11-s1}
+# 1. Why Multi-omics {#w11-s1}
 
 ![](/assets/img/w11/why_multiomics.svg){fig-align="center"}
 
@@ -57,11 +57,11 @@ So explaining a mechanism means **connecting** the results from several layers. 
 
 ------------------------------------------------------------------------
 
-# 2. Two Ways to Integrate 🧭 {#w11-s2}
+# 2. Integration Approaches {#w11-s2}
 
 ![](/assets/img/w11/two_ways.svg){fig-align="center"}
 
-## 1) Sequential: each layer filters the last {#w11-s2-1}
+## 1) Sequential integration {#w11-s2-1}
 
 You already did this without calling it integration. W3 narrowed a locus; W5 named a cell type; W9 asked whether the protein exists. Each layer removes candidates.
 
@@ -70,7 +70,7 @@ You already did this without calling it integration. W3 narrowed a locus; W5 nam
 -   ✅ Layers can come from **different cohorts**: public eQTL data, a published atlas, your own samples
 -   ⚠️ Cannot find a pattern that shows up only when the layers are looked at *together*
 
-## 2) Joint: model the layers together {#w11-s2-2}
+## 2) Joint integration {#w11-s2-2}
 
 **MOFA+**, **mixOmics/DIABLO**, **iCluster** and similar methods find latent factors that explain variance across several layers at once.
 
@@ -83,18 +83,18 @@ You already did this without calling it integration. W3 narrowed a locus; W5 nam
 
 ------------------------------------------------------------------------
 
-# 3. Sequential Integration in Practice 🎯 {#w11-s3}
+# 3. Interpreting Sequential Integration {#w11-s3}
 
 ![The most useful integration for a clinician, and one you can do yourself.](/assets/img/w11/prioritization.svg){fig-align="center"}
 
-## 1) Why convergence is strong evidence {#w11-s3-1}
+## 1) Convergence across layers {#w11-s3-1}
 
 Each layer has its own false positives, and they are largely **independent**: an eQTL colocalisation artifact has nothing to do with a proteomics artifact. So a gene that passes five independent filters is unlikely to have passed all five by chance.
 
-## 2) ⚠️ No signal is not a negative result {#w11-s3-2}
+## 2) Interpreting an absent signal {#w11-s3-2}
 
 ::: {.callout-important collapse="true"}
-## A ✓ and a ✕ do not carry the same weight
+## Weighing positive and negative results
 
 A ✕ in one column almost always means **"not measured in the right context"**, not "measured and absent".
 
@@ -110,7 +110,7 @@ A ✕ in one column almost always means **"not measured in the right context"**,
 
 ------------------------------------------------------------------------
 
-# 4. Joint Models: Reading the Output 📐 {#w11-s4}
+# 4. Interpreting Joint Models {#w11-s4}
 
 ## 1) What a factor is {#w11-s4-1}
 
@@ -120,12 +120,12 @@ A factor is a latent axis along which samples vary. Its **loadings** say which f
 
 💡 It is close to running PCA (🔗 [W5 §3.4](../part3/w5_scrna_qc.qmd#w5-s3-4)) on several layers at once. The factor score corresponds to the PC score, and the loadings to the PC loadings. The difference is that every layer shares the same scores, while each layer has its own loadings.
 
-## 2) ⚠️ Annotate factors before interpreting them {#w11-s4-2}
+## 2) Factor annotation {#w11-s4-2}
 
 ![Read the columns to find the technical factors, then the rows to find the biology.](/assets/img/w11/mofa_factors.svg){fig-align="center"}
 
 ::: {.callout-warning collapse="true"}
-## Factor 1 is almost always technical
+## Technical factors
 
 The strongest shared source of variation in a real cohort is rarely disease. It is batch, RNA integrity, sex, or age.
 
@@ -143,7 +143,7 @@ The strongest shared source of variation in a real cohort is rarely disease. It 
 
 ------------------------------------------------------------------------
 
-# 5. ⚠️ Three Failures Before You Run the Model 🕳️ {#w11-s5}
+# 5. Checks Before Running the Model {#w11-s5}
 
 ![None of these is a modelling problem. All three are decided when you design the study.](/assets/img/w11/integration_traps.svg){fig-align="center"}
 
@@ -157,7 +157,7 @@ The strongest shared source of variation in a real cohort is rarely disease. It 
 **③ The factor is not a mechanism.** See §4.2.
 
 ::: {.callout-tip collapse="true"}
-## What integration cannot do
+## Limits of integration
 
 -   ❌ It cannot create power. Four noisy layers on 41 patients are weaker than one good layer on 300
 -   ❌ It cannot fix confounding. If batch overlaps with disease, every layer carries that confounding, and the joint model only gathers it into one factor
@@ -168,7 +168,7 @@ The strongest shared source of variation in a real cohort is rarely disease. It 
 
 ------------------------------------------------------------------------
 
-# 6. Hands-On 💻 {#w11-s6}
+# 6. Hands-On {#w11-s6}
 
 ## 1) Build a prioritisation table {#w11-s6-1}
 
@@ -182,7 +182,7 @@ Take one locus for a disease you treat, and fill in the table from §3 by hand, 
 
 ✅ One row per candidate gene, one column per layer. It takes about an afternoon, and the table can go into a paper as a figure.
 
-## 2) Check the intersection first {#w11-s6-2}
+## 2) Checking the intersection {#w11-s6-2}
 
 ::: {.panel-tabset group="lang"}
 
@@ -234,7 +234,7 @@ print("complete cases:", have.all(axis=1).sum())   # ⚠️ this is your n
 
 :::
 
-## 3) MOFA, and how to annotate its factors {#w11-s6-3}
+## 3) MOFA and factor annotation {#w11-s6-3}
 
 ::: {.panel-tabset group="lang"}
 
@@ -322,7 +322,7 @@ cors.round(2)     # look here before you look at biology
 
 :::
 
-## 4) ✅ Change one thing {#w11-s6-4}
+## 4) Changing one setting {#w11-s6-4}
 
 ::: {.panel-tabset group="lang"}
 
@@ -344,7 +344,7 @@ cors.round(2)     # look here before you look at biology
 
 💡 If removing batch reshuffles your factors, that tells you how much of the original result was batch. That number is worth knowing before it appears in review.
 
-## 5) Before next week {#w11-s6-5}
+## 5) Preparing for W12 {#w11-s6-5}
 
 **[W12: networks and drug targets](w12_network_drug.qmd).** Bring the prioritisation table from §6.1. We will ask whether the surviving gene is druggable.
 

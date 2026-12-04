@@ -34,15 +34,15 @@ knitr:
 
 ------------------------------------------------------------------------
 
-# 1. Dissociation에서 사라지는 것 🗺️ {#w7-s1}
+# 1. 공간 정보의 가치 {#w7-s1}
 
-## 1) 같은 cell type, 서로 다른 두 cell {#w7-s1-1}
+## 1) 위치에 따른 세포 상태 차이 {#w7-s1-1}
 
 ![Single-cell object에서는 둘 다 똑같이 annotation됨](../../../assets/img/w7/what_spatial_adds.svg){fig-align="center"}
 
 W6까지는 전부 suspension 속 cell로 분석. 그런데 protocol의 첫 단계에서 임상적 직관 대부분이 기대는 변수, 즉 **cell이 어디에 있었나**가 사라짐
 
-## 2) Spatial만 답할 수 있는 질문 {#w7-s1-2}
+## 2) Spatial 데이터로 답할 수 있는 질문 {#w7-s1-2}
 
 -   **Architecture**: 면역세포 침윤이 종양 안에 있나, 경계에서 멈춰 있나? (immune-excluded vs inflamed vs desert)
 -   **Neighbourhood**: 그냥 같이 있는 게 아니라 실제로 붙어 있는 cell type은?
@@ -54,21 +54,21 @@ W6까지는 전부 suspension 속 cell로 분석. 그런데 protocol의 첫 단�
 
 ------------------------------------------------------------------------
 
-# 2. Platform 🔬 {#w7-s2}
+# 2. Platform {#w7-s2}
 
-## 1) Trade-off 하나, 나머지는 디테일 {#w7-s2-1}
+## 1) Sequencing 기반과 imaging 기반 {#w7-s2-1}
 
 ![해상도와 측정 범위는 서로 맞바꾸는 관계](../../../assets/img/w7/platform_tradeoff.svg){fig-align="center"}
 
 -   **Sequencing-based** (Visium, Visium HD, GeoMx, Slide-seq): 격자나 선택한 영역에서 transcript를 포획. ✅ Whole transcriptome. ⚠️ Capture area 하나에 cell 여러 개가 들어갈 수 있음
 -   **Imaging-based ST** (Xenium, MERFISH, CosMx): 제자리에서 molecule 하나하나를 영상화. ✅ Single-cell, 때로는 subcellular. ⚠️ 미리 고른 수백~수천 개 gene의 targeted panel만
 
-## 2) ⚠️ 실무에서 제일 중요한 건 FFPE {#w7-s2-2}
+## 2) FFPE 검체 {#w7-s2-2}
 
 지금 거의 모든 platform이 **FFPE**(formalin-fixed paraffin-embedded) 조직에서 작동
 
 ::: {.callout-important collapse="true"}
-## 병원에서 할 수 있는 일이 바뀌는 이유
+## FFPE 호환의 임상적 의미
 
 병리과엔 수년~수십 년 된 block이 보관돼 있고, block마다 결과가 붙어 있음: 누가 반응했고, 재발했고, 생존했는지
 
@@ -92,16 +92,16 @@ W6까지는 전부 suspension 속 cell로 분석. 그런데 protocol의 첫 단�
 
 ------------------------------------------------------------------------
 
-# 3. ⚠️ Spot은 cell이 아님 🔍 {#w7-s3}
+# 3. 측정 단위: spot과 cell {#w7-s3}
 
-## 1) Spot 기반 platform: 조성 {#w7-s3-1}
+## 1) Spot 기반 platform {#w7-s3-1}
 
 ![Spot 기반 spatial data에서 가장 자주 잘못 읽는 부분](../../../assets/img/w7/spot_is_not_a_cell.svg){fig-align="center"}
 
 표준 Visium spot은 지름 55 µm이고, 보통 여러 type의 cell이 **1–10개** 들어 있음. 측정값은 이 cell들의 **합**
 
 ::: {.callout-warning collapse="true"}
-## Spot 하나로는 할 수 없는 주장 세 가지
+## Spot 데이터 해석의 한계
 
 -   ❌ **"이 두 gene이 co-expression된다"**: 같은 spot 안의 다른 cell에서 나왔을 수도 있음. Single-cell co-expression의 함정(🔗 [W6 §3](../part3/w6_scrna_dynamics.qmd#w6-s3))이 형태만 바뀌어 다시 나타난 것
 -   ❌ **"이 spot은 macrophage다"**: spot에는 cell type이 없음. 조성(composition)이 있을 뿐
@@ -110,7 +110,7 @@ W6까지는 전부 suspension 속 cell로 분석. 그런데 protocol의 첫 단�
 ✅ 말할 수 있는 것: *이 영역에 macrophage signal이 풍부하다.* 실제로 쓸모 있고 데이터로 뒷받침되는 주장. 여기서 비율까지 추정하는 것이 W8
 :::
 
-## 2) ⚠️ Single-cell platform: cell은 나중에 그은 경계선 {#w7-s3-2}
+## 2) Single-cell platform과 segmentation {#w7-s3-2}
 
 ![Imaging platform이 재는 것은 molecule. Cell은 나중에 그려 넣음](../../../assets/img/w7/segmentation.svg){fig-align="center"}
 
@@ -122,7 +122,7 @@ Xenium, CosMx, MERFISH, 그리고 Visium HD도 cell을 측정하는 건 아님. 
 -   **Visium HD**: 2 µm bin을 cell 단위로 다시 묶음(`bin2cell`, 10x 자체 segmentation). 입력만 다를 뿐 같은 문제가 생김
 
 ::: {.callout-warning collapse="true"}
-## Segmentation된 cell 하나로는 할 수 없는 주장 두 가지
+## Segmentation 결과 해석의 한계
 
 -   ❌ **"종양 둥지 속 macrophage가 epithelial gene을 발현한다"**: 대표적인 transcript spillover artefact. 종양 cell 사이에 끼인 얇은 cell에 이웃의 transcript가 섞여 들어감. 형태만 다를 뿐 doublet(🔗 [W5 §3.3](../part3/w5_scrna_qc.qmd#w5-s3-3))과 같은 문제
 -   ❌ **"두 cell type이 맞닿아 있으니 signalling한다"**: 경계선이 가장 많이 틀리는 곳이 바로 접촉면이라서, segmentation 때문에 ligand–receptor 쌍이 만들어질 수 있음
@@ -132,7 +132,7 @@ Xenium, CosMx, MERFISH, 그리고 Visium HD도 cell을 측정하는 건 아님. 
 
 ------------------------------------------------------------------------
 
-# 4. Spatial data 분석 📐 {#w7-s4}
+# 4. Spatial data 분석 {#w7-s4}
 
 ## 1) Pipeline {#w7-s4-1}
 
@@ -152,10 +152,10 @@ DE와는 다른 질문: *"이 gene이 그룹 간에 다른가?"*가 아니라 *"
 -   Tool: `SpatialDE`, `nnSVG`, Moran's I, `SPARK`
 -   ✅ 어떤 영역이 중요한지 아직 모를 때 탐색용으로 유용
 
-## 3) ⚠️ 이웃 spot은 독립이 아님 {#w7-s4-3}
+## 3) 이웃 spot 간 의존성 {#w7-s4-3}
 
 ::: {.callout-important collapse="true"}
-## Spatial autocorrelation: 모든 걸 부풀리는 이유
+## Spatial autocorrelation
 
 인접한 spot은 퍼진 transcript를 공유하고, 같은 국소 조직을 공유하고, 때로는 cell까지 물리적으로 공유함. 그래서 설계상 **양의 상관**이 있음
 
@@ -166,7 +166,7 @@ DE와는 다른 질문: *"이 gene이 그룹 간에 다른가?"*가 아니라 *"
 -   ✅ 환자 간 비교는 해법도 늘 같음: **환자 단위로 집계 → 환자끼리 비교**
 :::
 
-## 4) 좌표를 쓰는 domain, 그리고 niche {#w7-s4-4}
+## 4) Spatial domain과 niche {#w7-s4-4}
 
 ![이웃 spot은 같은 조직을 한 번 더 잰 측정값](../../../assets/img/w7/spatial_domains.svg){fig-align="center"}
 
@@ -185,12 +185,12 @@ DE와는 다른 질문: *"이 gene이 그룹 간에 다른가?"*가 아니라 *"
 
 ------------------------------------------------------------------------
 
-# 5. ⚠️ 조직의 현실 🧪 {#w7-s5}
+# 5. 조직 artifact {#w7-s5}
 
 ![여기 있는 패널 모두 한 번 이상은 biology로 출판된 적 있음](../../../assets/img/w7/tissue_reality.svg){fig-align="center"}
 
 ::: {.callout-tip collapse="true"}
-## 이런 문제 대부분을 잡아내는 리뷰어 질문
+## H&E 영상과 함께 확인하기
 
 *"H&E 영상과 발현 지도를 같은 축척으로 나란히 보여 주세요."*
 
@@ -203,9 +203,9 @@ DE와는 다른 질문: *"이 gene이 그룹 간에 다른가?"*가 아니라 *"
 
 ------------------------------------------------------------------------
 
-# 6. 실습 💻 {#w7-s6}
+# 6. 실습 {#w7-s6}
 
-## 1) 코드 없이: 실제 절편 보기 {#w7-s6-1}
+## 1) 실제 절편 살펴보기 {#w7-s6-1}
 
 [**10x Genomics dataset**](https://www.10xgenomics.com/datasets) → H&E 영상이 있는 Visium 또는 Xenium dataset 하나 고르기
 
@@ -308,7 +308,7 @@ sq.pl.spatial_scatter(ad, color=top, ncols=3)
 
 :::
 
-## 4) ✅ 한 가지 바꾸기 {#w7-s6-4}
+## 4) 설정 하나 바꿔 보기 {#w7-s6-4}
 
 ::: {.panel-tabset group="lang"}
 
@@ -380,7 +380,7 @@ sq.pl.spatial_scatter(ad, color=["expr_cluster", "banksy_cluster"])
 
 💡 `lambda = 0.2`로 다시 돌려보기. 두 설정 모두에서 살아남는 domain은? 0.8에서 사라지는 작은 구조는?
 
-## 6) 다음 주 전까지 {#w7-s6-6}
+## 6) 8주차 준비 {#w7-s6-6}
 
 **W8: deconvolution과 integration.** W6에서 던진 질문의 답 가져오기: 우리 과에 outcome이 연결된 FFPE block이 몇 개 있나?
 

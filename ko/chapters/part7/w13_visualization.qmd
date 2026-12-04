@@ -31,11 +31,11 @@ knitr:
 
 ------------------------------------------------------------------------
 
-# 1. 그림 원칙 📐 {#w13-s1}
+# 1. 그림 원칙 {#w13-s1}
 
 원칙은 넷. 뒤의 예시 두 개(§2, §3)에 그대로 적용함
 
-## 1) 그림마다 결론 문장을 하나 쓴다 {#w13-s1-1}
+## 1) 그림의 결론 문장 {#w13-s1-1}
 
 ![왼쪽은 분석에서 나온 그대로, 오른쪽은 독자에게 필요한 것](../../../assets/img/w13/one_message.svg){fig-align="center"}
 
@@ -56,7 +56,7 @@ knitr:
 -   ✅ **Supplement**: QC, 분석 parameter 비교, annotation에 쓴 marker 그림, 주장을 바꾸지 않는 재현 확인, 전체 gene 목록(표)
 -   ⚠️ 6-panel짜리 "characterisation" 그림은 해석을 독자에게 떠넘기는 것. QC panel은 버리지 말고 supplement로
 
-## 2) 그림 순서는 논증 순서다 {#w13-s1-2}
+## 2) 그림 순서 정하기 {#w13-s1-2}
 
 ![가상의 예시 연구의 Figure 순서 카드. 그림마다 답하는 질문과 결론 문장이 하나씩](../../../assets/img/w13/storyboard.svg){fig-align="center"}
 
@@ -65,7 +65,7 @@ knitr:
 -   ✅ 결론 문장만 이어 읽었을 때 Abstract의 결과 부분처럼 읽혀야 함
 -   ✅ 한 그림 안의 panel도 같음. 왼쪽에서 오른쪽, 위에서 아래로 읽는 순서가 논증 순서
 
-## 3) 그래프 종류는 보여 줄 비교로 고른다 {#w13-s1-3}
+## 3) 그래프 종류 선택 {#w13-s1-3}
 
 습관대로 고르지 말고 독자가 **무엇과 무엇을 비교해야 하는지** 먼저 정하기. 그래프는 그다음
 
@@ -78,14 +78,14 @@ knitr:
 -   ⚠️ UMAP은 위치 안내용. Cluster 사이 거리를 해석하지 않기
 
 ::: {.callout-tip collapse="true"}
-## 오믹스 그림 대부분을 고치는 세 가지 습관
+## 오믹스 그림의 기본 원칙
 
 -   ✅ **환자를 보여주기.** 다른 걸로 색칠하지 않은 환자별 point가 어떤 요약통계보다 나음
 -   ✅ **Direct labelling.** Series가 2–4개면 그림 위에 바로 이름을 쓰는 편이 눈이 왔다 갔다 해야 하는 legend보다 나음
 -   ✅ **배경 요소는 뒤로.** Grid와 축은 연한 회색, 진한 건 data뿐. 강조색은 주장에 필요한 것 하나에만
 :::
 
-## 4) 경향은 그림으로, 찾아볼 값은 표로 보여 준다 {#w13-s1-4}
+## 4) 그림과 표의 역할 구분 {#w13-s1-4}
 
 -   그림은 차이, 경향, 패턴을 한눈에 보여 줄 때. 표는 정확한 값을 찾아보거나 여러 항목을 나란히 볼 때
 -   ⚠️ 같은 data를 그림과 표에 겹쳐 싣지 않기
@@ -111,7 +111,7 @@ knitr:
 
 ------------------------------------------------------------------------
 
-# 2. 예시 I: GSEA와 핵심 gene heatmap 🧾 {#w13-s2}
+# 2. 예시 I: GSEA와 핵심 gene heatmap {#w13-s2}
 
 RNA-seq 논문의 단골 그림. 환자 vs 대조군 DE → GSEA로 많이 움직인 gene set 찾기(a) → 그중 하나의 running score(b) → 그 gene set을 이끄는 gene(**leading edge**)을 heatmap으로(c)
 
@@ -139,13 +139,13 @@ RNA-seq 논문의 단골 그림. 환자 vs 대조군 DE → GSEA로 많이 움�
 
 그리기 전 단계에서 그림을 바꿔 버리는 것들
 
-### ① Gene을 고른 방법이 block을 만든다
+### ① Gene 선택 방법과 block 구조
 
 -   ⚠️ 군 간에 다르다는 *이유로* 고른 gene을 heatmap으로 그리면 block은 무조건 나옴. 고르는 과정이 pattern을 만든 것이고, 이를 **circular selection**이라 함. 아주 흔함
 -   ⚠️ Leading-edge heatmap도 마찬가지. GSEA가 고른 gene이라 갈라져 보이는 게 당연함. 이 heatmap은 "어떤 gene이 이끄나"를 보여 주는 그림이지 "군이 다르다"의 증거가 아님. 증거는 GSEA의 NES와 FDR
 -   ✅ 차이 자체를 heatmap으로 보이려면 data를 둘로 나눠 한쪽에서 gene을 고르고 다른 쪽 data로 그리기. 또는 고르지 않은 gene 세트를 나란히 보여주기
 
-### ② Background가 결과를 좌우한다
+### ② Background 설정
 
 ![Term은 일곱 개지만 내용은 하나. 그 하나도 background 때문에 생긴 artifact일 수 있음](../../../assets/img/w13/enrichment_traps.svg){fig-align="center"}
 
@@ -205,7 +205,7 @@ print(ego.results.sort_values("Adjusted P-value")[["Term", "Odds Ratio", "Adjust
 
 :::
 
-### ③ 잘라낸 목록보다 순위 목록으로 GSEA
+### ③ 순위 목록 기반 GSEA
 
 ✅ Over-representation test보다 나은 경우가 많음. 잘라낸 목록이 아니라 전체 순위를 쓰기 때문에 자의적인 cut-off x, 작지만 함께 움직이는 변화도 잡힘. 위 그림 b의 leading edge도 여기서 나옴
 
@@ -236,17 +236,17 @@ gseaGO.res2d[["Term", "NES", "FDR q-val"]].head(6)
 
 :::
 
-### ④ Term 대신 gene 이름을 쓴다
+### ④ 주도 유전자 명시
 
 "면역반응 enrichment"는 거의 모든 염증 조직에 해당함. **"*IFI44L*, *ISG15*, *MX1*이 주도하는 interferon signalling"** 은 독자가 써먹고 확인할 수 있는 문장. 그 gene 이름을 주는 게 leading edge
 
 ------------------------------------------------------------------------
 
-# 3. 예시 II: Cell type 구성 비교 🧩 {#w13-s3}
+# 3. 예시 II: Cell type 구성 비교 {#w13-s3}
 
 §1의 순서 카드에서 Figure 1–2에 해당. scRNA-seq 논문에는 거의 항상 condition별 cell 구성 그림이 들어감. 같은 형태의 data라도 질문이 다르면 그림도 달라야 함. 아래 두 그림은 실제 분석에서 그림을 고친 과정을 가상 data(감염 vs 대조군 mouse 비장)로 다시 만든 것
 
-## 1) 어느 cell type이 가장 많이 변했나 {#w13-s3-1}
+## 1) Cell type별 변화 비교 {#w13-s3-1}
 
 ![같은 data, 같은 막대. 정렬과 label만 바꿔도 첫 줄에 답이 보임](../../../assets/img/w13/composition_celltypes.svg){fig-align="center"}
 
@@ -257,7 +257,7 @@ gseaGO.res2d[["Term", "NES", "FDR q-val"]].head(6)
 -   ✅ **Fold는 숫자로 직접 쓰기.** 막대 끝을 눈으로 비교하게 하지 않기
 -   ⚠️ **두 sample을 같은 크기로 맞춘 뒤 나누기.** Raw count로 나누면 세포가 더 많이 잡힌 sample 쪽으로 모든 막대가 기울어서, 0.5가 "변화 없음"이 아니게 됨
 
-## 2) Neutrophil 안에서는 무엇이 늘었나 {#w13-s3-2}
+## 2) Neutrophil subset 비교 {#w13-s3-2}
 
 Neutrophil이 가장 많이 늘었으니 다음 질문은 "어떤 neutrophil이 늘었나". Data 형태는 1)과 같은 condition별 구성 비율이지만, 이번엔 subset이 주인공
 
@@ -269,7 +269,7 @@ Neutrophil이 가장 많이 늘었으니 다음 질문은 "어떤 neutrophil이 
 -   ⚠️ **Fold 뒤의 세포 수 확인.** 대조군의 proliferating은 13개뿐. 세포 몇 개로 정해진 fold는 FACS처럼 개체 단위 실험으로 확인(순서 카드의 Figure 3). 조건당 library가 하나면 fold는 기술일 뿐 검정이 아님
 
 ::: {.callout-tip collapse="true"}
-## 같은 composition, 다른 그림
+## Composition 그림 형식 비교
 
 | | 1) 전체 cell type | 2) Neutrophil subset |
 |--------------|-----------------------------|-----------------------------|
@@ -283,7 +283,7 @@ Neutrophil이 가장 많이 늘었으니 다음 질문은 "어떤 neutrophil이 
 
 ------------------------------------------------------------------------
 
-# 4. 실습 💻 {#w13-s4}
+# 4. 실습 {#w13-s4}
 
 ## 1) 내 Figure 순서 카드 쓰기 {#w13-s4-1}
 
@@ -293,7 +293,7 @@ W14 프로젝트나 지금 하고 있는 분석으로 카드 3–5장
 -   ② 결론 문장만 이어 읽어 보기. Abstract의 결과처럼 읽히나?
 -   ③ 짝과 카드를 바꿔 읽고, 순서대로 읽을 때 막히는 곳을 말해 주기
 
-## 2) 가져온 그림 뜯어보기 {#w13-s4-2}
+## 2) 가져온 그림 검토 {#w13-s4-2}
 
 둘씩 짝지어서. 옆 사람 그림을 보고:
 
@@ -388,7 +388,7 @@ plt.show()
 
 💡 2분이면 끝나고, 결과가 바뀌는 일이 자주 있어서 매번 할 가치가 있음
 
-## 5) 다음 주 전까지 {#w13-s4-5}
+## 5) 14주차 준비 {#w13-s4-5}
 
 **[W14: 나만의 프로젝트](w14_project_design.qmd).** 한 문장짜리 연구 질문과, 현실적으로 구할 수 있는 data를 적은 메모 가져오기. 실습 1)의 순서 카드가 있으면 함께
 
