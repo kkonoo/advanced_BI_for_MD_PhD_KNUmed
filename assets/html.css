@@ -395,6 +395,11 @@ table {
   word-break: keep-all;
   border-color: var(--course-line);
 }
+/* Pandoc sizes pipe-table columns by the dashes in the separator row, which
+   squeezes short columns ("Risk", "Step") into two-line cells. Let the
+   browser size columns from their content instead. */
+main table col { width: auto !important; }
+main table { table-layout: auto; }
 .table > :not(caption) > * > * {
   background-color: transparent;
   color: inherit;

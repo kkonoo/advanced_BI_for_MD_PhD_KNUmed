@@ -225,12 +225,12 @@ Every gene in the locus window gets four annotations. They do not depend on each
 
 What the collaborator table looks like (invented example):
 
-| locus | gene | grade | evidence summary | cell type | direction · experiment |
-|--------------|------------|:---:|-------------------------|------------|--------------------|
-| locus 1 (ALM, grip) | GENE-A | A | muscle eQTL coloc + pLoF burden + weaker grip in KO mouse | type II myofiber | **activate**: overexpression |
-| | GENE-B | B | muscle sQTL coloc | type II myofiber | **discordant**: try both |
-| locus 2 (ALM) | GENE-C | A | missense (PIP 0.71) + Mendelian myopathy gene | satellite cell | **no evidence**: variant knock-in |
-| locus 4 (grip) | – | | no gene at B or above → "no candidate" sheet | | |
+| gene (locus) | grade | evidence summary | direction · experiment (cell type) |
+|------------|:---:|---------------------------|------------------------|
+| **GENE‑A** (locus 1: ALM, grip) | A | muscle eQTL coloc + pLoF burden + weaker grip in KO mouse | **activate**: overexpress in type II myofibers |
+| **GENE‑B** (locus 1) | B | muscle sQTL coloc | **discordant**: try both in type II myofibers |
+| **GENE‑C** (locus 2: ALM) | A | missense (PIP 0.71) + Mendelian myopathy gene | **no evidence**: variant knock‑in in satellite cells |
+| – (locus 4: grip) | | no gene at B or above → "no candidate" sheet | |
 
 💡 A locus where no gene could be chosen, like locus 4, **is also a result**. List it separately rather than dropping it.
 
