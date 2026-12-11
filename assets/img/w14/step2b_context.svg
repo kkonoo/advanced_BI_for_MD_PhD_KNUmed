@@ -1,0 +1,273 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" font-family="Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8A7FA3"/></marker></defs>
+<rect x="0.0" y="0.0" width="880.0" height="420.0" rx="0" fill="#fcfcfb"/>
+<text x="24.0" y="28.0" font-size="15" fill="#4A3D6B" font-weight="700" text-anchor="start">Tissue first, then cell type inside that tissue. Genes come later.</text>
+<text x="24.0" y="58.0" font-size="12.5" fill="#2f2740" font-weight="700" text-anchor="start">① Which tissue? Heritability enrichment</text>
+<text x="140.0" y="91.0" font-size="12" fill="#2f2740" font-weight="700" text-anchor="end">Skeletal muscle</text>
+<rect x="150.0" y="79.0" width="224.2" height="18.0" rx="3" fill="#BA7517"/>
+<text x="140.0" y="125.0" font-size="12" fill="#2f2740" font-weight="400" text-anchor="end">Adipose</text>
+<rect x="150.0" y="113.0" width="97.8" height="18.0" rx="3" fill="#e7d8b9"/>
+<text x="140.0" y="159.0" font-size="12" fill="#2f2740" font-weight="400" text-anchor="end">Brain cortex</text>
+<rect x="150.0" y="147.0" width="83.4" height="18.0" rx="3" fill="#e7d8b9"/>
+<text x="140.0" y="193.0" font-size="12" fill="#2f2740" font-weight="400" text-anchor="end">Artery</text>
+<rect x="150.0" y="181.0" width="60.4" height="18.0" rx="3" fill="#e7d8b9"/>
+<text x="140.0" y="227.0" font-size="12" fill="#2f2740" font-weight="400" text-anchor="end">Liver</text>
+<rect x="150.0" y="215.0" width="34.5" height="18.0" rx="3" fill="#e7d8b9"/>
+<text x="140.0" y="261.0" font-size="12" fill="#2f2740" font-weight="400" text-anchor="end">Whole blood</text>
+<rect x="150.0" y="249.0" width="17.2" height="18.0" rx="3" fill="#e7d8b9"/>
+<line x1="270.8" y1="70.0" x2="270.8" y2="280.0" stroke="#c9c2d8" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="274.8" y="294.0" font-size="10.5" fill="#6b6280" font-weight="400" text-anchor="start">FDR 5%</text>
+<text x="150.0" y="312.0" font-size="10.5" fill="#6b6280" font-weight="400" text-anchor="start">−log₁₀p (LDSC-SEG, MAGMA)</text>
+<line x1="410.0" y1="175.0" x2="460.0" y2="175.0" stroke="#8A7FA3" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="490.0" y="58.0" font-size="12.5" fill="#2f2740" font-weight="700" text-anchor="start">② Which cell type? Scored in a muscle atlas (scDRS)</text>
+<circle cx="596.3" cy="121.0" r="2.6" fill="#e7d8b9"/>
+<circle cx="574.6" cy="127.4" r="2.6" fill="#e7d8b9"/>
+<circle cx="569.8" cy="130.4" r="2.6" fill="#e7d8b9"/>
+<circle cx="566.0" cy="130.4" r="2.6" fill="#e7d8b9"/>
+<circle cx="558.5" cy="128.8" r="2.6" fill="#e7d8b9"/>
+<circle cx="562.5" cy="124.2" r="2.6" fill="#e7d8b9"/>
+<circle cx="568.5" cy="134.4" r="2.6" fill="#e7d8b9"/>
+<circle cx="535.1" cy="124.6" r="2.6" fill="#e7d8b9"/>
+<circle cx="585.4" cy="127.7" r="2.6" fill="#e7d8b9"/>
+<circle cx="564.3" cy="133.1" r="2.6" fill="#e7d8b9"/>
+<circle cx="572.1" cy="144.7" r="2.6" fill="#e7d8b9"/>
+<circle cx="561.9" cy="130.6" r="2.6" fill="#e7d8b9"/>
+<circle cx="560.1" cy="130.2" r="2.6" fill="#e7d8b9"/>
+<circle cx="555.7" cy="130.8" r="2.6" fill="#e7d8b9"/>
+<circle cx="548.9" cy="133.5" r="2.6" fill="#e7d8b9"/>
+<circle cx="571.6" cy="141.2" r="2.6" fill="#e7d8b9"/>
+<circle cx="570.4" cy="130.0" r="2.6" fill="#e7d8b9"/>
+<circle cx="563.0" cy="116.6" r="2.6" fill="#e7d8b9"/>
+<circle cx="594.5" cy="129.5" r="2.6" fill="#e7d8b9"/>
+<circle cx="560.2" cy="130.7" r="2.6" fill="#e7d8b9"/>
+<circle cx="559.2" cy="131.4" r="2.6" fill="#e7d8b9"/>
+<circle cx="573.3" cy="135.0" r="2.6" fill="#e7d8b9"/>
+<circle cx="557.2" cy="152.5" r="2.6" fill="#e7d8b9"/>
+<circle cx="544.6" cy="140.7" r="2.6" fill="#e7d8b9"/>
+<circle cx="560.3" cy="129.9" r="2.6" fill="#e7d8b9"/>
+<circle cx="559.9" cy="129.6" r="2.6" fill="#e7d8b9"/>
+<circle cx="518.2" cy="151.3" r="2.6" fill="#e7d8b9"/>
+<circle cx="552.4" cy="134.6" r="2.6" fill="#e7d8b9"/>
+<circle cx="540.7" cy="122.4" r="2.6" fill="#e7d8b9"/>
+<circle cx="562.8" cy="112.0" r="2.6" fill="#e7d8b9"/>
+<circle cx="540.3" cy="120.4" r="2.6" fill="#e7d8b9"/>
+<circle cx="561.9" cy="97.8" r="2.6" fill="#e7d8b9"/>
+<circle cx="560.1" cy="130.1" r="2.6" fill="#e7d8b9"/>
+<circle cx="567.7" cy="132.4" r="2.6" fill="#e7d8b9"/>
+<circle cx="562.9" cy="122.3" r="2.6" fill="#e7d8b9"/>
+<circle cx="540.4" cy="135.4" r="2.6" fill="#e7d8b9"/>
+<circle cx="559.6" cy="129.2" r="2.6" fill="#e7d8b9"/>
+<circle cx="565.9" cy="135.9" r="2.6" fill="#e7d8b9"/>
+<circle cx="551.9" cy="124.2" r="2.6" fill="#e7d8b9"/>
+<circle cx="559.3" cy="134.7" r="2.6" fill="#e7d8b9"/>
+<text x="560.0" y="170.0" font-size="11.5" fill="#6b6280" font-weight="400" text-anchor="middle">Type I myofiber</text>
+<circle cx="705.0" cy="119.3" r="2.6" fill="#BA7517"/>
+<circle cx="689.2" cy="127.7" r="2.6" fill="#BA7517"/>
+<circle cx="693.2" cy="98.4" r="2.6" fill="#BA7517"/>
+<circle cx="686.3" cy="106.5" r="2.6" fill="#BA7517"/>
+<circle cx="710.0" cy="125.9" r="2.6" fill="#BA7517"/>
+<circle cx="700.0" cy="119.3" r="2.6" fill="#BA7517"/>
+<circle cx="699.0" cy="125.7" r="2.6" fill="#BA7517"/>
+<circle cx="711.9" cy="124.7" r="2.6" fill="#BA7517"/>
+<circle cx="690.2" cy="115.0" r="2.6" fill="#BA7517"/>
+<circle cx="705.4" cy="123.2" r="2.6" fill="#BA7517"/>
+<circle cx="730.1" cy="94.8" r="2.6" fill="#BA7517"/>
+<circle cx="686.9" cy="121.1" r="2.6" fill="#BA7517"/>
+<circle cx="693.2" cy="117.2" r="2.6" fill="#BA7517"/>
+<circle cx="695.2" cy="114.4" r="2.6" fill="#BA7517"/>
+<circle cx="704.7" cy="117.5" r="2.6" fill="#BA7517"/>
+<circle cx="695.4" cy="110.8" r="2.6" fill="#BA7517"/>
+<circle cx="699.2" cy="111.2" r="2.6" fill="#BA7517"/>
+<circle cx="695.9" cy="121.1" r="2.6" fill="#BA7517"/>
+<circle cx="689.0" cy="128.1" r="2.6" fill="#BA7517"/>
+<circle cx="690.9" cy="114.5" r="2.6" fill="#BA7517"/>
+<circle cx="712.5" cy="122.5" r="2.6" fill="#BA7517"/>
+<circle cx="700.9" cy="122.4" r="2.6" fill="#BA7517"/>
+<circle cx="699.5" cy="128.7" r="2.6" fill="#BA7517"/>
+<circle cx="705.8" cy="103.3" r="2.6" fill="#BA7517"/>
+<circle cx="699.4" cy="119.1" r="2.6" fill="#BA7517"/>
+<circle cx="699.1" cy="114.7" r="2.6" fill="#BA7517"/>
+<circle cx="686.1" cy="115.7" r="2.6" fill="#BA7517"/>
+<circle cx="703.7" cy="104.4" r="2.6" fill="#BA7517"/>
+<circle cx="700.8" cy="119.6" r="2.6" fill="#BA7517"/>
+<circle cx="699.6" cy="122.5" r="2.6" fill="#BA7517"/>
+<circle cx="690.2" cy="122.8" r="2.6" fill="#BA7517"/>
+<circle cx="697.2" cy="122.4" r="2.6" fill="#BA7517"/>
+<circle cx="689.6" cy="116.0" r="2.6" fill="#BA7517"/>
+<circle cx="709.7" cy="113.6" r="2.6" fill="#BA7517"/>
+<circle cx="684.9" cy="121.5" r="2.6" fill="#BA7517"/>
+<circle cx="719.9" cy="129.3" r="2.6" fill="#BA7517"/>
+<circle cx="702.1" cy="122.1" r="2.6" fill="#BA7517"/>
+<circle cx="700.6" cy="119.7" r="2.6" fill="#BA7517"/>
+<circle cx="698.9" cy="117.2" r="2.6" fill="#BA7517"/>
+<circle cx="700.6" cy="120.5" r="2.6" fill="#BA7517"/>
+<text x="700.0" y="160.0" font-size="11.5" fill="#8a6a1f" font-weight="700" text-anchor="middle">Type II myofiber</text>
+<circle cx="791.9" cy="209.8" r="2.6" fill="#e4e0ea"/>
+<circle cx="774.3" cy="210.1" r="2.6" fill="#e4e0ea"/>
+<circle cx="764.9" cy="199.7" r="2.6" fill="#e4e0ea"/>
+<circle cx="783.2" cy="214.0" r="2.6" fill="#e4e0ea"/>
+<circle cx="790.8" cy="217.3" r="2.6" fill="#e4e0ea"/>
+<circle cx="763.7" cy="222.5" r="2.6" fill="#e4e0ea"/>
+<circle cx="799.1" cy="200.1" r="2.6" fill="#e4e0ea"/>
+<circle cx="765.6" cy="230.6" r="2.6" fill="#e4e0ea"/>
+<circle cx="782.2" cy="213.6" r="2.6" fill="#e4e0ea"/>
+<circle cx="821.2" cy="222.2" r="2.6" fill="#e4e0ea"/>
+<circle cx="802.5" cy="219.9" r="2.6" fill="#e4e0ea"/>
+<circle cx="777.6" cy="201.9" r="2.6" fill="#e4e0ea"/>
+<circle cx="758.1" cy="195.9" r="2.6" fill="#e4e0ea"/>
+<circle cx="758.2" cy="234.1" r="2.6" fill="#e4e0ea"/>
+<circle cx="793.1" cy="227.8" r="2.6" fill="#e4e0ea"/>
+<circle cx="773.5" cy="202.7" r="2.6" fill="#e4e0ea"/>
+<circle cx="786.3" cy="211.2" r="2.6" fill="#e4e0ea"/>
+<circle cx="790.0" cy="215.1" r="2.6" fill="#e4e0ea"/>
+<circle cx="773.7" cy="207.5" r="2.6" fill="#e4e0ea"/>
+<circle cx="788.5" cy="200.3" r="2.6" fill="#e4e0ea"/>
+<circle cx="798.0" cy="228.8" r="2.6" fill="#e4e0ea"/>
+<circle cx="790.4" cy="209.8" r="2.6" fill="#e4e0ea"/>
+<circle cx="789.5" cy="222.1" r="2.6" fill="#e4e0ea"/>
+<circle cx="789.5" cy="209.2" r="2.6" fill="#e4e0ea"/>
+<circle cx="795.6" cy="224.5" r="2.6" fill="#e4e0ea"/>
+<circle cx="771.6" cy="186.9" r="2.6" fill="#e4e0ea"/>
+<circle cx="778.4" cy="213.6" r="2.6" fill="#e4e0ea"/>
+<circle cx="795.1" cy="217.0" r="2.6" fill="#e4e0ea"/>
+<circle cx="780.6" cy="187.6" r="2.6" fill="#e4e0ea"/>
+<circle cx="801.7" cy="204.3" r="2.6" fill="#e4e0ea"/>
+<circle cx="777.0" cy="219.8" r="2.6" fill="#e4e0ea"/>
+<circle cx="783.6" cy="221.6" r="2.6" fill="#e4e0ea"/>
+<circle cx="767.5" cy="189.3" r="2.6" fill="#e4e0ea"/>
+<circle cx="790.4" cy="209.5" r="2.6" fill="#e4e0ea"/>
+<circle cx="786.6" cy="199.3" r="2.6" fill="#e4e0ea"/>
+<circle cx="787.8" cy="206.9" r="2.6" fill="#e4e0ea"/>
+<circle cx="791.9" cy="209.5" r="2.6" fill="#e4e0ea"/>
+<circle cx="779.4" cy="215.1" r="2.6" fill="#e4e0ea"/>
+<circle cx="801.0" cy="218.9" r="2.6" fill="#e4e0ea"/>
+<circle cx="790.3" cy="209.6" r="2.6" fill="#e4e0ea"/>
+<text x="790.0" y="250.0" font-size="11.5" fill="#6b6280" font-weight="400" text-anchor="middle">Satellite cell</text>
+<circle cx="613.3" cy="230.6" r="2.6" fill="#e7d8b9"/>
+<circle cx="622.0" cy="230.3" r="2.6" fill="#e7d8b9"/>
+<circle cx="639.0" cy="214.3" r="2.6" fill="#e7d8b9"/>
+<circle cx="613.4" cy="227.5" r="2.6" fill="#e7d8b9"/>
+<circle cx="619.7" cy="230.7" r="2.6" fill="#e7d8b9"/>
+<circle cx="617.8" cy="227.9" r="2.6" fill="#e7d8b9"/>
+<circle cx="587.9" cy="237.5" r="2.6" fill="#e7d8b9"/>
+<circle cx="620.4" cy="234.2" r="2.6" fill="#e7d8b9"/>
+<circle cx="635.4" cy="245.0" r="2.6" fill="#e7d8b9"/>
+<circle cx="613.0" cy="232.0" r="2.6" fill="#e7d8b9"/>
+<circle cx="632.6" cy="240.7" r="2.6" fill="#e7d8b9"/>
+<circle cx="593.9" cy="235.6" r="2.6" fill="#e7d8b9"/>
+<circle cx="617.4" cy="225.3" r="2.6" fill="#e7d8b9"/>
+<circle cx="628.4" cy="244.0" r="2.6" fill="#e7d8b9"/>
+<circle cx="592.0" cy="228.5" r="2.6" fill="#e7d8b9"/>
+<circle cx="622.1" cy="233.6" r="2.6" fill="#e7d8b9"/>
+<circle cx="622.2" cy="217.5" r="2.6" fill="#e7d8b9"/>
+<circle cx="597.2" cy="227.7" r="2.6" fill="#e7d8b9"/>
+<circle cx="619.5" cy="229.6" r="2.6" fill="#e7d8b9"/>
+<circle cx="615.4" cy="243.9" r="2.6" fill="#e7d8b9"/>
+<circle cx="649.6" cy="214.1" r="2.6" fill="#e7d8b9"/>
+<circle cx="616.2" cy="212.8" r="2.6" fill="#e7d8b9"/>
+<circle cx="603.4" cy="215.9" r="2.6" fill="#e7d8b9"/>
+<circle cx="626.1" cy="226.9" r="2.6" fill="#e7d8b9"/>
+<circle cx="644.0" cy="211.2" r="2.6" fill="#e7d8b9"/>
+<circle cx="615.5" cy="241.9" r="2.6" fill="#e7d8b9"/>
+<circle cx="596.1" cy="237.0" r="2.6" fill="#e7d8b9"/>
+<circle cx="621.7" cy="234.5" r="2.6" fill="#e7d8b9"/>
+<circle cx="618.1" cy="221.5" r="2.6" fill="#e7d8b9"/>
+<circle cx="624.8" cy="248.4" r="2.6" fill="#e7d8b9"/>
+<circle cx="629.4" cy="261.8" r="2.6" fill="#e7d8b9"/>
+<circle cx="590.6" cy="233.4" r="2.6" fill="#e7d8b9"/>
+<circle cx="616.1" cy="229.3" r="2.6" fill="#e7d8b9"/>
+<circle cx="607.1" cy="236.6" r="2.6" fill="#e7d8b9"/>
+<circle cx="617.3" cy="232.7" r="2.6" fill="#e7d8b9"/>
+<circle cx="614.3" cy="231.8" r="2.6" fill="#e7d8b9"/>
+<circle cx="617.7" cy="229.4" r="2.6" fill="#e7d8b9"/>
+<circle cx="599.7" cy="227.1" r="2.6" fill="#e7d8b9"/>
+<circle cx="630.7" cy="207.8" r="2.6" fill="#e7d8b9"/>
+<circle cx="625.9" cy="239.0" r="2.6" fill="#e7d8b9"/>
+<text x="620.0" y="270.0" font-size="11.5" fill="#6b6280" font-weight="400" text-anchor="middle">FAP</text>
+<circle cx="538.8" cy="301.6" r="2.6" fill="#e4e0ea"/>
+<circle cx="534.3" cy="293.8" r="2.6" fill="#e4e0ea"/>
+<circle cx="545.7" cy="300.5" r="2.6" fill="#e4e0ea"/>
+<circle cx="552.7" cy="325.2" r="2.6" fill="#e4e0ea"/>
+<circle cx="498.7" cy="311.8" r="2.6" fill="#e4e0ea"/>
+<circle cx="541.8" cy="300.8" r="2.6" fill="#e4e0ea"/>
+<circle cx="537.4" cy="288.4" r="2.6" fill="#e4e0ea"/>
+<circle cx="540.3" cy="302.0" r="2.6" fill="#e4e0ea"/>
+<circle cx="562.1" cy="321.0" r="2.6" fill="#e4e0ea"/>
+<circle cx="544.6" cy="301.4" r="2.6" fill="#e4e0ea"/>
+<circle cx="549.6" cy="281.1" r="2.6" fill="#e4e0ea"/>
+<circle cx="559.1" cy="288.9" r="2.6" fill="#e4e0ea"/>
+<circle cx="547.3" cy="321.6" r="2.6" fill="#e4e0ea"/>
+<circle cx="577.7" cy="304.6" r="2.6" fill="#e4e0ea"/>
+<circle cx="533.9" cy="297.6" r="2.6" fill="#e4e0ea"/>
+<circle cx="518.8" cy="299.7" r="2.6" fill="#e4e0ea"/>
+<circle cx="503.0" cy="277.1" r="2.6" fill="#e4e0ea"/>
+<circle cx="531.8" cy="299.3" r="2.6" fill="#e4e0ea"/>
+<circle cx="534.1" cy="303.4" r="2.6" fill="#e4e0ea"/>
+<circle cx="561.9" cy="299.0" r="2.6" fill="#e4e0ea"/>
+<circle cx="532.5" cy="284.7" r="2.6" fill="#e4e0ea"/>
+<circle cx="532.3" cy="303.7" r="2.6" fill="#e4e0ea"/>
+<circle cx="552.2" cy="297.3" r="2.6" fill="#e4e0ea"/>
+<circle cx="546.5" cy="299.1" r="2.6" fill="#e4e0ea"/>
+<circle cx="518.9" cy="282.7" r="2.6" fill="#e4e0ea"/>
+<circle cx="550.8" cy="293.7" r="2.6" fill="#e4e0ea"/>
+<circle cx="544.8" cy="299.4" r="2.6" fill="#e4e0ea"/>
+<circle cx="532.1" cy="294.2" r="2.6" fill="#e4e0ea"/>
+<circle cx="559.1" cy="292.2" r="2.6" fill="#e4e0ea"/>
+<circle cx="562.5" cy="302.6" r="2.6" fill="#e4e0ea"/>
+<circle cx="541.3" cy="302.9" r="2.6" fill="#e4e0ea"/>
+<circle cx="528.1" cy="319.5" r="2.6" fill="#e4e0ea"/>
+<circle cx="543.8" cy="296.1" r="2.6" fill="#e4e0ea"/>
+<circle cx="540.7" cy="304.6" r="2.6" fill="#e4e0ea"/>
+<circle cx="530.2" cy="292.4" r="2.6" fill="#e4e0ea"/>
+<circle cx="539.7" cy="299.3" r="2.6" fill="#e4e0ea"/>
+<circle cx="555.8" cy="302.4" r="2.6" fill="#e4e0ea"/>
+<circle cx="534.2" cy="302.8" r="2.6" fill="#e4e0ea"/>
+<circle cx="533.6" cy="299.0" r="2.6" fill="#e4e0ea"/>
+<circle cx="533.0" cy="294.0" r="2.6" fill="#e4e0ea"/>
+<text x="540.0" y="340.0" font-size="11.5" fill="#6b6280" font-weight="400" text-anchor="middle">Endothelial</text>
+<circle cx="782.3" cy="321.1" r="2.6" fill="#e4e0ea"/>
+<circle cx="765.0" cy="303.4" r="2.6" fill="#e4e0ea"/>
+<circle cx="762.0" cy="298.0" r="2.6" fill="#e4e0ea"/>
+<circle cx="770.8" cy="278.1" r="2.6" fill="#e4e0ea"/>
+<circle cx="754.9" cy="302.9" r="2.6" fill="#e4e0ea"/>
+<circle cx="772.7" cy="294.6" r="2.6" fill="#e4e0ea"/>
+<circle cx="767.5" cy="329.5" r="2.6" fill="#e4e0ea"/>
+<circle cx="759.7" cy="299.8" r="2.6" fill="#e4e0ea"/>
+<circle cx="759.9" cy="298.4" r="2.6" fill="#e4e0ea"/>
+<circle cx="748.7" cy="293.7" r="2.6" fill="#e4e0ea"/>
+<circle cx="746.2" cy="319.5" r="2.6" fill="#e4e0ea"/>
+<circle cx="770.6" cy="308.6" r="2.6" fill="#e4e0ea"/>
+<circle cx="761.1" cy="299.4" r="2.6" fill="#e4e0ea"/>
+<circle cx="759.0" cy="297.6" r="2.6" fill="#e4e0ea"/>
+<circle cx="743.4" cy="270.8" r="2.6" fill="#e4e0ea"/>
+<circle cx="741.3" cy="286.7" r="2.6" fill="#e4e0ea"/>
+<circle cx="758.9" cy="300.0" r="2.6" fill="#e4e0ea"/>
+<circle cx="768.4" cy="315.6" r="2.6" fill="#e4e0ea"/>
+<circle cx="762.9" cy="305.7" r="2.6" fill="#e4e0ea"/>
+<circle cx="763.6" cy="300.7" r="2.6" fill="#e4e0ea"/>
+<circle cx="782.0" cy="305.9" r="2.6" fill="#e4e0ea"/>
+<circle cx="758.7" cy="298.6" r="2.6" fill="#e4e0ea"/>
+<circle cx="763.9" cy="307.2" r="2.6" fill="#e4e0ea"/>
+<circle cx="793.0" cy="298.3" r="2.6" fill="#e4e0ea"/>
+<circle cx="764.8" cy="298.1" r="2.6" fill="#e4e0ea"/>
+<circle cx="763.5" cy="299.1" r="2.6" fill="#e4e0ea"/>
+<circle cx="758.6" cy="300.3" r="2.6" fill="#e4e0ea"/>
+<circle cx="775.6" cy="297.4" r="2.6" fill="#e4e0ea"/>
+<circle cx="782.0" cy="301.7" r="2.6" fill="#e4e0ea"/>
+<circle cx="770.3" cy="300.7" r="2.6" fill="#e4e0ea"/>
+<circle cx="758.1" cy="295.2" r="2.6" fill="#e4e0ea"/>
+<circle cx="769.0" cy="297.8" r="2.6" fill="#e4e0ea"/>
+<circle cx="760.7" cy="307.8" r="2.6" fill="#e4e0ea"/>
+<circle cx="763.4" cy="304.6" r="2.6" fill="#e4e0ea"/>
+<circle cx="722.2" cy="297.7" r="2.6" fill="#e4e0ea"/>
+<circle cx="761.2" cy="297.2" r="2.6" fill="#e4e0ea"/>
+<circle cx="755.4" cy="287.5" r="2.6" fill="#e4e0ea"/>
+<circle cx="776.1" cy="291.2" r="2.6" fill="#e4e0ea"/>
+<circle cx="801.6" cy="324.0" r="2.6" fill="#e4e0ea"/>
+<circle cx="759.5" cy="301.0" r="2.6" fill="#e4e0ea"/>
+<text x="760.0" y="340.0" font-size="11.5" fill="#6b6280" font-weight="400" text-anchor="middle">Macrophage</text>
+<text x="490.0" y="392.0" font-size="10.5" fill="#6b6280" font-weight="400" text-anchor="start">dot color = disease score of each cell</text>
+<rect x="24.0" y="352.0" width="400.0" height="52.0" rx="9" fill="#fbf7ee" stroke="#BA7517" stroke-width="1.2"/>
+<text x="38.0" y="374.0" font-size="12.5" fill="#8a6a1f" font-weight="700" text-anchor="start">Context record → read by [3] and [4]</text>
+<text x="38.0" y="393.0" font-size="11.5" fill="#8a6a1f" font-weight="400" text-anchor="start">skeletal muscle · type II myofiber · ATAC: yes · QTL: bulk only</text>
+</svg>

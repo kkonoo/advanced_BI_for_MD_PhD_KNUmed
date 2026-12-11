@@ -68,7 +68,7 @@ We often choose a problem in days and spend years solving it. It is worth spendi
 
 -   💡 **Go systematic**: the eQTL of one gene → an eQTL map across all cell types
 -   💡 **Start from a technical limit**: a GWAS gives loci, not genes or cell types. That limit is the topic of this chapter
--   💡 **From a snapshot to a process**: tissue at one time point → trajectories of ageing or disease
+-   💡 **From a snapshot to a process**: tissue at one time point → trajectories of aging or disease
 -   💡 **The dog that did not bark**: why does this risk variant have no effect in this one cell type?
 
 ⚠️ Three traps: a question chosen because you know the technique / "let's run this tool on my data too" (more observations, no new question) / falling for the first idea.
@@ -102,8 +102,8 @@ A question is "what do I want to know". A hypothesis is "the answer is probably 
 |-----------|---------------------------------------------------|
 | Gap | We do not know through which cell type and gene ALM loci act |
 | Question | In which muscle cell type, and on which gene, do ALM risk variants change expression? |
-| Hypothesis | ALM heritability is concentrated in open chromatin of type II myofibres, and some top loci reduce muscle mass by lowering gene expression in that cell type |
-| Prediction | ① Heritability enrichment is higher for type II myofibre-specific genes and peaks than for other cell types ② Some top loci colocalise with muscle eQTL, with lower expression for the risk allele |
+| Hypothesis | ALM heritability is concentrated in open chromatin of type II myofibers, and some top loci reduce muscle mass by lowering gene expression in that cell type |
+| Prediction | ① Heritability enrichment is higher for type II myofiber-specific genes and peaks than for other cell types ② Some top loci colocalize with muscle eQTL, with lower expression for the risk allele |
 | Alternative | The signal sits not in muscle but in brain (motor neurons) or connective tissue |
 
 -   ✅ **It must be possible to be wrong**: decide in advance which result would falsify it. Here, "no enrichment in muscle cell types"
@@ -114,7 +114,7 @@ A question is "what do I want to know". A hypothesis is "the answer is probably 
 -   Biological: most risk variants act by regulating gene expression (about 90% of GWAS hits are non-coding, 🔗 [W3 §3.2](../part2/w3_gwas.qmd#w3-s3-2))
 -   Biological: the lean mass signal acts within muscle
 -   Technical: public muscle scRNA and scATAC atlases exist
--   Technical: muscle eQTL sample sizes are large enough to detect colocalisation
+-   Technical: muscle eQTL sample sizes are large enough to detect colocalization
 -   Technical: changing the chosen gene shows a muscle phenotype in cells or in mice
 
 ------------------------------------------------------------------------
@@ -131,15 +131,19 @@ Three principles:
 
 ## 1) [1] Disease definition and summary statistics {#w14-s4-1}
 
+![For each primary-trait locus, mark whether the validation and confounder traits share the signal. Invented example.](/assets/img/w14/step1_traits.svg){fig-align="center"}
+
 -   **Question**: which trait, and which GWAS?
 -   **Example**: primary trait = ALM (Pei 2020, European, 450,243 people). Validation traits = low grip strength (Jones 2021), walking pace. Confounder traits = height, BMI
 -   **Key decision**: ⚠️ **Keep mass and strength separate.** With ALM alone you get a table of lean mass genes, not of sarcopenia genes. Many ALM loci are body size loci, so mark whether each shares its signal with height or BMI
--   ✅ Harmonise to GRCh38 and one allele convention, and record the h² z-score, the LDSC intercept and the number of significant loci
+-   ✅ Harmonize to GRCh38 and one allele convention, and record the h² z-score, the LDSC intercept and the number of significant loci
 -   ⚠️ ALM, grip strength and the pQTL data are all UK Biobank. Only FinnGen and East Asian data count as independent replication
 
 🔗 Reading a GWAS and its QC: [W3 §2](../part2/w3_gwas.qmd#w3-s2)
 
 ## 2) [2A] Locus and fine-mapping {#w14-s4-2}
+
+![Because of LD, every variant near the lead looks significant. Fine-mapping returns the few that could be causal, with a probability (PIP) for each. Invented example.](/assets/img/w14/step2a_finemap.svg){fig-align="center"}
 
 -   **Question**: at each locus, which variants could be causal?
 -   **Example**: locus 1 (chr2). SuSiE gives a 95% credible set of 4 variants, top PIP 0.62
@@ -152,10 +156,12 @@ Three principles:
 
 ## 3) [2B] Tissue and cell type {#w14-s4-3}
 
+![Choose the tissue first, then the cell type within that tissue's atlas. The result is kept as a context record that later steps read. Invented example.](/assets/img/w14/step2b_context.svg){fig-align="center"}
+
 This runs in parallel with [2A], since it needs only the summary statistics.
 
 -   **Question**: in which tissue and cell type is the genetic signal concentrated?
--   **Example**: skeletal muscle is significant with both LDSC-SEG and MAGMA → scDRS on a muscle atlas selects type II myofibres
+-   **Example**: skeletal muscle is significant with both LDSC-SEG and MAGMA → scDRS on a muscle atlas selects type II myofibers
 -   **Key decision**: ⚠️ **The answer may not be the one you expected.** For sarcopenia, brain or connective tissue could come out instead of muscle. If so, that is a result. If it disagrees with the manual choice (muscle), run both and record it
 -   ✅ Tissue first, then cell type within that tissue's atlas. A cell type that is not in the atlas cannot be found
 -   ✅ Record what was chosen (the cell type, and whether ATAC and QTL exist for it) as a **context record**. Steps [3] and [4] read it
@@ -165,13 +171,17 @@ This runs in parallel with [2A], since it needs only the summary statistics.
 
 ## 4) [3] Variant function {#w14-s4-4}
 
+![Overlay the credible set on ATAC peaks of the chosen cell type. A peak open only in other cell types is not evidence for this context. Invented example.](/assets/img/w14/step3_variant.svg){fig-align="center"}
+
 -   **Question**: is each credible set variant coding, does it sit in a regulatory region of the chosen cell type, and does its activity depend on the allele?
--   **Example**: none of the 4 variants at locus 1 is coding. Three sit in type II myofibre ATAC peaks. AlphaGenome puts one in the top 5% of predicted effects
+-   **Example**: none of the 4 variants at locus 1 is coding. Only v2 sits in a peak open in type II myofibers; v1 sits in a peak open only in other cell types. AlphaGenome puts v2 in the top 5% of predicted effects
 -   **Key decision**: **[2B] decides which peaks to use.** If there is no scATAC for the chosen cell type, those cells are NA, not 0
 -   ✅ Coding variants (missense, pLoF, splice) already name their gene and go straight to [5]. If the same credible set also has a regulatory variant, keep both
 -   ✅ Read consequences on **the isoforms expressed in the chosen tissue**, not only MANE Select. Some genes use a different isoform in muscle
 
 ## 5) [4] Variant → gene {#w14-s4-5}
+
+![Only a gene whose eQTL comes from the same variant as the GWAS signal (GENE-A) colocalizes. The direction is read from expression by genotype. Invented example.](/assets/img/w14/step4_coloc.svg){fig-align="center"}
 
 Here the unit of analysis changes from variant to gene.
 
@@ -181,16 +191,18 @@ Here the unit of analysis changes from variant to gene.
 -   ✅ Record the direction as **a column, not a score**. It decides between knockdown and overexpression
 -   ⚠️ Nearest gene and Open Targets L2G are comparison columns. Putting L2G in the score counts coloc twice
 
-🔗 Colocalisation: [W3 §3.2](../part2/w3_gwas.qmd#w3-s3-2) · Direction of effect and MR: [W12 §2.1](../part6/w12_network_drug.qmd#w12-s2-1)
+🔗 Colocalization: [W3 §3.2](../part2/w3_gwas.qmd#w3-s3-2) · Direction of effect and MR: [W12 §2.1](../part6/w12_network_drug.qmd#w12-s2-1)
 
 ## 6) [5] Gene annotation {#w14-s4-6}
+
+![Filled cards are evidence that counts towards the grade; white cards are columns you read when choosing. Invented example.](/assets/img/w14/step5_annotation.svg){fig-align="center"}
 
 Every gene in the locus window gets four annotations. They do not depend on each other, so they run in parallel.
 
 | | What | Example (GENE-A) |
 |---|---------------|-----------------------------|
 | 5a | Gene-level genetic evidence: rare variant burden, Mendelian gene, mouse phenotype | pLoF burden lowers grip strength; KO mouse has weaker grip |
-| 5b | Expression in the chosen cell type (specificity and detection rate together) | Expressed and specific in type II myofibres |
+| 5b | Expression in the chosen cell type (specificity and detection rate together) | Expressed and specific in type II myofibers |
 | 5c | Direction and safety | Direction "activate" (raising it lowers risk). Since it should be raised, LoF intolerance is not a warning |
 | 5d | Experimental and drug access | Mouse ortholog, KO mouse, expressed in C2C12, CDS 2.1 kb so it fits in AAV |
 
@@ -200,6 +212,8 @@ Every gene in the locus window gets four annotations. They do not depend on each
 🔗 Genetic support and the drug target checklist: [W12 §2](../part6/w12_network_drug.qmd#w12-s2), [W12 §3](../part6/w12_network_drug.qmd#w12-s3)
 
 ## 7) [6] Scorecard and Figure 1 {#w14-s4-7}
+
+![Count the kinds of evidence; a gene needs locus-tied evidence (purple columns) to reach A or B. NA is not counted. Invented example.](/assets/img/w14/step6_grades.svg){fig-align="center"}
 
 -   **Question**: which genes go to the bench?
 -   **Key decision**: ⚠️ **Do not build a single combined score.** Because of NAs, Max differs between genes and combined scores are not comparable. Grade by **the number of independent kinds of evidence** instead
@@ -213,8 +227,8 @@ What the collaborator table looks like (invented example):
 
 | locus | gene | grade | evidence summary | cell type | direction · experiment |
 |--------------|------------|:---:|-------------------------|------------|--------------------|
-| locus 1 (ALM, grip) | GENE-A | A | muscle eQTL coloc + pLoF burden + weaker grip in KO mouse | type II myofibre | **activate**: overexpression |
-| | GENE-B | B | muscle sQTL coloc | type II myofibre | **discordant**: try both |
+| locus 1 (ALM, grip) | GENE-A | A | muscle eQTL coloc + pLoF burden + weaker grip in KO mouse | type II myofiber | **activate**: overexpression |
+| | GENE-B | B | muscle sQTL coloc | type II myofiber | **discordant**: try both |
 | locus 2 (ALM) | GENE-C | A | missense (PIP 0.71) + Mendelian myopathy gene | satellite cell | **no evidence**: variant knock-in |
 | locus 4 (grip) | – | | no gene at B or above → "no candidate" sheet | | |
 
@@ -233,7 +247,7 @@ Give each hidden assumption from §3 a **risk** score and **the time until you c
 | The ALM GWAS is well powered (h² z ≥ 4) | 1 | 2 weeks | [1] |
 | The lean mass signal is concentrated in muscle cell types | 3 | 2 months | [2B] |
 | Muscle cell type scATAC is publicly available | 3 | 1 month | [2B] |
-| Some top loci colocalise with muscle eQTL | 3 | 4 months | [4] |
+| Some top loci colocalize with muscle eQTL | 3 | 4 months | [4] |
 | Changing a grade A gene gives a phenotype in C2C12 | 4 | 12 months | wet lab |
 | The same effect replicates in mice | 4 | 24 months | wet lab |
 
@@ -272,7 +286,7 @@ Before the analysis, write the four captions with blanks for the numbers. For th
 |------|----------------|--------------------------------------------------|
 | 1 | Data and flow | From \_\_ loci of the ALM GWAS (n = 450,243) we built \_\_ credible sets |
 | 2 | The answer | ALM heritability is concentrated in \_\_ cells, and \_\_ loci yield \_\_ grade A genes |
-| 3 | Mechanism | The GENE-A risk allele lowers its expression \_\_-fold in type II myofibres (locus plot) |
+| 3 | Mechanism | The GENE-A risk allele lowers its expression \_\_-fold in type II myofibers (locus plot) |
 | 4 | So what | Of \_\_ grade A genes, \_\_ have a mouse ortholog and a KO and can be tested now |
 
 ## 1) Setting the level of evidence {#w14-s6-1}
@@ -280,15 +294,12 @@ Before the analysis, write the four captions with blanks for the numbers. For th
 The evidence ladder from 🔗 [W8 §3](../part4/w8_spatial_integration.qmd#w8-s3): descriptive → hypothesis → consistent → supported → established.
 
 -   This pipeline reaches **③ consistent**: coloc, enrichment and burden point to the same gene
--   Rung ④ needs an experiment: overexpress GENE-A in type II myofibres (or C2C12) and see whether myotube size changes
+-   Rung ④ needs an experiment: overexpress GENE-A in type II myofibers (or C2C12) and see whether myotube size changes
 -   ⚠️ Stopping at ③ is not the problem. Using a rung ⑤ verb such as "GENE-A *drives* sarcopenia" on rung ③ evidence is
 
 ## 2) Negative results {#w14-s6-2}
 
-::: {.callout-tip collapse="true"}
-## What a negative result needs
-
-Not "we found nothing", but:
+A negative result is a complete result, as long as it is reported not as "we found nothing" but like this:
 
 -   ✅ The hypothesis was **specific** enough to be wrong ("enrichment in muscle cell types")
 -   ✅ The design **could have detected** the effect: state the h² z-score, the number of loci and the eQTL sample size
@@ -296,7 +307,6 @@ Not "we found nothing", but:
 -   ✅ You can say what you would do differently
 
 "The lean mass signal sits in brain, not muscle" is also a complete result.
-:::
 
 ------------------------------------------------------------------------
 
@@ -327,7 +337,7 @@ Decide now which results would make you stop or change direction.
 -   "If no gene reaches grade A, do not send anything to the bench; report 'no candidate'"
 -   "If known muscle genes do not come out near the top, revisit the pipeline settings first"
 
-⚠️ Written in advance it is a protocol. Written after seeing the results it is a rationalisation.
+⚠️ Written in advance it is a protocol. Written after seeing the results it is a rationalization.
 :::
 
 ------------------------------------------------------------------------
@@ -349,7 +359,7 @@ Fill in the figure from §1 for a disease of your own. Swap with a partner and c
 ## Common failure modes
 
 -   ❌ **Stopping at a gene list.** "We found 50 candidate genes." In which cell type, in which direction? Make it lead to one experiment
--   ❌ **No tissue chosen.** Take the maximum eQTL over all tissues and anything colocalises somewhere
+-   ❌ **No tissue chosen.** Take the maximum eQTL over all tissues and anything colocalizes somewhere
 -   ❌ **The wrong n.** "We have 40,000 cells." How many donors? (🔗 [W5 §5](../part3/w5_scrna_qc.qmd#w5-s5))
 -   ❌ **The riskiest assumption last.** A design that only means something if the mouse experiment works
 :::
@@ -386,7 +396,7 @@ Now you can:
 -   Spot when a single-cell paper has confused cells with donors
 -   Ask *where* in the tissue something happens
 -   Know that the protein may never have been made
--   Recognise a network hub as an artefact of publication counts
+-   Recognize a network hub as an artifact of publication counts
 -   Find the wrong control before running any statistics
 
 And this chapter joins them into one line: **genome → variant → cell type → gene → experiment**.
@@ -412,7 +422,7 @@ And this chapter joins them into one line: **genome → variant → cell type �
 -   ⚠️ **NA is not 0.** Grade by **the number of independent kinds of evidence**, not by a combined score
 -   ✅ **The riskiest assumption first**: for sarcopenia, "the signal is in muscle", within two months
 -   ✅ The pipeline reaches **③ consistent**. Name the experiment for ④ (knockdown or overexpression, following the direction)
--   ⚠️ **Write down what would make you stop** in advance. Decided afterwards, it is a rationalisation
+-   ⚠️ **Write down what would make you stop** in advance. Decided afterwards, it is a rationalization
 
 ------------------------------------------------------------------------
 
@@ -426,7 +436,7 @@ And this chapter joins them into one line: **genome → variant → cell type �
 | Unit of analysis | What one row of the results table is at a given step (disease, variant, gene) |
 | Credible set | The smallest set of variants that contains the causal variant with a set probability (e.g. 95%) |
 | Context (tissue, cell type) | Where the genetic signal is concentrated; decides which ATAC and QTL later steps use |
-| Colocalisation | An analysis of whether two signals (GWAS and QTL) share the same causal variant |
+| Colocalization | An analysis of whether two signals (GWAS and QTL) share the same causal variant |
 | Evidence tier | A gene grade (A, B, C) based on the number of independent kinds of evidence |
 | Scorecard | A table of locus × gene rows with each evidence item recorded as 0 / 1 / NA |
 | Unit of replication | The thing that can be independently repeated (usually a person or donor) |
@@ -450,7 +460,7 @@ Munafò MR, et al. [*A manifesto for reproducible science.*](https://doi.org/10.
 Liu H, et al. [*Kidney multiome-based genetic scorecard reveals convergent coding and regulatory variants.*](https://doi.org/10.1126/science.adp4753) Science. 2025.\
 Finucane HK, et al. [*Heritability enrichment of specifically expressed genes identifies disease-relevant tissues and cell types.*](https://doi.org/10.1038/s41588-018-0081-4) Nat Genet. 2018.\
 Wang G, et al. [*A simple new approach to variable selection in regression, with application to genetic fine mapping.*](https://doi.org/10.1111/rssb.12388) J R Stat Soc B. 2020.\
-Giambartolomei C, et al. [*Bayesian test for colocalisation between pairs of genetic association studies using summary statistics.*](https://doi.org/10.1371/journal.pgen.1004383) PLoS Genet. 2014.
+Giambartolomei C, et al. [*Bayesian test for colocalization between pairs of genetic association studies using summary statistics.*](https://doi.org/10.1371/journal.pgen.1004383) PLoS Genet. 2014.
 
 ### The example (sarcopenia)
 

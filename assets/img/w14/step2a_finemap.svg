@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" width="880" height="400" font-family="Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8A7FA3"/></marker></defs>
+<rect x="0.0" y="0.0" width="880.0" height="400.0" rx="0" fill="#fcfcfb"/>
+<text x="24.0" y="28.0" font-size="15" fill="#4A3D6B" font-weight="700" text-anchor="start">Fine-mapping turns one lead SNP into a short list of variants that could be causal.</text>
+<text x="24.0" y="56.0" font-size="12.5" fill="#2f2740" font-weight="700" text-anchor="start">① Association: every variant in strong LD with the lead looks significant</text>
+<line x1="90.0" y1="214.0" x2="840.0" y2="214.0" stroke="#d9d4e4" stroke-width="1.4"/>
+<line x1="90.0" y1="64.0" x2="90.0" y2="214.0" stroke="#d9d4e4" stroke-width="1.4"/>
+<text x="80.0" y="70.0" font-size="11" fill="#6b6280" font-weight="400" text-anchor="end">−log₁₀p</text>
+<line x1="90.0" y1="144.0" x2="840.0" y2="144.0" stroke="#c9c2d8" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="840.0" y="139.0" font-size="10.5" fill="#6b6280" font-weight="400" text-anchor="end">genome-wide significance</text>
+<circle cx="336.4" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="142.3" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="127.4" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="151.0" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="190.4" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="812.7" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="726.7" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="205.3" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="231.9" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="143.5" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="679.9" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="278.2" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="632.5" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="815.5" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="210.9" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="128.6" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="658.1" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="739.1" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="713.2" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="144.3" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="700.0" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="116.5" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="222.7" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="143.0" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="194.4" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="158.8" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="698.1" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="303.2" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="799.1" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="228.6" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="270.3" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="103.0" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="795.8" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="593.6" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="756.7" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="738.4" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="175.6" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="145.4" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="252.4" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="100.2" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="174.1" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="118.6" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="284.1" cy="206.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="348.2" cy="204.9" r="3.0" fill="#b9b3c6"/>
+<circle cx="329.3" cy="193.5" r="3.0" fill="#b9b3c6"/>
+<circle cx="575.2" cy="192.6" r="3.0" fill="#b9b3c6"/>
+<circle cx="607.6" cy="190.8" r="3.0" fill="#b9b3c6"/>
+<circle cx="596.7" cy="190.5" r="3.0" fill="#b9b3c6"/>
+<circle cx="325.2" cy="185.6" r="3.0" fill="#b9b3c6"/>
+<circle cx="566.4" cy="173.8" r="3.0" fill="#b9b3c6"/>
+<circle cx="548.3" cy="172.1" r="3.0" fill="#b9b3c6"/>
+<circle cx="369.6" cy="169.0" r="3.0" fill="#b9b3c6"/>
+<circle cx="386.4" cy="165.1" r="3.0" fill="#b9b3c6"/>
+<circle cx="361.9" cy="160.8" r="3.0" fill="#a79cc4"/>
+<circle cx="381.6" cy="153.3" r="3.0" fill="#a79cc4"/>
+<circle cx="530.1" cy="149.3" r="3.0" fill="#a79cc4"/>
+<circle cx="572.4" cy="146.6" r="3.0" fill="#a79cc4"/>
+<circle cx="385.4" cy="143.0" r="3.0" fill="#a79cc4"/>
+<circle cx="558.0" cy="140.1" r="3.0" fill="#a79cc4"/>
+<circle cx="521.3" cy="137.5" r="3.0" fill="#a79cc4"/>
+<circle cx="499.9" cy="145.1" r="3.0" fill="#a79cc4"/>
+<circle cx="523.3" cy="137.8" r="3.0" fill="#a79cc4"/>
+<circle cx="430.8" cy="132.0" r="3.0" fill="#a79cc4"/>
+<circle cx="405.2" cy="130.8" r="3.0" fill="#a79cc4"/>
+<circle cx="409.9" cy="124.6" r="3.0" fill="#a79cc4"/>
+<circle cx="491.2" cy="121.5" r="3.0" fill="#a79cc4"/>
+<circle cx="446.1" cy="114.9" r="3.6" fill="#5B4D80"/>
+<circle cx="501.1" cy="100.4" r="3.6" fill="#5B4D80"/>
+<circle cx="476.3" cy="102.6" r="3.6" fill="#5B4D80"/>
+<circle cx="483.4" cy="87.7" r="3.6" fill="#5B4D80"/>
+<circle cx="440.0" cy="82.0" r="4.0" fill="#5B4D80"/>
+<circle cx="472.0" cy="88.0" r="4.0" fill="#5B4D80"/>
+<circle cx="504.0" cy="93.0" r="4.0" fill="#5B4D80"/>
+<circle cx="536.0" cy="97.0" r="4.0" fill="#5B4D80"/>
+<circle cx="440.0" cy="82.0" r="7.5" fill="none" stroke="#D85A30" stroke-width="2"/>
+<text x="428.0" y="78.0" font-size="11" fill="#D85A30" font-weight="700" text-anchor="end">lead SNP</text>
+<text x="840.0" y="76.0" font-size="10.5" fill="#6b6280" font-weight="400" text-anchor="end">color = LD (r²) with the lead</text>
+<text x="24.0" y="256.0" font-size="12.5" fill="#2f2740" font-weight="700" text-anchor="start">② Fine-mapping (SuSiE): posterior inclusion probability (PIP) per variant</text>
+<line x1="90.0" y1="358.0" x2="840.0" y2="358.0" stroke="#d9d4e4" stroke-width="1.4"/>
+<line x1="90.0" y1="268.0" x2="90.0" y2="358.0" stroke="#d9d4e4" stroke-width="1.4"/>
+<text x="80.0" y="274.0" font-size="11" fill="#6b6280" font-weight="400" text-anchor="end">PIP</text>
+<text x="80.0" y="358.0" font-size="10.5" fill="#6b6280" font-weight="400" text-anchor="end">0</text>
+<rect x="424.0" y="264.0" width="128.0" height="94.0" rx="6" fill="#e8f5f0"/>
+<line x1="336.4" y1="358.0" x2="336.4" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="575.2" y1="358.0" x2="575.2" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="491.2" y1="358.0" x2="491.2" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="142.3" y1="358.0" x2="142.3" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="127.4" y1="358.0" x2="127.4" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="151.0" y1="358.0" x2="151.0" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="409.9" y1="358.0" x2="409.9" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="190.4" y1="358.0" x2="190.4" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="558.0" y1="358.0" x2="558.0" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="521.3" y1="358.0" x2="521.3" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="812.7" y1="358.0" x2="812.7" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="726.7" y1="358.0" x2="726.7" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="205.3" y1="358.0" x2="205.3" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="325.2" y1="358.0" x2="325.2" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="231.9" y1="358.0" x2="231.9" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="566.4" y1="358.0" x2="566.4" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="499.9" y1="358.0" x2="499.9" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="143.5" y1="358.0" x2="143.5" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="596.7" y1="358.0" x2="596.7" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="329.3" y1="358.0" x2="329.3" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="430.8" y1="358.0" x2="430.8" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="679.9" y1="358.0" x2="679.9" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="278.2" y1="358.0" x2="278.2" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="483.4" y1="358.0" x2="483.4" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="632.5" y1="358.0" x2="632.5" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="815.5" y1="358.0" x2="815.5" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="405.2" y1="358.0" x2="405.2" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="210.9" y1="358.0" x2="210.9" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="128.6" y1="358.0" x2="128.6" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="658.1" y1="358.0" x2="658.1" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="739.1" y1="358.0" x2="739.1" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="607.6" y1="358.0" x2="607.6" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="523.3" y1="358.0" x2="523.3" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="713.2" y1="358.0" x2="713.2" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="446.1" y1="358.0" x2="446.1" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="144.3" y1="358.0" x2="144.3" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="572.4" y1="358.0" x2="572.4" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="700.0" y1="358.0" x2="700.0" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="381.6" y1="358.0" x2="381.6" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="116.5" y1="358.0" x2="116.5" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="222.7" y1="358.0" x2="222.7" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="143.0" y1="358.0" x2="143.0" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="194.4" y1="358.0" x2="194.4" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="385.4" y1="358.0" x2="385.4" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="158.8" y1="358.0" x2="158.8" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="501.1" y1="358.0" x2="501.1" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="698.1" y1="358.0" x2="698.1" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="303.2" y1="358.0" x2="303.2" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="361.9" y1="358.0" x2="361.9" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="799.1" y1="358.0" x2="799.1" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="228.6" y1="358.0" x2="228.6" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="270.3" y1="358.0" x2="270.3" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="530.1" y1="358.0" x2="530.1" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="103.0" y1="358.0" x2="103.0" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="369.6" y1="358.0" x2="369.6" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="795.8" y1="358.0" x2="795.8" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="476.3" y1="358.0" x2="476.3" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="593.6" y1="358.0" x2="593.6" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="756.7" y1="358.0" x2="756.7" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="738.4" y1="358.0" x2="738.4" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="386.4" y1="358.0" x2="386.4" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="175.6" y1="358.0" x2="175.6" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="145.4" y1="358.0" x2="145.4" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="252.4" y1="358.0" x2="252.4" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="348.2" y1="358.0" x2="348.2" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="100.2" y1="358.0" x2="100.2" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="174.1" y1="358.0" x2="174.1" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="118.6" y1="358.0" x2="118.6" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="548.3" y1="358.0" x2="548.3" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<line x1="284.1" y1="358.0" x2="284.1" y2="356.0" stroke="#b9b3c6" stroke-width="2"/>
+<rect x="436.0" y="302.2" width="8.0" height="55.8" rx="0" fill="#1D9E75"/>
+<text x="440.0" y="297.2" font-size="10.5" fill="#17694f" font-weight="700" text-anchor="middle">0.62</text>
+<rect x="468.0" y="341.8" width="8.0" height="16.2" rx="0" fill="#1D9E75"/>
+<text x="472.0" y="336.8" font-size="10.5" fill="#17694f" font-weight="700" text-anchor="middle">0.18</text>
+<rect x="500.0" y="348.1" width="8.0" height="9.9" rx="0" fill="#1D9E75"/>
+<text x="504.0" y="343.1" font-size="10.5" fill="#17694f" font-weight="700" text-anchor="middle">0.11</text>
+<rect x="532.0" y="353.5" width="8.0" height="4.5" rx="0" fill="#1D9E75"/>
+<text x="536.0" y="348.5" font-size="10.5" fill="#17694f" font-weight="700" text-anchor="middle">0.05</text>
+<text x="570.0" y="294.0" font-size="12.5" fill="#17694f" font-weight="700" text-anchor="start">95% credible set: 4 variants</text>
+<text x="570.0" y="312.0" font-size="11.5" fill="#6b6280" font-weight="400" text-anchor="start">PIPs add up to 0.96</text>
+<text x="570.0" y="330.0" font-size="11.5" fill="#6b6280" font-weight="400" text-anchor="start">all 4 go on to the next steps</text>
+<text x="90.0" y="376.0" font-size="10.5" fill="#6b6280" font-weight="400" text-anchor="start">position on chr2 →</text>
+</svg>
