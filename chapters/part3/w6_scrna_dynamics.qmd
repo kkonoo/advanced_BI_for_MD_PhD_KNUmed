@@ -17,7 +17,7 @@ knitr:
 
 By the end of this chapter you should be able to:
 
--   Say what integration assumes, and ⚠️ recognise when it has erased the biology you were looking for
+-   Say what integration assumes, and ⚠️ recognize when it has erased the biology you were looking for
 -   ✅ Demand the two colourings that make over-correction visible
 -   Explain what pseudotime orders, and ⚠️ why it is not time
 -   ⚠️ Say why a trajectory algorithm always returns a trajectory
@@ -43,7 +43,7 @@ In single-cell data the **donor** is usually the dominant source of variation. C
 
 ## 2) Assumptions of integration {#w6-s1-2}
 
-![Both right-hand panels look perfectly mixed. Only one colouring reveals what happened.](/assets/img/w6/integration_overcorrection.svg){fig-align="center"}
+![Both right-hand panels look perfectly mixed. Only one coloring reveals what happened.](/assets/img/w6/integration_overcorrection.svg){fig-align="center"}
 
 The assumption: **the same cell types exist in every batch, and any batch-associated variation is technical.**
 
@@ -58,14 +58,14 @@ So aggressive integration merges these differences away, and the resulting UMAP 
 ::: {.callout-important collapse="true"}
 ## Diagnosing integration
 
--   ✅ Colour by batch **and** by cell type. Publish both
+-   ✅ Color by batch **and** by cell type. Publish both
 -   ✅ Confirm that known cell-type markers still separate after integration
 -   ✅ Confirm that a population unique to one condition **survived**
 -   ✅ Benchmarks such as **scIB** score exactly this trade-off between removing batch and preserving biology
 
-⚠️ Most papers show only the batch colouring, because that is the one that demonstrates the method worked. It is also the one that cannot reveal the failure.
+⚠️ Most papers show only the batch coloring, because that is the one that demonstrates the method worked. It is also the one that cannot reveal the failure.
 
-💡 Back to the motivating question: a perfectly mixed UMAP and a disease-specific state are **in tension**. Not impossible, but the paper owes you the second colouring.
+💡 Back to the motivating question: a perfectly mixed UMAP and a disease-specific state are **in tension**. Not impossible, but the paper owes you the second coloring.
 :::
 
 ## 3) Limits of integration {#w6-s1-3}
@@ -116,7 +116,7 @@ RNA velocity adds **direction** by comparing unspliced (new) to spliced (mature)
 
 Same raw material: **co-expression** within one snapshot. Only where you look differs:
 
--   **Within a cell**: gene ↔ gene relations give a **regulon** (TF-centred) or a **module** (gene program)
+-   **Within a cell**: gene ↔ gene relations give a **regulon** (TF-centered) or a **module** (gene program)
 -   **Between cells**: ligand ↔ receptor relations give **cell–cell communication**
 
 The limit is the same, too: co-expression is not regulation, and not interaction. All of them are hypothesis generators.
@@ -132,7 +132,7 @@ Co-expression inside a cell, but two different questions:
 | Prior knowledge | TF list + motif database | none (unsupervised) |
 | Typical tools | SCENIC, decoupleR | cNMF, (hd)WGCNA |
 
-### ① Regulons: TF-centred
+### ① Regulons: TF-centered
 
 > Which TF is switching this cell state on?
 
@@ -142,7 +142,7 @@ Co-expression inside a cell, but two different questions:
 
 1.  **Co-expression (GRNBoost2)**: predict each gene's expression from TF expression (tree-based regression) → candidate TF–target pairs. Mostly indirect correlation
 2.  **Motif pruning (cisTarget)**: keep only targets whose promoter region is enriched for that TF's motif → a **regulon** (TF + motif-backed targets). This step is what lifts SCENIC above plain co-expression
-3.  **Activity per cell (AUCell)**: how strongly the regulon's genes sit at the top of each cell's expression ranking (AUC) → a cell × regulon matrix → cluster, colour the UMAP, compare groups
+3.  **Activity per cell (AUCell)**: how strongly the regulon's genes sit at the top of each cell's expression ranking (AUC) → a cell × regulon matrix → cluster, color the UMAP, compare groups
 
 Tools: **pySCENIC** (Python, the one used in practice), SCENIC (R, the original, slow)
 
@@ -166,13 +166,13 @@ Tools: **pySCENIC** (Python, the one used in practice), SCENIC (R, the original,
 
 ![](/assets/img/w6/nmf_programs.svg){fig-align="center"}
 
-**NMF (non-negative matrix factorisation)**
+**NMF (non-negative matrix factorization)**
 
 -   cell × gene matrix ≈ (program usage per cell) × (gene weights per program). Every value is ≥ 0, so programs only add up and never cancel each other out, which makes them easy to read
 -   Each cell is a **mixture** of programs: cell-type identity + activities (cell cycle, IFN response, hypoxia, stress…)
 -   A cluster gives each cell one label, so a state that cuts across clusters (e.g. cycling cells in two clusters) stays invisible. NMF pulls it out as its own program
 -   **cNMF** (consensus NMF): run NMF many times and keep only the programs that recur, the same logic as rerunning SCENIC. It separates identity programs from activity programs
--   Applied: tumour **meta-programs**. Run NMF per tumour → programs that recur across a thousand tumours (cell cycle, stress, hypoxia, EMT-like, IFN…)
+-   Applied: tumor **meta-programs**. Run NMF per tumor → programs that recur across a thousand tumors (cell cycle, stress, hypoxia, EMT-like, IFN…)
 
 ::: {.callout-note collapse="true"}
 ## WGCNA and single-cell data
@@ -450,7 +450,7 @@ p1 | p2
 import decoupler as dc
 
 net = dc.op.collectri(organism="human")                        # known TF–target pairs
-dc.mt.ulm(ad, net, raw=True, tmin=5)                           # log-normalised, all genes
+dc.mt.ulm(ad, net, raw=True, tmin=5)                           # log-normalized, all genes
 acts = dc.pp.get_obsm(ad, key="score_ulm")
 
 # TF mRNA vs TF activity, side by side
@@ -478,7 +478,7 @@ Everything in W7–W8 depends on that answer.
 
 -   Integration assumes the same cell types exist in every batch and that batch variation is technical
 -   ⚠️ **Over-correction erases exactly the disease-specific population you were looking for**, and the resulting UMAP looks perfect
--   ✅ Always colour by batch **and** cell type. Demand both panels when reviewing
+-   ✅ Always color by batch **and** cell type. Demand both panels when reviewing
 -   ⚠️ Confounded design (all cases one day, all controls another) cannot be rescued by any integration method
 -   ⚠️ **A trajectory algorithm returns a trajectory for random data.** There is no null output
 -   ⚠️ **Pseudotime is not time**: it measures neither rate nor duration, and the root is your assumption, not a result
@@ -507,7 +507,7 @@ Everything in W7–W8 depends on that answer.
 | SCENIC | Three-step GRN inference: co-expression → motif pruning → per-cell regulon activity |
 | TF activity | A TF's activity inferred from its targets' expression, not from the TF's own mRNA level |
 | Gene program / module | A group of genes that vary together; each cell uses it to a different degree |
-| NMF / cNMF | Factorising expression into non-negative program usage and gene weights; cNMF takes the consensus of many runs |
+| NMF / cNMF | Factorizing expression into non-negative program usage and gene weights; cNMF takes the consensus of many runs |
 | Ligand–receptor pair | A curated interaction used to score communication |
 | CellChat / CellPhoneDB / NicheNet | Communication inference tools, all correlative |
 | Hypothesis generator | A method whose output is a question, not an answer |

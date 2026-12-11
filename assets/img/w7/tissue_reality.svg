@@ -44,7 +44,7 @@
   <rect x="742" y="92" width="8" height="66" fill="#185FA5"/>
   <text x="758" y="182" font-size="10" fill="#5d7fa0" text-anchor="middle">one 5 µm plane</text>
   <text x="680" y="204" font-size="11.5" fill="#666">A 5 µm slice of a 3 cm</text>
-  <text x="680" y="222" font-size="11.5" fill="#666">tumour, chosen by hand.</text>
+  <text x="680" y="222" font-size="11.5" fill="#666">tumor, chosen by hand.</text>
   <text x="680" y="240" font-size="11.5" font-weight="700" fill="#2a5a86">Sampling, not survey.</text>
 
   <!-- footer -->
@@ -52,5 +52,5 @@
   <text x="48" y="300" font-size="13.5" font-weight="700" fill="#4A3D6B">The habit that separates a usable spatial experiment from an expensive one</text>
   <text x="48" y="326" font-size="12.5" fill="#555">✅ Always look at the H&amp;E image beside the expression map. Every artifact above is obvious on the histology and invisible in the matrix.</text>
   <text x="48" y="348" font-size="12.5" fill="#555">✅ Your pathologist can spot a fold, a tear, or a necrotic zone in seconds. That is a five-minute conversation worth thousands of dollars.</text>
-  <text x="48" y="370" font-size="12.5" font-weight="700" fill="#4A3D6B">⚠️ And n is still the patient. Three sections from one tumour is n = 1, exactly as in W1 and W5.</text>
+  <text x="48" y="370" font-size="12.5" font-weight="700" fill="#4A3D6B">⚠️ And n is still the patient. Three sections from one tumor is n = 1, exactly as in W1 and W5.</text>
 </svg>

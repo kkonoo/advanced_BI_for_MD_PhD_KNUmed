@@ -16,7 +16,7 @@
   <path d="M144 168 L156 168" stroke="#b9b0cc" stroke-width="2"/>
   <path d="M164 168 l-9 -5 v10 z" fill="#b9b0cc"/>
   <rect x="170.0" y="112.0" width="24.0" height="46.5" rx="0" fill="#D85A30" fill-opacity="0.8"/>
-  <text x="201.0" y="140.0" font-size="10" fill="#555">43% tumour</text>
+  <text x="201.0" y="140.0" font-size="10" fill="#555">43% tumor</text>
   <rect x="170.0" y="160.0" width="24.0" height="30.5" rx="0" fill="#185FA5" fill-opacity="0.8"/>
   <text x="201.0" y="180.0" font-size="10" fill="#555">29% macrophage</text>
   <rect x="170.0" y="192.0" width="24.0" height="14.5" rx="0" fill="#1D9E75" fill-opacity="0.8"/>
@@ -457,7 +457,7 @@
   <circle cx="690.2" cy="233.8" r="3.2" fill="#ffffff" fill-opacity="1.0" stroke="#8A7FA3" stroke-width="1.6"/>
   <circle cx="698.0" cy="231.8" r="3.2" fill="#ffffff" fill-opacity="1.0" stroke="#8A7FA3" stroke-width="1.6"/>
   <circle cx="612.0" cy="256.0" r="4" fill="#D85A30" fill-opacity="0.8" stroke="none" stroke-width="1"/>
-  <text x="620.0" y="260.0" font-size="10" fill="#555">tumour</text>
+  <text x="620.0" y="260.0" font-size="10" fill="#555">tumor</text>
   <circle cx="668.0" cy="256.0" r="4" fill="#185FA5" fill-opacity="0.8" stroke="none" stroke-width="1"/>
   <text x="676.0" y="260.0" font-size="10" fill="#555">macro</text>
   <circle cx="716.0" cy="256.0" r="4" fill="#1D9E75" fill-opacity="0.8" stroke="none" stroke-width="1"/>
@@ -467,6 +467,6 @@
   <text x="608.0" y="296.0" font-size="11.5" fill="#a8401d" font-weight="700">Uncertain calls pile up at contacts</text>
   <text x="608.0" y="312.0" font-size="11.5" fill="#666">→ spillover (W7 §3.2), not a new state</text>
   <rect x="24" y="338" width="832" height="70" rx="8" fill="#fbf7ee" stroke="#e5d3b3" stroke-width="1.5"/>
-  <text x="48.0" y="362.0" font-size="12.5" fill="#7a5f2a" font-weight="700">⚠️ Reference bias again (§1.2): a type missing from the reference (or from the panel) is forced into its nearest neighbour.</text>
+  <text x="48.0" y="362.0" font-size="12.5" fill="#7a5f2a" font-weight="700">⚠️ Reference bias again (§1.2): a type missing from the reference (or from the panel) is forced into its nearest neighbor.</text>
   <text x="48.0" y="388.0" font-size="12.5" fill="#7a5f2a">💡 Visium HD: an 8 µm bin can hold parts of two cells. Use RCTD 'doublet' mode, or rebuild cells first (bin2cell).</text>
 </svg>

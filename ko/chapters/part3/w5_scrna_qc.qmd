@@ -24,7 +24,7 @@ knitr:
 -   ⚠️ Knee plot과 QC scatter를 읽고 각 threshold가 어떤 population을 삭제하는지 말한다
 -   Doublet detector의 작동 원리, 그리고 어떤 detector도 못 잡는 doublet을 설명한다
 -   ⚠️ UMAP을 신중하게 읽고, UMAP 거리의 의미와 한계를 설명한다
--   ⚠️ 각 단계에서 어떤 버전의 matrix(raw, normalised, scaled, batch-corrected)를 써야 하는지 말한다
+-   ⚠️ 각 단계에서 어떤 버전의 matrix(raw, normalized, scaled, batch-corrected)를 써야 하는지 말한다
 -   ⚠️ 조건 간 per-cell differential expression이 잘못된 이유와 pseudobulk가 이를 해결하는 방법을 설명한다
 :::
 
@@ -95,7 +95,7 @@ Transcript 전체가 아니라 **한쪽 끝**만 읽음. Gene을 세기엔 충�
 
 -   ✅ **대부분의 single-cell data는 3′** (공개 atlas 대부분 포함). Clonotype이 필요하면 5′: T/B cell, 종양면역, 자가면역, 백신 반응
 -   ⚠️ Gene count만 보면 둘은 대체로 비슷. 하지만 **한 비교 안에서 섞어 쓰기 x**. 3′/5′ sample이 섞인 study는 설계 단계부터 batch effect가 생김
--   💡 Fixed / FFPE sample이면 세 번째 방법이 있음: probe 기반 kit(10x Flex). poly(A) tail을 잡는 대신 probe를 hybridise
+-   💡 Fixed / FFPE sample이면 세 번째 방법이 있음: probe 기반 kit(10x Flex). poly(A) tail을 잡는 대신 probe를 hybridize
 -   §3.2의 bead 그림은 5′ bead (끝에 TSO가 달림)
 
 ## 3) Cell vs nucleus {#w5-s2-2}
@@ -108,7 +108,7 @@ scRNA-seq는 **fresh**한 살아 있는 조직을 온전한 cell로 dissociation
 |   | scRNA-seq | snRNA-seq |
 |--------------------------|:---------------------:|:---------------------:|
 | Frozen / archived tissue | ❌ fresh tissue 필요 | ✅ |
-| 크거나 약한 세포(neuron, adipocyte, myofibre, cardiomyocyte) | ❌ dissociation에서 소실 | ✅ |
+| 크거나 약한 세포(neuron, adipocyte, myofiber, cardiomyocyte) | ❌ dissociation에서 소실 | ✅ |
 | Dissociation stress response | ⚠️ 있음: protocol이 *FOS*, *JUN*, heat-shock gene을 유도 | ✅ 최소 |
 | Cytoplasmic transcript | ✅ 포착 | ❌ 놓침 |
 | Intronic read | 낮음 | 높음. nucleus에는 unspliced pre-mRNA가 많음 |
@@ -250,13 +250,13 @@ Droplet 하나에 cell이 둘 들어가면 barcode를 공유해서 **hybrid prof
 **DoubletFinder: 4단계 로직**
 
 1.  **Simulate**: 진짜 cell 쌍을 무작위로 골라 profile을 평균해서 가짜 doublet을 만듦 (`pN`, 기본값 merged data의 25%)
-2.  **같이 embedding**: 진짜 + 가짜 cell → normalise, HVG, PCA
-3.  **가짜 이웃 세기**: 진짜 cell마다 **pANN** = nearest neighbour 중 가짜 doublet 비율 (**p**roportion of **a**rtificial **n**earest **n**eighbours). 진짜 doublet은 가짜들 사이에 있어서 pANN이 높음
+2.  **같이 embedding**: 진짜 + 가짜 cell → normalize, HVG, PCA
+3.  **가짜 이웃 세기**: 진짜 cell마다 **pANN** = nearest neighbor 중 가짜 doublet 비율 (**p**roportion of **a**rtificial **n**earest **n**eighbours). 진짜 doublet은 가짜들 사이에 있어서 pANN이 높음
 4.  **Threshold**: pANN 순으로 상위 *n*개를 doublet으로 판정. *n* = 예상 비율 × cell 수에서 못 보는 homotypic 비율만큼 뺀 값 (`modelHomotypic()`)
 
-중요한 parameter는 **pK**(neighbourhood 크기) 하나. pK를 sweep해서 pANN이 가장 **bimodal**해지는 값(singlet은 낮게, doublet은 높게)을 고름. 이때 BCmvn(mean–variance-normalised bimodality coefficient)으로 점수를 매김
+중요한 parameter는 **pK**(neighborhood 크기) 하나. pK를 sweep해서 pANN이 가장 **bimodal**해지는 값(singlet은 낮게, doublet은 높게)을 고름. 이때 BCmvn(mean–variance-normalized bimodality coefficient)으로 점수를 매김
 
-💡 pANN 분포가 뚜렷하게 bimodal하면 제대로 작동한 것. Unimodal이면 그 neighbourhood 크기에서는 doublet이 분리 안 됨
+💡 pANN 분포가 뚜렷하게 bimodal하면 제대로 작동한 것. Unimodal이면 그 neighborhood 크기에서는 doublet이 분리 안 됨
 
 ::: {.panel-tabset group="lang"}
 
@@ -272,7 +272,7 @@ seu <- UpdateSeuratObject(LoadData("pbmc3k")) |>
   FindNeighbors(dims = 1:10, verbose = FALSE) |> FindClusters(resolution = 0.5, verbose = FALSE)
 seu$sample_id <- "pbmc3k"
 
-# one sample at a time, after permissive QC, normalisation, PCA and a rough clustering
+# one sample at a time, after permissive QC, normalization, PCA and a rough clustering
 sweep <- paramSweep(seu, PCs = 1:10, sct = FALSE)
 bcmvn <- find.pK(summarizeSweep(sweep, GT = FALSE))
 pK    <- as.numeric(as.character(bcmvn$pK[which.max(bcmvn$BCmetric)]))
@@ -295,7 +295,7 @@ import scanpy as sc
 ad = sc.datasets.pbmc3k()
 ad.obs["sample_id"] = "pbmc3k"
 
-# Scrublet — the same idea in Python: simulate doublets, score each cell by its simulated neighbours
+# Scrublet — the same idea in Python: simulate doublets, score each cell by its simulated neighbors
 rate = 0.008 * ad.n_obs / 1000                      # ~0.8% per 1,000 cells (10x)
 sc.pp.scrublet(ad, expected_doublet_rate=rate)
 # → new obs columns doublet_score and predicted_doublet
@@ -311,7 +311,7 @@ ad.obs.predicted_doublet.value_counts()
 |   | DoubletFinder | scDblFinder |
 |---------------------|--------------------------|--------------------------|
 | 가짜 doublet | 무작위 쌍 | 무작위, **또는 cluster 간**. 중요한 heterotypic에 집중 |
-| Score | neighbourhood 크기 하나에서 통계량 하나 (pANN) | 여러 크기의 kNN feature + library size, 검출 gene 수, co-expression으로 gradient-boosted classifier; 반복 재학습 |
+| Score | neighborhood 크기 하나에서 통계량 하나 (pANN) | 여러 크기의 kNN feature + library size, 검출 gene 수, co-expression으로 gradient-boosted classifier; 반복 재학습 |
 | Parameter | pK sweep; 예상 *n*은 직접 설정 | 예상 비율과 misclassification으로 threshold 자동 설정 |
 | 여러 sample | sample마다 직접 실행 | `samples =` argument |
 | 속도 | 느림 (pK sweep) | 빠름 |
@@ -384,17 +384,17 @@ QC 후: **cell 수천 개** × gene \~20,000개, 대부분 0
 
 | 단계 | 하는 일 | 이유 | Seurat |
 |----------------|--------------------|--------------------|----------------|
-| **Normalise** | cell의 total UMI로 나누고 × 10,000 → log(1 + x) | capture efficiency가 순전히 기술적인 이유로 cell마다 몇 배씩 차이; log로 몇몇 큰 값을 눌러줌 | `NormalizeData()` |
+| **Normalize** | cell의 total UMI로 나누고 × 10,000 → log(1 + x) | capture efficiency가 순전히 기술적인 이유로 cell마다 몇 배씩 차이; log로 몇몇 큰 값을 눌러줌 | `NormalizeData()` |
 | **HVG 선택** | 평균으로 예측되는 것보다 variance가 큰 gene \~2,000개만 남김 | 대부분의 gene은 평평하거나 noise; cell-type signal은 HVG에 | `FindVariableFeatures()` |
 | **Scale** | gene마다 평균 빼고 SD로 나눔 | 발현량이 크다는 이유만으로 PCA의 결과를 좌우하지 않게 | `ScaleData()` |
 
 ::: {.callout-note collapse="true"}
-💡 대안: **SCTransform**(regularised negative binomial model의 Pearson residual, 세 단계를 한 번에), **scran** pooled size factor. 대규모 benchmark 결과 단순한 shifted log + [**PCA가**]{.underline} 정교한 방법들과 비슷하거나 더 좋음 (Ahlmann-Eltze & Huber 2023)\
+💡 대안: **SCTransform**(regularized negative binomial model의 Pearson residual, 세 단계를 한 번에), **scran** pooled size factor. 대규모 benchmark 결과 단순한 shifted log + [**PCA가**]{.underline} 정교한 방법들과 비슷하거나 더 좋음 (Ahlmann-Eltze & Huber 2023)\
 ⚠️ `ScaleData(vars.to.regress = ...)`로 mito %, depth, cell-cycle score를 regress out 가능. 아껴서 쓸 것: 그 "nuisance"가 biology와 상관있으면 (증식성 질환의 cycling cell) biology까지 같이 빠짐\
 ⚠️ 이제 같은 matrix의 버전 3개가 나란히 존재. §5.1을 이해하려면 각각이 무엇인지 알아야 함:
 
 -   `counts`: raw UMI
--   `data`: log-normalised
+-   `data`: log-normalized
 -   `scale.data`: z-score, HVG만
 :::
 
@@ -403,7 +403,7 @@ QC 후: **cell 수천 개** × gene \~20,000개, 대부분 0
 HVG 2,000개 → **principal component 10–50개**. PC 하나는 함께 변하는 gene들의 가중 조합. 즉 gene 하나가 아니라 *program*
 
 -   **Denoising**: gene 하나는 noisy하지만 상관된 program은 그렇지 않음. 상위 PC는 biology, 뒤쪽 PC는 대부분 noise
--   **속도**: 이후 모든 단계(neighbour, clustering, UMAP, batch correction)가 gene이 아니라 PC 위에서 돌아감
+-   **속도**: 이후 모든 단계(neighbor, clustering, UMAP, batch correction)가 gene이 아니라 PC 위에서 돌아감
 -   **몇 개?** `ElbowPlot()`에서 variance explained가 평평해지는 지점. 10–50 사이에서는 결과가 꽤 안정적. 적게 잡기보다는 넉넉하게 (rare population이 PC 25에 있을 수도)
 
 ✅ **상위 PC를 결정하는 요인 확인.** PC1이 `nCount_RNA`나 `percent.mt`를 따라가면 주된 변이 축이 기술적인 것이므로 QC로 복귀. `VizDimLoadings()`로 gene 확인\
@@ -417,7 +417,7 @@ Sample이 여러 개면 cell이 cell type보다 **donor나 batch**별로 먼저 
 -   **scVI**: batch를 covariate로 넣고 [raw count로부터]{.underline} 새 latent space를 학습
 -   **Seurat CCA / RPCA**: dataset 간 matched cell을 anchor로 사용
 
-보정된 embedding은 neighbour, clustering, UMAP에 사용
+보정된 embedding은 neighbor, clustering, UMAP에 사용
 
 ✅ **필요한지부터 확인.** 보정 전 UMAP을 sample별로 색칠해 봄. 이미 cell type이 sample 간에 섞여 있으면 생략\
 ⚠️ **보정된 값은 cell을 묶는 용도, gene 검정용 x.** DE는 raw count로 돌아가 donor를 model에 넣고 수행 (§5.1)\
@@ -468,13 +468,13 @@ scVI는 한 family(**scvi-tools** library)의 첫 번째 member. 모두 같은 �
 
 ![](../../../assets/img/w5/knn_graph.svg){fig-align="center"}
 
--   **Neighbour**: cell마다 PC space에서 가장 가까운 *k*개 cell (상위 PC에서의 Euclidean distance)
--   **kNN graph**: cell이 node이고, 각 cell을 *k*개 neighbour와 연결. Seurat은 두 cell이 neighbour를 얼마나 **공유**하는지로 link 가중치를 다시 매김 (SNN graph). 그러면 outlier의 영향이 줄어듦
+-   **Neighbor**: cell마다 PC space에서 가장 가까운 *k*개 cell (상위 PC에서의 Euclidean distance)
+-   **kNN graph**: cell이 node이고, 각 cell을 *k*개 neighbor와 연결. Seurat은 두 cell이 neighbor를 얼마나 **공유**하는지로 link 가중치를 다시 매김 (SNN graph). 그러면 outlier의 영향이 줄어듦
 -   **왜 graph?** Cell population은 동그란 덩어리인 경우가 드묾. Graph는 길쭉하거나 갈라지거나 연속적인 population까지 데이터 모양을 그대로 따라가고, cell 수백만 개까지 확장 가능
 
 ⚠️ "kNN clustering"은 잘못된 표현. kNN은 graph를 **만들기만** 하고, 다음 단계인 clustering이 그걸 community로 **자름**. *k*-means도 아님 (cluster 수를 미리 정해야 하고 동그란 cluster를 가정)
 
-⚠️ *k*가 scale을 정함 (Seurat `k.param = 20`, scanpy `n_neighbors = 15`). *k*가 작으면 local 구조가 세밀해지고 조각이 많아짐. *k*가 크면 graph가 매끄러워짐. 다만 *k*보다 작은 population은 자기 neighbourhood를 못 만들어서 구성원이 바깥과 연결될 수밖에 없음
+⚠️ *k*가 scale을 정함 (Seurat `k.param = 20`, scanpy `n_neighbors = 15`). *k*가 작으면 local 구조가 세밀해지고 조각이 많아짐. *k*가 크면 graph가 매끄러워짐. 다만 *k*보다 작은 population은 자기 neighborhood를 못 만들어서 구성원이 바깥과 연결될 수밖에 없음
 
 ## 2) clustering {#w5-s4-2}
 
@@ -523,18 +523,18 @@ Cluster에는 아래와 같은 것도 반영될 수 있음:
 ## 3) UMAP {#w5-s4-3}
 
 > 수십 개 차원을 2차원으로 옮기는 non-linear projection.\
-> Local neighbourhood는 비교적 잘 보존하지만 global structure는 잘 보존x
+> Local neighborhood는 비교적 잘 보존하지만 global structure는 잘 보존x
 
 ![같은 simulated cell에 PCA, t-SNE, UMAP을 실제로 돌린 결과 (t-SNE와 UMAP은 pipeline처럼 상위 20개 PC 위에서)](../../../assets/img/w5/dimred_compare.svg){fig-align="center"}
 
 복잡한 조직에서 UMAP이 기본이 된 이유:
 
 -   **Clustering과 같은 kNN graph를 펼침**(§4.1). 그래서 island가 대개 cluster와 일치
--   **Neighbour끼리 당기는 힘이 강함**. 그 결과 island가 단단해지고 간격이 뚜렷해짐. t-SNE는 group들을 둥근 구름에 고르게 퍼뜨림
+-   **Neighbor끼리 당기는 힘이 강함**. 그 결과 island가 단단해지고 간격이 뚜렷해짐. t-SNE는 group들을 둥근 구름에 고르게 퍼뜨림
 -   **Graph 자체의 (spectral) layout에서 출발**, 무작위 위치 x. 그래서 관련된 population끼리 가까이 놓이는 경향이 있고, 다시 돌려도 결과가 비슷
 -   **빠름**: cell 수백만 개도 OK. t-SNE는 느림
 
-⚠️ t-SNE가 둥글게 보이는 건 t-분포 때문이 아님. 오히려 heavy tail 덕분에 간격이 생김. 둥글고 느슨한 모양은 **neighbour끼리 당기는 힘이 약해서**이고, 배치가 제멋대로인 건 **random start** 때문. t-SNE를 PCA로 시작하고 당기는 힘을 키우면 UMAP처럼 보임
+⚠️ t-SNE가 둥글게 보이는 건 t-분포 때문이 아님. 오히려 heavy tail 덕분에 간격이 생김. 둥글고 느슨한 모양은 **neighbor끼리 당기는 힘이 약해서**이고, 배치가 제멋대로인 건 **random start** 때문. t-SNE를 PCA로 시작하고 당기는 힘을 키우면 UMAP처럼 보임
 
 ::: {.callout-note collapse="true"}
 ## UMAP 해석 시 주의점
@@ -553,13 +553,13 @@ UMAP은 시각화일 뿐. 통계 분석은 high-dimensional space에서 계산�
 | 방법 | 연도 | 보존하는 것 | 주로 보이는 곳 |
 |------------|---------|------------------------|----------------------|
 | **PCA** | 1901 | global, linear 구조; 거리에 의미 있음 | 이후 모든 단계의 input; cluster를 *보기*엔 너무 거침 |
-| **t-SNE** | 2008 | local neighbourhood; global 배치는 임의 | UMAP 이전의 표준; 느림 |
-| **UMAP** | 2018 | local neighbourhood + global 구조 일부; 빠름 | 현재 기본값 |
+| **t-SNE** | 2008 | local neighborhood; global 배치는 임의 | UMAP 이전의 표준; 느림 |
+| **UMAP** | 2018 | local neighborhood + global 구조 일부; 빠름 | 현재 기본값 |
 | **PHATE** | 2019 | 연속적인 transition과 branch | 발생, 분화 |
 | **densMAP** | 2021 | local **density**까지(균질한 population은 촘촘하게, 이질적인 건 넓게 퍼짐) | 이 population이 얼마나 다양한지가 중요할 때 |
 | **PaCMAP** | 2021 | local과 global 구조의 균형 | 범용; single-cell 논문에선 아직 드묾 |
 
-💡 UMAP이 t-SNE보다 global 구조를 더 잘 보존한다는 평판은 대부분 알고리즘이 아니라 **initialisation** 덕분. PCA에서 시작한 t-SNE도 비슷한 수준 (Kobak & Linderman 2021)
+💡 UMAP이 t-SNE보다 global 구조를 더 잘 보존한다는 평판은 대부분 알고리즘이 아니라 **initialization** 덕분. PCA에서 시작한 t-SNE도 비슷한 수준 (Kobak & Linderman 2021)
 
 ⚠️ 결국 전부 2D 그림. 새로운 방법은 한 가지 왜곡을 다른 왜곡과 맞바꿀 뿐이고, 2D 거리를 측정값으로 만들어 주는 방법은 없음 (Chari & Pachter 2023)
 :::
@@ -586,19 +586,19 @@ UMAP은 시각화일 뿐. 통계 분석은 high-dimensional space에서 계산�
 | 값 | 위치 | ✅ 용도 | ❌ 쓰면 안 되는 곳 |
 |-----------------|----------------------|-----------------|-----------------|
 | **Raw UMI count** (또는 ambient 보정 count) | `counts` layer (Seurat), `.layers["counts"]` (scanpy) | **pseudobulk DE**(§5.3), count model 전반 | cell끼리 직접 비교(depth가 다름) |
-| **Log-normalised** | `data` layer (Seurat), `normalize_total` + `log1p` 후의 `.X` (scanpy) | 한 dataset 안의 cluster marker(§5.2), feature plot | cell을 *n*으로 하는 condition 비교 |
+| **Log-normalized** | `data` layer (Seurat), `normalize_total` + `log1p` 후의 `.X` (scanpy) | 한 dataset 안의 cluster marker(§5.2), feature plot | cell을 *n*으로 하는 condition 비교 |
 | **Scaled (z-score)** | `scale.data` layer (Seurat), `sc.pp.scale` 후의 `.X` (scanpy) | PCA, heatmap | DE 전부 |
-| **Batch-corrected** (Harmony / scVI) | reduction, 예: `harmony` (Seurat), `.obsm["X_pca_harmony"]`, `.obsm["X_scVI"]` (scanpy) | neighbour, clustering, UMAP | DE 전부 |
-| **scVI normalised / denoised expression** | `get_normalized_expression()` 출력, 보통 `.layers`에 저장 (scvi-tools) | 시각화; scVI 자체 DE | [관측 count]{.underline}를 가정하는 표준 검정 |
+| **Batch-corrected** (Harmony / scVI) | reduction, 예: `harmony` (Seurat), `.obsm["X_pca_harmony"]`, `.obsm["X_scVI"]` (scanpy) | neighbor, clustering, UMAP | DE 전부 |
+| **scVI normalized / denoised expression** | `get_normalized_expression()` 출력, 보통 `.layers`에 저장 (scvi-tools) | 시각화; scVI 자체 DE | [관측 count]{.underline}를 가정하는 표준 검정 |
 
 ::: {.callout-tip collapse="true"}
-⚠️ scanpy 함정: `normalize_total`, `log1p`, `scale`은 **`.X`를 그 자리에서 덮어씀**. Normalise **전에** raw count를 `.layers["counts"]`에 복사해 둘 것. 안 그러면 raw count가 사라져서 pseudobulk할 게 없음
+⚠️ scanpy 함정: `normalize_total`, `log1p`, `scale`은 **`.X`를 그 자리에서 덮어씀**. Normalize **전에** raw count를 `.layers["counts"]`에 복사해 둘 것. 안 그러면 raw count가 사라져서 pseudobulk할 게 없음
 
-**Cell type 하나만 subset한 뒤 다시 normalise?**
+**Cell type 하나만 subset한 뒤 다시 normalize?**
 
 -   **Sub-clustering이면 부분적으로 yes.** Subset에서 HVG 선택, scaling, PCA를 다시 함. 전체 조직의 HVG는 주로 cell type끼리를 가르지, 한 type 안의 state를 가르진 않음
--   **Log-normalisation 자체는 no.** Cell 단위로 계산되므로 subset해도 안 바뀜
--   **DE면 상관없음.** Pseudobulk는 raw count에서 시작하고, DESeq2/edgeR이 pseudo-sample 간 normalise를 알아서 함
+-   **Log-normalization 자체는 no.** Cell 단위로 계산되므로 subset해도 안 바뀜
+-   **DE면 상관없음.** Pseudobulk는 raw count에서 시작하고, DESeq2/edgeR이 pseudo-sample 간 normalize를 알아서 함
 
 ⚠️ 예외: SCTransform residual은 fitting한 데이터에 의존. SCT model이 여러 개면(merge한 sample) 검정 전에 `PrepSCTFindMarkers()` 실행
 :::
@@ -887,7 +887,7 @@ install.packages(c("harmony", "CellChat"))
 | MAD | 중앙값 절대 편차: 시료별, 데이터 기반 QC cutoff의 기준 |
 | snRNA-seq | 세포 전체가 아니라 핵의 전사체를 분석하는 방법 |
 | Dissociation artifact | 생물학적 현상이 아니라 조직 해리 과정이 유도한 유전자 발현 |
-| Log-normalisation | 세포마다 총합을 같게 맞춘 뒤 log(1 + x) 변환 |
+| Log-normalization | 세포마다 총합을 같게 맞춘 뒤 log(1 + x) 변환 |
 | HVG | PCA 전에 선택하는 고변이 유전자 |
 | Batch correction | 세포가 batch가 아니라 유형별로 묶이도록 embedding에서 시료를 정렬함 |
 | kNN / SNN graph | PC 공간에서 각 세포를 가장 가까운(또는 이웃을 공유하는) 세포와 연결한 그래프 |

@@ -21,7 +21,7 @@ By the end of this chapter you should be able to:
 -   Distinguish **sequential** from **joint** integration, and say which your question needs
 -   Use convergent evidence across layers to narrow a locus to a single candidate gene
 -   ⚠️ Say why an absent signal in one layer is not a negative result
--   Read a MOFA variance-explained plot, and ⚠️ recognise a technical factor
+-   Read a MOFA variance-explained plot, and ⚠️ recognize a technical factor
 -   ⚠️ Anticipate the three failures that happen before any model is fitted: n collapse, scale imbalance, uninterpretable factors
 -   Say what integration genuinely buys, and what it cannot manufacture
 :::
@@ -74,12 +74,12 @@ You already did this without calling it integration. W3 narrowed a locus; W5 nam
 
 **MOFA+**, **mixOmics/DIABLO**, **iCluster** and similar methods find latent factors that explain variance across several layers at once.
 
--   ✅ Can find programmes that move together across layers, which no single layer shows
+-   ✅ Can find programs that move together across layers, which no single layer shows
 -   ✅ Unsupervised, so it can find structure you did not ask about (patient subtypes)
 -   ⚠️ Needs the **same samples** measured on every layer
 -   ⚠️ Output is a factor, not a mechanism
 
-💡 **Answer to the motivating question:** usually **no, not first**. Sequential prioritisation answers most clinical questions, keeps your n, and produces a figure a reviewer can follow. Use joint modelling when you have a reason to suspect a programme that spans layers, or when you want unsupervised patient subtypes.
+💡 **Answer to the motivating question:** usually **no, not first**. Sequential prioritization answers most clinical questions, keeps your n, and produces a figure a reviewer can follow. Use joint modeling when you have a reason to suspect a program that spans layers, or when you want unsupervised patient subtypes.
 
 ------------------------------------------------------------------------
 
@@ -89,7 +89,7 @@ You already did this without calling it integration. W3 narrowed a locus; W5 nam
 
 ## 1) Convergence across layers {#w11-s3-1}
 
-Each layer has its own false positives, and they are largely **independent**: an eQTL colocalisation artifact has nothing to do with a proteomics artifact. So a gene that passes five independent filters is unlikely to have passed all five by chance.
+Each layer has its own false positives, and they are largely **independent**: an eQTL colocalization artifact has nothing to do with a proteomics artifact. So a gene that passes five independent filters is unlikely to have passed all five by chance.
 
 ## 2) Interpreting an absent signal {#w11-s3-2}
 
@@ -105,7 +105,7 @@ A ✕ in one column almost always means **"not measured in the right context"**,
 
 ✅ Report convergence as positive evidence, and report each gap as a **coverage limitation** in one sentence of the results.
 
-⚠️ This also creates a bias: prioritisation pipelines tend to pick **genes that are already well measured and well studied**. The same bias returns in [W12](w12_network_drug.qmd) as network hubs.
+⚠️ This also creates a bias: prioritization pipelines tend to pick **genes that are already well measured and well studied**. The same bias returns in [W12](w12_network_drug.qmd) as network hubs.
 :::
 
 ------------------------------------------------------------------------
@@ -145,7 +145,7 @@ The strongest shared source of variation in a real cohort is rarely disease. It 
 
 # 5. Checks Before Running the Model {#w11-s5}
 
-![None of these is a modelling problem. All three are decided when you design the study.](/assets/img/w11/integration_traps.svg){fig-align="center"}
+![None of these is a modeling problem. All three are decided when you design the study.](/assets/img/w11/integration_traps.svg){fig-align="center"}
 
 **① Your n shrinks.** Joint models use only complete cases, the patients measured on every layer. A cohort of 300 with four layers may have 41 patients measured on all four, and 41 is then your real sample size.
 
@@ -170,7 +170,7 @@ The strongest shared source of variation in a real cohort is rarely disease. It 
 
 # 6. Hands-On {#w11-s6}
 
-## 1) Build a prioritisation table {#w11-s6-1}
+## 1) Build a prioritization table {#w11-s6-1}
 
 Take one locus for a disease you treat, and fill in the table from §3 by hand, in the browser:
 
@@ -346,7 +346,7 @@ cors.round(2)     # look here before you look at biology
 
 ## 5) Preparing for W12 {#w11-s6-5}
 
-**[W12: networks and drug targets](w12_network_drug.qmd).** Bring the prioritisation table from §6.1. We will ask whether the surviving gene is druggable.
+**[W12: networks and drug targets](w12_network_drug.qmd).** Bring the prioritization table from §6.1. We will ask whether the surviving gene is druggable.
 
 ------------------------------------------------------------------------
 
@@ -356,7 +356,7 @@ cors.round(2)     # look here before you look at biology
 -   **Sequential** integration filters candidates layer by layer; **joint** integration models layers together
 -   ✅ Sequential keeps your full n, works across cohorts, and answers most clinical questions
 -   ✅ Convergent evidence across layers is strong because each layer's false positives are **independent**
--   ⚠️ **An absent signal is a coverage gap, not a negative result.** It also biases prioritisation toward well-studied genes
+-   ⚠️ **An absent signal is a coverage gap, not a negative result.** It also biases prioritization toward well-studied genes
 -   ⚠️ **Factor 1 is almost always technical.** Annotate against batch, RIN, age and sex *before* disease
 -   ⚠️ Joint models use complete cases, so **your n is the intersection**, not the cohort
 -   ⚠️ Without per-layer scaling, the layer with most features dominates every factor
@@ -370,7 +370,7 @@ cors.round(2)     # look here before you look at biology
 |-------------------------|-----------------------------------------|
 | Regulatory element | A stretch of DNA (promoter, enhancer) that controls a gene's expression; where TFs bind |
 | Sequential integration | Each layer filters candidates from the previous one |
-| Joint integration | Modelling several layers simultaneously |
+| Joint integration | Modeling several layers simultaneously |
 | Latent factor | An axis of variation shared across layers |
 | Loadings | Which features drive a factor, per layer |
 | Variance explained | How much of each layer a factor accounts for |
@@ -397,7 +397,7 @@ Argelaguet R, Cuomo ASE, Stegle O, Marioni JC. [*Computational principles and ch
 Vasaikar SV, et al. [*LinkedOmics: analyzing multi-omics data within and across 32 cancer types.*](https://doi.org/10.1093/nar/gkx1090) Nucleic Acids Res. 2018.\
 Subramanian I, et al. [*Multi-omics data integration, interpretation, and its application.*](https://doi.org/10.1177/1177932219899051) Bioinform Biol Insights. 2020.
 
-### Gene prioritisation
+### Gene prioritization
 
 Mountjoy E, et al. [*An open approach to systematically prioritize causal variants and genes at all published human GWAS trait-associated loci.*](https://doi.org/10.1038/s41588-021-00945-5) Nat Genet. 2021. (Open Targets Genetics locus-to-gene)\
 Ochoa D, et al. [*The next-generation Open Targets Platform.*](https://doi.org/10.1093/nar/gkac1046) Nucleic Acids Res. 2023.

@@ -77,7 +77,7 @@ website:
           - href: chapters/part6/w12_network_drug.qmd
             text: "W12. Network Analysis & Drug Targets"
           - href: chapters/part7/w13_visualization.qmd
-            text: "W13. Interpretation & Visualisation"
+            text: "W13. Interpretation & Visualization"
           - href: chapters/part7/w14_project_design.qmd
             text: "W14. Research Design"
 
@@ -127,7 +127,7 @@ website:
         - section: "7. Capstone"
           contents:
             - href: chapters/part7/w13_visualization.qmd
-              text: "W13. Interpretation & Visualisation"
+              text: "W13. Interpretation & Visualization"
             - href: chapters/part7/w14_project_design.qmd
               text: "W14. Research Design"
     - id: korean

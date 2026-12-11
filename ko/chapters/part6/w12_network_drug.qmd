@@ -203,7 +203,7 @@ MR 결과는 보통 "exposure가 1 단위(또는 1 SD) 바뀔 때 질병의 OR"�
     -   신뢰구간이 1을 포함: 방향을 정할 근거가 없음
 3.  **믿기 전에 확인**
     -   Instrument가 표적 gene 근처(cis)의 variant인가. 멀리 있는(trans) variant는 다른 경로로 질병에 영향을 줄 수 있음
-    -   표적의 eQTL·pQTL과 질병 GWAS가 같은 causal variant를 공유하나 (colocalisation, 🔗 [W3 §3.2](../part2/w3_gwas.qmd#w3-s3-2))
+    -   표적의 eQTL·pQTL과 질병 GWAS가 같은 causal variant를 공유하나 (colocalization, 🔗 [W3 §3.2](../part2/w3_gwas.qmd#w3-s3-2))
     -   QTL을 질병이 일어나는 조직에서 얻었나 (조직 특이성)
     -   Pleiotropy 점검 (MR-Egger, weighted median)
 :::

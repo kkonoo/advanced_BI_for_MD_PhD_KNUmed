@@ -11,7 +11,7 @@
     <rect x="24" y="100" width="832" height="56" rx="8" fill="#ffffff" stroke="#d8d2e4" stroke-width="1.5"/>
     <rect x="24" y="100" width="6" height="56" rx="3" fill="#c9c2d8"/>
     <text x="52" y="124" font-size="13" font-weight="700" fill="#4A3D6B">① scRNA-seq — the cell types exist</text>
-    <text x="52" y="144" font-size="12" fill="#666">Macrophages express <tspan font-family="monospace" font-size="11.5">TGFB1</tspan>; fibroblasts express its receptor and an activation programme.</text>
+    <text x="52" y="144" font-size="12" fill="#666">Macrophages express <tspan font-family="monospace" font-size="11.5">TGFB1</tspan>; fibroblasts express its receptor and an activation program.</text>
     <rect x="700" y="114" width="140" height="28" rx="14" fill="#eeeaf4"/>
     <text x="770" y="133" font-size="12" font-weight="700" fill="#5B4D80" text-anchor="middle">description</text>
 
@@ -24,7 +24,7 @@
 
     <rect x="24" y="232" width="832" height="56" rx="8" fill="#ffffff" stroke="#BA7517" stroke-width="1.8"/>
     <rect x="24" y="232" width="6" height="56" rx="3" fill="#BA7517"/>
-    <text x="52" y="256" font-size="13" font-weight="700" fill="#4A3D6B">③ Spatial + deconvolution — they are actually neighbours</text>
+    <text x="52" y="256" font-size="13" font-weight="700" fill="#4A3D6B">③ Spatial + deconvolution — they are actually neighbors</text>
     <text x="52" y="276" font-size="12" fill="#666">✅ The two cell types co-occur in the same niche, and activated fibroblasts are enriched exactly there.</text>
     <rect x="700" y="246" width="140" height="28" rx="14" fill="#f8f1e6"/>
     <text x="770" y="265" font-size="12" font-weight="700" fill="#8a6a1f" text-anchor="middle">consistent with</text>
@@ -39,7 +39,7 @@
     <rect x="24" y="364" width="832" height="56" rx="8" fill="#ffffff" stroke="#185FA5" stroke-width="2"/>
     <rect x="24" y="364" width="6" height="56" rx="3" fill="#185FA5"/>
     <text x="52" y="388" font-size="13" font-weight="700" fill="#4A3D6B">⑤ Perturbation — blocking it changes the outcome</text>
-    <text x="52" y="408" font-size="12" fill="#666">✅ Receptor blockade or co-culture abolishes the activation programme. "Drives" is the right verb only here.</text>
+    <text x="52" y="408" font-size="12" fill="#666">✅ Receptor blockade or co-culture abolishes the activation program. "Drives" is the right verb only here.</text>
     <rect x="700" y="378" width="140" height="28" rx="14" fill="#eaf1f8"/>
     <text x="770" y="397" font-size="12" font-weight="700" fill="#185FA5" text-anchor="middle">demonstrated</text>
   </g>

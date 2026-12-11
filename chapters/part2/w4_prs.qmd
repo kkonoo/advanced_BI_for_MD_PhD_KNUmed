@@ -18,7 +18,7 @@ knitr:
 By the end of this chapter you should be able to:
 
 -   Say what a PRS is, and what it changes for the patient in front of you
--   Recognise the four method names in a methods section without needing to implement them
+-   Recognize the four method names in a methods section without needing to implement them
 -   ⚠️ Separate the **base** GWAS from the **target** cohort, and say why that distinction decides everything
 -   Read a PRS performance claim: incremental R², ΔAUC, calibration, and the decile trick
 -   ⚠️ Say why a European-derived PRS should not be applied to a Korean patient unchanged
@@ -73,7 +73,7 @@ Things to check when you read PRS papers...
 ::: {.callout-important collapse="true"}
 ## Overfitting
 
-If any of the **target** individuals also contributed to the **base** GWAS, the score has partly memorised their disease status. Performance is inflated, sometimes dramatically.
+If any of the **target** individuals also contributed to the **base** GWAS, the score has partly memorized their disease status. Performance is inflated, sometimes dramatically.
 
 ✅ A trustworthy paper states base GWAS and target cohort explicitly, [confirms independence]{.underline}, and evaluates in a **held-out** cohort.
 :::
@@ -272,7 +272,7 @@ Pick a disease relevant to your specialty, then answer:
 -   ④ Is calibration reported anywhere, or only discrimination?
 -   ⑤ Are there several scores for the same disease? Do they agree on which individuals are high-risk?
 
-## 2) Visualising a PRS {#w4-s7-2}
+## 2) Visualizing a PRS {#w4-s7-2}
 
 `prs_scores.tsv` : pre-computed score table (n=40k) + clinical info `IID`, `PRS`, `disease`, `age`, `sex`⚠️ Individual genotypes cannot be shared, so these data are simulated
 
@@ -286,7 +286,7 @@ library(here)
 
 prs <- read_tsv(here("rawdata", "prs_scores.tsv"))
 
-# Standardise so the score reads as SD units — always do this before reporting
+# Standardize so the score reads as SD units — always do this before reporting
 prs <- prs |> mutate(PRS_z = as.numeric(scale(PRS)))
 ```
 
@@ -297,7 +297,7 @@ import numpy as np, pandas as pd
 
 prs = pd.read_csv("rawdata/prs_scores.tsv", sep="\t")
 
-# Standardise so the score reads as SD units — always do this before reporting
+# Standardize so the score reads as SD units — always do this before reporting
 prs["PRS_z"] = (prs.PRS - prs.PRS.mean()) / prs.PRS.std()
 ```
 
@@ -405,7 +405,7 @@ Not required for this course, but the entry points are:
 -   `PRSice-2`: command-line, auto-tunes the threshold; [choishingwan.github.io/PRSice](https://choishingwan.github.io/PRSice/)
 -   `PRS-CSx`: Python, multi-ancestry; [github.com/getian107/PRScsx](https://github.com/getian107/PRScsx)
 
-⚠️ Each needs an LD reference panel matched to your target ancestry. That requirement, not the modelling, is what usually stops a clinical project.
+⚠️ Each needs an LD reference panel matched to your target ancestry. That requirement, not the modeling, is what usually stops a clinical project.
 :::
 
 ## 3) Preparing for W5 {#w4-s7-3}
@@ -440,7 +440,7 @@ renv::snapshot()
 
 -   A PRS aggregates thousands to millions of small effects into one number: a **risk indicator**, never a diagnosis
 -   ⚠️ **Base and target must be independent.** Tuning and evaluating on the same data inflates every reported number
--   Method names (C+T, PRSice-2, LDpred2, PRS-CSx) matter less than ancestry and cohort. Recognise them, don't implement them
+-   Method names (C+T, PRSice-2, LDpred2, PRS-CSx) matter less than ancestry and cohort. Recognize them, don't implement them
 -   ❌ PRS AUC alone is meaningless. ✅ What counts is **ΔAUC and incremental R² over a clinical model**
 -   ⚠️ **Calibration is usually missing**, and it is what makes an absolute risk trustworthy
 -   ⚠️ "5-fold risk" is almost always top-vs-bottom decile. Ask for the comparison against the middle, or against everyone else

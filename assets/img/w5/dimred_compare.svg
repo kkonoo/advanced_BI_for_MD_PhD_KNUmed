@@ -886,7 +886,7 @@
   <text x="42.0" y="552.0" font-size="11" fill="#8A7FA3">→ the input to everything, not the picture</text>
   <rect x="307" y="78" width="266" height="486" rx="10" fill="#ffffff" stroke="#d8d2e4" stroke-width="1.5"/>
   <text x="325.0" y="104.0" font-size="15" fill="#4A3D6B" font-weight="700">t-SNE</text>
-  <text x="325.0" y="122.0" font-size="11.5" fill="#8A7FA3">match neighbour probabilities</text>
+  <text x="325.0" y="122.0" font-size="11.5" fill="#8A7FA3">match neighbor probabilities</text>
   <line x1="337" y1="186" x2="543" y2="186" stroke="#cfc9dd" stroke-width="1.2"/>
   <path d="M337.0 132.0 L340.5 132.5 L344.0 133.9 L347.5 136.3 L351.0 139.4 L354.5 143.1 L357.9 147.2 L361.4 151.6 L364.9 156.0 L368.4 160.4 L371.9 164.5 L375.4 168.2 L378.9 171.6 L382.4 174.6 L385.9 177.1 L389.4 179.2 L392.9 180.9 L396.4 182.2 L399.8 183.3 L403.3 184.0 L406.8 184.6 L410.3 185.1 L413.8 185.4 L417.3 185.6 L420.8 185.7 L424.3 185.8 L427.8 185.9 L431.3 185.9 L434.8 186.0 L438.3 186.0 L441.7 186.0 L445.2 186.0 L448.7 186.0 L452.2 186.0 L455.7 186.0 L459.2 186.0 L462.7 186.0 L466.2 186.0 L469.7 186.0 L473.2 186.0 L476.7 186.0 L480.2 186.0 L483.6 186.0 L487.1 186.0 L490.6 186.0 L494.1 186.0 L497.6 186.0 L501.1 186.0 L504.6 186.0 L508.1 186.0 L511.6 186.0 L515.1 186.0 L518.6 186.0 L522.1 186.0 L525.5 186.0 L529.0 186.0 L532.5 186.0 L536.0 186.0 L539.5 186.0 L543.0 186.0" fill="none" stroke="#185FA5" stroke-width="2"/>
   <path d="M337.0 132.0 L340.5 132.2 L344.0 133.0 L347.5 134.1 L351.0 135.7 L354.5 137.6 L357.9 139.7 L361.4 141.9 L364.9 144.3 L368.4 146.7 L371.9 149.0 L375.4 151.3 L378.9 153.5 L382.4 155.6 L385.9 157.6 L389.4 159.5 L392.9 161.2 L396.4 162.8 L399.8 164.3 L403.3 165.7 L406.8 167.0 L410.3 168.2 L413.8 169.3 L417.3 170.3 L420.8 171.2 L424.3 172.1 L427.8 172.9 L431.3 173.6 L434.8 174.3 L438.3 174.9 L441.7 175.5 L445.2 176.0 L448.7 176.5 L452.2 177.0 L455.7 177.4 L459.2 177.9 L462.7 178.2 L466.2 178.6 L469.7 178.9 L473.2 179.2 L476.7 179.5 L480.2 179.8 L483.6 180.1 L487.1 180.3 L490.6 180.5 L494.1 180.8 L497.6 181.0 L501.1 181.2 L504.6 181.3 L508.1 181.5 L511.6 181.7 L515.1 181.8 L518.6 182.0 L522.1 182.1 L525.5 182.3 L529.0 182.4 L532.5 182.5 L536.0 182.6 L539.5 182.7 L543.0 182.8" fill="none" stroke="#D85A30" stroke-width="2.2"/>
@@ -1708,7 +1708,7 @@
   <circle cx="433.0" cy="350.9" r="1.9" fill="#9B92DE" fill-opacity="0.85"/>
   <circle cx="426.7" cy="349.3" r="1.9" fill="#9B92DE" fill-opacity="0.85"/>
   <text x="440.0" y="472.0" font-size="10.5" fill="#8A7FA3" text-anchor="middle">random start, perplexity 30</text>
-  <text x="325.0" y="496.0" font-size="11.5" fill="#0F6E56" font-weight="700">✅ local neighbours kept; groups separate</text>
+  <text x="325.0" y="496.0" font-size="11.5" fill="#0F6E56" font-weight="700">✅ local neighbors kept; groups separate</text>
   <text x="325.0" y="516.0" font-size="11.5" fill="#a8401d" font-weight="700">⚠️ random start, so where each island</text>
   <text x="325.0" y="532.0" font-size="11.5" fill="#a8401d" font-weight="700">lands is arbitrary; weak pull, so one</text>
   <text x="325.0" y="548.0" font-size="11.5" fill="#a8401d" font-weight="700">round cloud, narrow gaps; slow</text>
@@ -1735,7 +1735,7 @@
   <circle cx="776" cy="150" r="5" fill="#9a90b5" stroke="#fff" stroke-width="1"/>
   <circle cx="762" cy="182" r="5" fill="#9a90b5" stroke="#fff" stroke-width="1"/>
   <circle cx="790" cy="172" r="5" fill="#9a90b5" stroke="#fff" stroke-width="1"/>
-  <text x="650.0" y="146.0" font-size="10.5" fill="#5B4D80" font-weight="700" text-anchor="middle">neighbours pull</text>
+  <text x="650.0" y="146.0" font-size="10.5" fill="#5B4D80" font-weight="700" text-anchor="middle">neighbors pull</text>
   <text x="711.0" y="158.0" font-size="10.5" fill="#D85A30" font-weight="700" text-anchor="middle">others push</text>
   <text x="608.0" y="212.0" font-size="11" fill="#555">Same kNN graph as clustering (§4.1);</text>
   <text x="608.0" y="226.0" font-size="11" fill="#555">starts from the graph's own layout.</text>
@@ -2557,6 +2557,6 @@
   <text x="608.0" y="548.0" font-size="11.5" fill="#a8401d" font-weight="700">⚠️ still a picture, not a measurement</text>
   <rect x="24" y="576" width="832" height="72" rx="8" fill="#fbf7ee" stroke="#e5d3b3" stroke-width="1.5"/>
   <text x="48.0" y="600.0" font-size="12.5" fill="#7a5f2a" font-weight="700">💡 Much of the t-SNE / UMAP difference comes from settings, not the algorithm: t-SNE started from PCA,</text>
-  <text x="48.0" y="619.0" font-size="12.5" fill="#7a5f2a" font-weight="700">with a stronger pull between neighbours, looks UMAP-like (Kobak &amp; Linderman 2021; Böhm et al. 2022).</text>
+  <text x="48.0" y="619.0" font-size="12.5" fill="#7a5f2a" font-weight="700">with a stronger pull between neighbors, looks UMAP-like (Kobak &amp; Linderman 2021; Böhm et al. 2022).</text>
   <text x="48.0" y="638.0" font-size="12.5" fill="#7a5f2a">⚠️ In all three, island distances, island sizes and thin bridges are not measurements (see the callout above).</text>
 </svg>

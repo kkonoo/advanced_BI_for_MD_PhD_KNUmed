@@ -17,7 +17,7 @@ By the end of this chapter you should be able to:
 -   Split an analysis into numbered files with one job each
 -   Write a prompt that produces useful code instead of plausible code
 -   ⚠️ Apply a verification gate to code you did not write, and know why "it ran" proves nothing
--   ⚠️ Recognise the three ways generated code fails **silently**
+-   ⚠️ Recognize the three ways generated code fails **silently**
 -   Produce a Quarto report where every number in the text is computed, not typed
 -   Use the five git commands that actually matter for a clinical project
 :::
@@ -28,7 +28,7 @@ By the end of this chapter you should be able to:
 
 ------------------------------------------------------------------------
 
-# 1. Organising R Scripts {#w2-s1}
+# 1. Organizing R Scripts {#w2-s1}
 
 ## 1) Problems with typical analysis code {#w2-s1-1}
 

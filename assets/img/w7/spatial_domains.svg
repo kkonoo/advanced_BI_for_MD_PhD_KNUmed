@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" font-family="Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
   <rect width="880" height="420" fill="#fcfcfb"/>
-  <text x="24.0" y="28.0" font-size="15" fill="#4A3D6B" font-weight="700">Standard clustering reads each spot alone. Spatially aware clustering also asks the neighbours.</text>
+  <text x="24.0" y="28.0" font-size="15" fill="#4A3D6B" font-weight="700">Standard clustering reads each spot alone. Spatially aware clustering also asks the neighbors.</text>
   <rect x="24" y="46" width="266" height="280" rx="10" fill="#ffffff" stroke="#d8d2e4" stroke-width="1.5"/>
   <text x="42.0" y="72.0" font-size="13" fill="#4A3D6B" font-weight="700">① Expression only</text>
   <text x="42.0" y="90.0" font-size="10.5" fill="#8A7FA3">standard clustering — coordinates ignored</text>
@@ -656,19 +656,19 @@
   <text x="93.0" y="232.0" font-size="10.5" fill="#4A3D6B" font-weight="700" text-anchor="middle">tissue (truth)</text>
   <text x="215.0" y="232.0" font-size="10.5" fill="#4A3D6B" font-weight="700" text-anchor="middle">expression only</text>
   <circle cx="44" cy="257" r="4" fill="#D85A30"/>
-  <text x="52.0" y="261.0" font-size="10" fill="#555">tumour</text>
+  <text x="52.0" y="261.0" font-size="10" fill="#555">tumor</text>
   <circle cx="104" cy="257" r="4" fill="#BA7517"/>
   <text x="112.0" y="261.0" font-size="10" fill="#555">margin</text>
   <circle cx="164" cy="257" r="4" fill="#1D9E75"/>
   <text x="172.0" y="261.0" font-size="10" fill="#555">stroma</text>
   <circle cx="222" cy="257" r="4" fill="#534AB7"/>
   <text x="230.0" y="261.0" font-size="10" fill="#555">TLS</text>
-  <text x="42.0" y="296.0" font-size="11.5" fill="#666">Each spot is labelled on its own profile</text>
+  <text x="42.0" y="296.0" font-size="11.5" fill="#666">Each spot is labeled on its own profile</text>
   <text x="42.0" y="312.0" font-size="11.5" fill="#a8401d" font-weight="700">so noisy spots flip: salt-and-pepper</text>
   <path d="M292 186 L297 186" stroke="#b9b0cc" stroke-width="2"/>
   <path d="M305 186 l-9 -5 v10 z" fill="#b9b0cc"/>
   <rect x="307" y="46" width="266" height="280" rx="10" fill="#ffffff" stroke="#d8d2e4" stroke-width="1.5"/>
-  <text x="325.0" y="72.0" font-size="13" fill="#4A3D6B" font-weight="700">② Borrow from the neighbours</text>
+  <text x="325.0" y="72.0" font-size="13" fill="#4A3D6B" font-weight="700">② Borrow from the neighbors</text>
   <text x="325.0" y="90.0" font-size="10.5" fill="#8A7FA3">the label uses the surrounding spots too</text>
   <circle cx="419.0" cy="113.6" r="8.5" fill="#8A7FA3" fill-opacity="0.25"/>
   <circle cx="440.0" cy="113.6" r="8.5" fill="#8A7FA3" fill-opacity="0.25"/>
@@ -692,15 +692,15 @@
   <circle cx="440" cy="150" r="9.5" fill="#4A3D6B"/>
   <text x="440.0" y="154.5" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle">?</text>
   <text x="440.0" y="212.0" font-size="10.5" fill="#8A7FA3" text-anchor="middle">one noisy spot + its 18 nearest spots</text>
-  <text x="440.0" y="236.0" font-size="12" fill="#534AB7" font-weight="700" text-anchor="middle">own expression + λ × neighbours' average</text>
-  <text x="325.0" y="266.0" font-size="10.5" fill="#666"><tspan font-weight="700" fill="#4A3D6B">BayesSpace</tspan> · neighbours pulled to one label</text>
-  <text x="325.0" y="284.0" font-size="10.5" fill="#666"><tspan font-weight="700" fill="#4A3D6B">BANKSY</tspan> · neighbour average as extra features</text>
-  <text x="325.0" y="302.0" font-size="10.5" fill="#666"><tspan font-weight="700" fill="#4A3D6B">GraphST</tspan> · neural net on the neighbour graph</text>
+  <text x="440.0" y="236.0" font-size="12" fill="#534AB7" font-weight="700" text-anchor="middle">own expression + λ × neighbors' average</text>
+  <text x="325.0" y="266.0" font-size="10.5" fill="#666"><tspan font-weight="700" fill="#4A3D6B">BayesSpace</tspan> · neighbors pulled to one label</text>
+  <text x="325.0" y="284.0" font-size="10.5" fill="#666"><tspan font-weight="700" fill="#4A3D6B">BANKSY</tspan> · neighbor average as extra features</text>
+  <text x="325.0" y="302.0" font-size="10.5" fill="#666"><tspan font-weight="700" fill="#4A3D6B">GraphST</tspan> · neural net on the neighbor graph</text>
   <path d="M575 186 L580 186" stroke="#b9b0cc" stroke-width="2"/>
   <path d="M588 186 l-9 -5 v10 z" fill="#b9b0cc"/>
   <rect x="590" y="46" width="266" height="280" rx="10" fill="#ffffff" stroke="#d8d2e4" stroke-width="1.5"/>
   <text x="608.0" y="72.0" font-size="13" fill="#4A3D6B" font-weight="700">③ Domains — and a dial</text>
-  <text x="608.0" y="90.0" font-size="10.5" fill="#8A7FA3">λ = how much the neighbours count</text>
+  <text x="608.0" y="90.0" font-size="10.5" fill="#8A7FA3">λ = how much the neighbors count</text>
   <rect x="603.0" y="104.0" width="112" height="112" rx="6" fill="#fbfaf8" stroke="#eeeaf3"/>
   <circle cx="610.0" cy="110.0" r="2.65" fill="#D85A30"/>
   <circle cx="616.1" cy="110.0" r="2.65" fill="#D85A30"/>

@@ -6,7 +6,7 @@
 <rect x="444" y="46" width="412" height="262" rx="10" fill="#ffffff" stroke="#d8d2e4" stroke-width="1.5"/>
 <text x="40" y="72" font-size="13.5" fill="#4A3D6B" font-weight="700">① Measured edges</text>
 <text x="40" y="96" font-size="11.5" fill="#4A3D6B" font-weight="700">(a) Protein–protein interaction</text>
-<text x="230" y="96" font-size="11.5" fill="#4A3D6B" font-weight="700">(b) Signalling / metabolic pathway</text>
+<text x="230" y="96" font-size="11.5" fill="#4A3D6B" font-weight="700">(b) Signaling / metabolic pathway</text>
 <line x1="77.925" y1="124.907" x2="120.075" y2="119.093" stroke="#6f6390" stroke-width="1.6"/>
 <line x1="76.247" y1="130.998" x2="103.753" y2="153.002" stroke="#6f6390" stroke-width="1.6"/>
 <line x1="124.717" y1="125.295" x2="113.283" y2="150.705" stroke="#6f6390" stroke-width="1.6"/>
@@ -137,7 +137,7 @@
 <text x="650" y="267" font-size="11.5" fill="#8A7FA3">(W5 §4.1)</text>
 <rect x="24" y="320" width="832" height="238" rx="10" fill="#ffffff" stroke="#d8d2e4" stroke-width="1.5"/>
 <text x="40" y="346" font-size="13.5" fill="#4A3D6B" font-weight="700">③ The rule is part of the result</text>
-<text x="262" y="346" font-size="12" fill="#8A7FA3">the same 12 genes and layout; colour shows the true module</text>
+<text x="262" y="346" font-size="12" fill="#8A7FA3">the same 12 genes and layout; color shows the true module</text>
 <text x="840" y="346" font-size="11" fill="#8A7FA3" text-anchor="end">(illustration: simulated correlations)</text>
 <line x1="85.6667" y1="381" x2="115.667" y2="381" stroke="#9d93b8" stroke-width="1.2"/>
 <line x1="85.6667" y1="381" x2="115.667" y2="411" stroke="#9d93b8" stroke-width="1.2"/>

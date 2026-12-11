@@ -20,7 +20,7 @@ By the end of this chapter you should be able to:
 -   Explain nodes, edges and degree, and tell the types of graph apart (directed, weighted, signed, bipartite)
 -   Say whether a biological network was measured or built by a rule, and ⚠️ how that construction biases the results
 -   Explain what degree, paths, centrality and modules each measure
--   ⚠️ Recognise the study-bias artifact behind most "hub gene" findings
+-   ⚠️ Recognize the study-bias artifact behind most "hub gene" findings
 -   Compare the three routes to drug repurposing, and say what each is worth as evidence
 -   ⚠️ Read the direction of effect from an MR result, and explain why it decides inhibitor versus activator
 -   Work through six questions that separate a top-ranked gene from an actual target
@@ -59,7 +59,7 @@ Graphs differ by what their edges carry.
 | Undirected | Only that two nodes are linked. A–B is the same as B–A | PPI: two proteins bind |
 | Directed | A direction. A → B is not B → A | Transcription factor → target gene, kinase → substrate |
 | Weighted | A number (strength, confidence) | STRING score, correlation |
-| Signed | + or − | Activation vs inhibition in signalling |
+| Signed | + or − | Activation vs inhibition in signaling |
 | Bipartite | Links between two kinds of node | Drug–target, gene–pathway, patient–diagnosis |
 
 ![Graph types differ by what the edge carries: a direction, a number, a sign, or a link between two kinds of node.](/assets/img/w12/graph_types.svg){fig-align="center"}
@@ -73,12 +73,12 @@ Biological networks differ by where their edges come from.
 
 -   **Measured edges**: an experiment saw the relationship
     -   Protein–protein interactions (PPI): yeast two-hybrid, affinity purification–mass spectrometry. Undirected
-    -   Signalling and metabolic pathways: directed and signed (Reactome, KEGG, OmniPath)
+    -   Signaling and metabolic pathways: directed and signed (Reactome, KEGG, OmniPath)
     -   ⚠️ STRING scores also mix in text-mining of the literature and prediction. "High confidence" does not mean "observed in an experiment"
 -   **Edges built by a rule**: computed from data with a rule you chose
     -   Co-expression network: an edge when two genes' correlation passes a threshold (WGCNA)
     -   Single-cell kNN graph: each cell linked to its k nearest cells (🔗 [W5 §4.1](../part3/w5_scrna_qc.qmd#w5-s4-1))
-    -   Spatial neighbour graph: spots or cells that sit close together in the tissue (🔗 [W7 §4.4](../part4/w7_spatial_basics.qmd#w7-s4-4))
+    -   Spatial neighbor graph: spots or cells that sit close together in the tissue (🔗 [W7 §4.4](../part4/w7_spatial_basics.qmd#w7-s4-4))
 -   **Knowledge graph**: genes, drugs, diseases and phenotypes as nodes; "treats", "causes" and "binds" as edges. It is assembled from the literature and databases, so it inherits the study bias of §1.6
 
 ![Measured and rule-built networks. With simulated data, the same 12 genes become one hairball, three modules or a few pairs depending on the threshold.](/assets/img/w12/bio_networks.svg){fig-align="center"}
@@ -96,7 +96,7 @@ Biological networks differ by where their edges come from.
     -   **Path**: a route from one node to another along edges. **Distance** is the number of edges on the shortest path
     -   **Connected component**: a set of nodes that can all reach each other. Distances and centralities are usually computed only inside the largest one (the giant component)
 -   **Centrality**: a number for how important a node is. There are several definitions
-    -   **Degree centrality**: how many neighbours. A high value makes a **hub**
+    -   **Degree centrality**: how many neighbors. A high value makes a **hub**
     -   **Betweenness**: how often the shortest paths between other nodes pass through this one. A high value makes a **bottleneck**, such as the only link between two groups
     -   **Closeness**: how short the average distance to every other node is
 
@@ -134,8 +134,8 @@ TP53, EGFR and AKT1 come out as hubs for nearly every disease that has ever been
 ⚠️ Concretely, this means:
 
 -   "Hub" analyses rediscover the same genes regardless of your data
--   **Network proximity** scores favour well-studied drugs and well-studied targets
--   Genes with no publications have **degree ≈ 0** and can never be prioritised, however important
+-   **Network proximity** scores favor well-studied drugs and well-studied targets
+-   Genes with no publications have **degree ≈ 0** and can never be prioritized, however important
 
 ✅ What to do:
 
@@ -148,7 +148,7 @@ What networks are still good for:
 
 -   ✅ **Modules**: a set of genes that interact more than expected, which gives a process-level rather than gene-level result
 -   ✅ **Connecting your hits**: do your 40 GWAS loci converge on a pathway?
--   ✅ **Suggesting a mechanism** for a gene of unknown function, from its neighbours
+-   ✅ **Suggesting a mechanism** for a gene of unknown function, from its neighbors
 -   ⚠️ Always as a hypothesis. The edges are other people's experiments, not yours
 
 ------------------------------------------------------------------------
@@ -165,7 +165,7 @@ There are three routes from your gene to an existing drug, and they give very di
 
 ## 1) Genetic support {#w12-s2-1}
 
-Targets with human genetic support are roughly **twice as likely** to succeed through clinical development. The mechanism is simple: a variant that alters the target is assigned at conception, so it is a natural, lifelong, randomised experiment in humans. This is the Mendelian randomization argument from 🔗 [W3 §3.2](../part2/w3_gwas.qmd#w3-s3-2).
+Targets with human genetic support are roughly **twice as likely** to succeed through clinical development. The mechanism is simple: a variant that alters the target is assigned at conception, so it is a natural, lifelong, randomized experiment in humans. This is the Mendelian randomization argument from 🔗 [W3 §3.2](../part2/w3_gwas.qmd#w3-s3-2).
 
 ![Carriers of a loss-of-function allele in the target gene are like people who have taken the drug all their life. PCSK9 is the textbook case.](/assets/img/w12/genetic_support.svg){fig-align="center"}
 
@@ -203,7 +203,7 @@ An MR result is usually reported as the odds ratio for the disease per unit (or 
     -   Confidence interval includes 1: no basis for a direction
 3.  **Check before you trust it**
     -   Is the instrument a variant near the target gene (cis)? A distant (trans) variant can act on the disease through another route
-    -   Do the target's eQTL or pQTL and the disease GWAS share the same causal variant (colocalisation, 🔗 [W3 §3.2](../part2/w3_gwas.qmd#w3-s3-2))?
+    -   Do the target's eQTL or pQTL and the disease GWAS share the same causal variant (colocalization, 🔗 [W3 §3.2](../part2/w3_gwas.qmd#w3-s3-2))?
     -   Was the QTL measured in the tissue where the disease happens (tissue-specificity)?
     -   Pleiotropy checks (MR-Egger, weighted median)
 :::
@@ -239,7 +239,7 @@ Measure how close a drug's targets sit to the disease genes in the network.
 -   ⚠️ The study bias from §1.6 comes straight in. A drug that targets a hub is close to every disease
 -   ✅ So compare the observed distance with a **degree-matched null**. Measure the distance again thousands of times with random genes of the same degree as the real targets, and see how far the observed value sits from that distribution (a z-score). In §4.3 you do the same with degree-preserving rewiring
 
-💡 One question none of the three routes can answer: is this drug tolerable in this population, at a dose that reaches this tissue, for as long as this disease would need? That judgement is the clinician's.
+💡 One question none of the three routes can answer: is this drug tolerable in this population, at a dose that reaches this tissue, for as long as this disease would need? That judgment is the clinician's.
 
 ------------------------------------------------------------------------
 
@@ -263,7 +263,7 @@ People carrying natural loss-of-function variants in your target are a preview o
 
 # 4. Hands-On {#w12-s4}
 
-Bring the prioritisation table from 🔗 [W11 §6.1](w11_multiomics.qmd#w11-s6-1).
+Bring the prioritization table from 🔗 [W11 §6.1](w11_multiomics.qmd#w11-s6-1).
 
 ## 1) Reviewing a candidate gene {#w12-s4-1}
 
@@ -418,7 +418,7 @@ print("observed:", round(observed, 2), " null mean:", round(np.mean(null), 2))
 
 ## 4) Preparing for W13 {#w12-s4-4}
 
-**[W13 — interpretation and visualisation](../part7/w13_visualization.qmd).** Bring **one figure** from your own work or from a paper you are reading. We will take it apart.
+**[W13 — interpretation and visualization](../part7/w13_visualization.qmd).** Bring **one figure** from your own work or from a paper you are reading. We will take it apart.
 
 ------------------------------------------------------------------------
 
@@ -430,12 +430,12 @@ print("observed:", round(observed, 2), " null mean:", round(np.mean(null), 2))
 -   Modules come from Louvain or Leiden. ⚠️ Their number depends on resolution, so check that they survive other values and seeds
 -   Biological networks are aggregated published experiments, so ⚠️ **node degree tracks publication count**
 -   ⚠️ Hub analyses rediscover TP53, EGFR and AKT1 for almost every disease. ✅ Use a degree-matched null
--   ⚠️ Genes with no literature have degree ≈ 0 and can never be prioritised, however important
+-   ⚠️ Genes with no literature have degree ≈ 0 and can never be prioritized, however important
 -   ✅ Networks are good for **modules**, for connecting scattered hits, and for suggesting mechanism, all as hypotheses
 -   ✅ **Genetic support roughly doubles the chance a target reaches approval**. It is the strongest evidence class available
 -   ⚠️ **Direction of effect decides agonist vs antagonist**, and getting it backwards harms patients. Set it with MR, after checking which way the exposure is defined
 -   ⚠️ Signature reversal uses cell lines at high doses. Candidates, not evidence
--   ⚠️ Network proximity favours hub targets. It means something only against a degree-matched null
+-   ⚠️ Network proximity favors hub targets. It means something only against a degree-matched null
 -   ✅ Six questions: genetics · direction · expression · tractability · safety · **would it change management**
 -   ✅ LoF carriers and PheWAS are a free, human, lifelong safety readout. Use them before proposing a target
 

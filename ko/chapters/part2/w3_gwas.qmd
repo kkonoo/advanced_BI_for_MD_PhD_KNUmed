@@ -40,7 +40,7 @@ knitr:
 -   **Drug target validation**: 사람의 유전적 근거가 있는 target은 승인까지 갈 가능성이 약 **두 배** 높습니다
 -   **Disease subtyping**: 같은 ICD code라도 유전적 구조와 생물학이 다를 수 있습니다
 -   **Risk stratification**: 예방의학에서 쓰는 polygenic score(🔗 [W4](w4_prs.qmd))
--   **Shared aetiology**: genetic correlation은 두 진단이 자주 함께 나타나는 이유를 수치로 보여 줍니다
+-   **Shared etiology**: genetic correlation은 두 진단이 자주 함께 나타나는 이유를 수치로 보여 줍니다
 -   **Causal inference**: Mendelian randomization은 RCT를 수행하지 않고 인과성을 검정합니다
 
 💡 최근 *Nature Medicine* 호를 아무거나 펼쳐보세요. 임상적 주장 아래로 인용을 세 개쯤 따라가면 GWAS 데이터가 나올 가능성이 높습니다.
@@ -73,7 +73,7 @@ Schizophrenia GWAS는 n이 수백일 때 사실상 **아무것도** 찾지 못�
 
 -   ⚠️ 초기 GWAS의 “실패” 대부분은 틀린 연구가 아니라 **polygenic architecture에 비해 검정력이 부족한 연구**였습니다
 
--   💡 그래서 환자 200명으로 하는 single-centre GWAS는 현실적인 project가 아닙니다. 이 분야에서 실제로 힘이 되는 것은 consortium 참여입니다
+-   💡 그래서 환자 200명으로 하는 single-center GWAS는 현실적인 project가 아닙니다. 이 분야에서 실제로 힘이 되는 것은 consortium 참여입니다
 
 Effect size와 druggability도 서로 무관합니다. Common *HMGCR* variant가 설명하는 LDL 분산은 약 0.26%에 불과하지만, statin은 의학에 가장 큰 영향을 준 약물 중 하나입니다.
 :::
@@ -231,7 +231,7 @@ LD 덕분에 측정한 variant 하나로 측정하지 않은 variant 수십 개�
 
 ⚠️ **GWAS hit의 약 90%는 non-coding입니다.** 이 수업의 나머지 주차가 필요한 것도 이 때문입니다.
 
-**③ Variant → gene.** **eQTL**은 gene expression에 영향을 주는 variant입니다. **Colocalisation**은 GWAS와 eQTL signal이 *동일한* causal variant를 공유하는지 묻습니다.
+**③ Variant → gene.** **eQTL**은 gene expression에 영향을 주는 variant입니다. **Colocalization**은 GWAS와 eQTL signal이 *동일한* causal variant를 공유하는지 묻습니다.
 
 ::: {.panel-tabset group="lang"}
 
@@ -298,7 +298,7 @@ print("PP.H4.abf =", round(pp[4], 3))   # > 0.8 → they share a causal variant
 -   ❌ **가장 가까운 gene이 틀린 경우가 약 절반입니다.** Enhancer가 바로 옆 gene을 건너뛰는 일은 흔합니다
 -   ⚠️ **방향**을 확인하세요. Risk allele이 환자에서 *증가*해 보이는 gene을 오히려 *down-regulation*할 수 있습니다. 이런 불일치는 보호 반응이 손상되었다는 뜻인 경우가 많고, agonist와 antagonist 중 무엇을 쓸지도 이 방향에 따라 정해집니다
 
-**④ Gene → cell type.** Colocalisation으로 gene은 알 수 있지만, 그 gene이 어디에서 작용하는지는 알 수 없습니다. **sc-linker** 같은 framework는 stratified LD-score regression으로 single-cell data와 GWAS를 결합합니다. 이 방법으로 Alzheimer disease에서는 microglia, eczema에서는 T cell을 찾았습니다. 🔗 [W5](../part3/w5_scrna_qc.qmd)에서 다시 다룹니다.
+**④ Gene → cell type.** Colocalization으로 gene은 알 수 있지만, 그 gene이 어디에서 작용하는지는 알 수 없습니다. **sc-linker** 같은 framework는 stratified LD-score regression으로 single-cell data와 GWAS를 결합합니다. 이 방법으로 Alzheimer disease에서는 microglia, eczema에서는 T cell을 찾았습니다. 🔗 [W5](../part3/w5_scrna_qc.qmd)에서 다시 다룹니다.
 
 **⑤ Causality.** Mendelian randomization은 variant를 **instrument**로 사용합니다. Variant는 수정 시점에 무작위로 배정되므로, lifestyle confounding의 영향을 받지 않는 평생에 걸친 RCT와 비슷한 비교가 가능합니다.
 
@@ -567,7 +567,7 @@ print("lambda_1000 :", round(1 + (lam(clean.P) - 1) * 1000 / n_eff, 4))
 | Fine-mapping | 하나의 좌위를 원인일 가능성이 있는 변이 집합으로 좁히는 과정 |
 | PIP / credible set | 변이별 사후확률 / 누적 확률 95%를 포함하는 최소 변이 집합 |
 | eQTL | 유전자 발현량에 영향을 주는 변이 |
-| Colocalisation | 두 연관 신호가 하나의 원인 변이를 공유하는지 검정하는 방법(PP.H4) |
+| Colocalization | 두 연관 신호가 하나의 원인 변이를 공유하는지 검정하는 방법(PP.H4) |
 | Mendelian randomization | 유전 변이를 도구변수로 사용해 인과성을 검정하는 방법 |
 | Pleiotropy | 하나의 변이가 여러 형질에 영향을 주는 현상. MR의 세 번째 가정을 위반 |
 | PheWAS | 하나의 변이를 모든 표현형과 비교해 연관성을 탐색하는 연구 |

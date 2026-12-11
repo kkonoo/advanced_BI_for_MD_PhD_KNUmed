@@ -23,7 +23,7 @@
 <text x="308" y="242" font-size="11" fill="#D85A30" text-anchor="middle">looks like 3×</text>
 <text x="46" y="264" font-size="11.5" fill="#666">Same numbers. ✅ Bar charts start at zero, or use points instead.</text>
 <rect x="446" y="46" width="410" height="226" rx="10" fill="#ffffff" stroke="#BA7517" stroke-width="1.8"/>
-<text x="468" y="72" font-size="13" font-weight="700" fill="#4A3D6B">② The rainbow colour map</text>
+<text x="468" y="72" font-size="13" font-weight="700" fill="#4A3D6B">② The rainbow color map</text>
 <rect x="478" y="96" width="14" height="34" fill="#3b2fb0"/>
 <rect x="492" y="96" width="14" height="34" fill="#3b2fb0"/>
 <rect x="506" y="96" width="14" height="34" fill="#2a7fd4"/>
@@ -213,7 +213,7 @@
 <rect x="786" y="416" width="22" height="15" fill="#f4f7fb"/>
 <rect x="808" y="416" width="22" height="15" fill="#93b8db"/>
 <text x="478" y="446" font-size="11.5" font-weight="700" fill="#4a4189">This is pure noise, z-scored by row.</text>
-<text x="478" y="466" font-size="11.5" fill="#666">Row scaling forces every gene to span the full colour range,</text>
+<text x="478" y="466" font-size="11.5" fill="#666">Row scaling forces every gene to span the full color range,</text>
 <text x="478" y="482" font-size="11.5" fill="#666">so a heatmap of random numbers looks structured.</text>
 <text x="478" y="502" font-size="11.5" font-weight="700" fill="#a8401d">⚠️ Ask: how were these genes selected and scaled?</text>
 </svg>

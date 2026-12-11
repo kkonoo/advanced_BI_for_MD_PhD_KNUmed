@@ -108,7 +108,7 @@ DDA = 매 cycle마다 장비가 intensity 가장 높은 precursor를 고름. 뭐
 ![TMT = sample 16–18개를 한 run으로. 그 한 run이 곧 batch 하나](../../../assets/img/w9/tmt_plex.svg){fig-align="center"}
 
 -   **Label-free**: sample마다 LC-MS run 하나씩 (DDA든 DIA든). ✅ Sample 수 제한 x. ⚠️ Run 순서, 장비 drift가 batch
--   **TMT** (tandem mass tag, isobaric labelling): sample마다 peptide에 서로 다른 mass tag → 16–18개를 섞어 한 번에 run. Tag는 fragment된 뒤에야 갈라짐 (reporter ion)
+-   **TMT** (tandem mass tag, isobaric labeling): sample마다 peptide에 서로 다른 mass tag → 16–18개를 섞어 한 번에 run. Tag는 fragment된 뒤에야 갈라짐 (reporter ion)
     -   ✅ 한 plex 안에선 모든 sample을 같은 peptide로 측정 → missing 문제가 sample별에서 plex별로 옮겨감
     -   ⚠️ **Plex = batch.** Cohort 100명 = plex 6–7개. Plex 안에선 비교가 잘 되지만, plex 사이는 훨씬 덜
     -   ⚠️ **Ratio compression**: 같이 분리된 다른 peptide가 모든 비율을 1 쪽으로 끌어당김 → fold change 과소추정 (MS3나 좁은 isolation window가 도움)
@@ -161,7 +161,7 @@ W7–W8의 spatial 논리를 RNA 대신 protein으로:
 
 -   **Multiplex IF**(marker 4–8개) → **cyclic IF / CODEX(PhenoCycler)**(40–100개, 염색–촬영–제거를 반복) → **IMC / MIBI**(금속 표지 항체를 질량으로 읽음, ~40개)
 -   ✅ **FFPE**에서 됨(🔗 [W7 §2.2](../part4/w7_spatial_basics.qmd#w7-s2-2)), 실제로 기능하는 분자 자체를 측정, 병리의사는 이미 IHC를 읽음
--   분석 = W7–W8 그대로: **segmentation → marker intensity로 cell phenotyping → neighbourhood** (🔗 [W8 §2](../part4/w8_spatial_integration.qmd#w8-s2)). 예) 대장암 CODEX 연구(Schürch 2020)
+-   분석 = W7–W8 그대로: **segmentation → marker intensity로 cell phenotyping → neighborhood** (🔗 [W8 §2](../part4/w8_spatial_integration.qmd#w8-s2)). 예) 대장암 CODEX 연구(Schürch 2020)
 -   ⚠️ **여전히 affinity**: marker 하나하나가 항체라서 내 조직, 내 고정 조건에서 항체마다 검증 (§3.1 문제의 slide 버전)
 -   ⚠️ **여전히 segmentation**: cell 경계가 어긋나면 membrane marker signal이 이웃 cell 값으로 들어감 = spillover. Transcript와 같은 문제 (🔗 [W7 §3.2](../part4/w7_spatial_basics.qmd#w7-s3-2))
 -   **Suspension에선:** CITE-seq = 항체–oligo tag를 RNA와 같은 cell barcode로 읽음 (🔗 [W5 §3.2](../part3/w5_scrna_qc.qmd#w5-s3-2)) → 한 cell에서 protein + RNA
@@ -237,7 +237,7 @@ Plasma protein 농도 범위 = **10자릿수 이상**. Albumin 하나가 총 pro
 -   ⑤ **Depletion?** Protein 몇 개를 정량했고, 그 숫자가 검체 종류에 비춰 말이 되나?
 -   ⑥ **Missing value**: 얼마나 많고, 어떻게 처리했나? (🔗 [W10 §1](w10_clinical_proteomics.qmd#w10-s1))
 -   ⑦ **Pre-analytical**: 환자군과 대조군을 같은 방식, 같은 장소에서 채취했나?
--   ⑧ **Batch**: 군을 batch에 randomise했나, 언급이라도 했나?
+-   ⑧ **Batch**: 군을 batch에 randomize했나, 언급이라도 했나?
 
 💡 ⑦, ⑧은 보통 supplement에 있거나 아예 없음. 없다는 것 자체가 답
 
@@ -274,7 +274,7 @@ Plasma protein 농도 범위 = **10자릿수 이상**. Albumin 하나가 총 pro
 | MS1 / MS2 | 온전한 펩타이드의 탐색 스캔 / 펩타이드 조각의 질량 스펙트럼 |
 | DDA | 장비가 신호가 강한 상위 N개 전구체를 선택해 측정하는 방식 |
 | DIA | 고정된 질량 범위 안의 모든 물질을 빠짐없이 측정하는 방식 |
-| TMT (isobaric labelling) | 16–18개 검체를 함께 측정할 수 있게 하는 질량 표지. 한 plex가 하나의 batch가 됨 |
+| TMT (isobaric labeling) | 16–18개 검체를 함께 측정할 수 있게 하는 질량 표지. 한 plex가 하나의 batch가 됨 |
 | Ratio compression | 함께 분리된 펩타이드 때문에 TMT 비율이 1 쪽으로 당겨지는 현상 |
 | Spectral library | DIA 스펙트럼을 해석할 때 쓰는 참조 자료 |
 | Protein inference | 여러 단백질에 공통된 펩타이드를 원래 단백질에 배정하는 과정 |

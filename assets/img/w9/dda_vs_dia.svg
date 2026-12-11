@@ -72,7 +72,7 @@
 
   <!-- footer -->
   <rect x="24" y="350" width="832" height="72" rx="9" fill="#f7f5fa" stroke="#d8d2e4" stroke-width="1.5"/>
-  <text x="48" y="374" font-size="13" font-weight="700" fill="#4A3D6B">The one question to ask about any proteomics dataset before you analyse it</text>
+  <text x="48" y="374" font-size="13" font-weight="700" fill="#4A3D6B">The one question to ask about any proteomics dataset before you analyze it</text>
   <text x="48" y="396" font-size="12.5" fill="#555">"Was this DDA or DIA?" The answer decides whether your missing values are a measurement artifact or a biological signal (W10 §1).</text>
   <text x="48" y="414" font-size="12.5" fill="#555">💡 For a clinical cohort of more than a handful of samples, DIA is almost always the right answer.</text>
 </svg>
