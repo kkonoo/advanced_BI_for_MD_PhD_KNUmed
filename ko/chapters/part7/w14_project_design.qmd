@@ -131,6 +131,8 @@ Gap은 분야 지도가 있어야 보임. 최근 리뷰 2–3편 → 최근 3년
 
 ## 1) [1] Disease 정의와 summary statistics {#w14-s4-1}
 
+![primary trait의 locus마다 validation trait, confounder trait와 같은 signal인지 표시함. 설명용 가상의 예](../../../assets/img/w14/step1_traits.svg){fig-align="center"}
+
 -   **질문**: 어떤 trait의, 어떤 GWAS인가?
 -   **예시**: primary trait = ALM (Pei 2020, EUR, 450,243명). validation trait = low grip strength (Jones 2021), walking pace. confounder trait = height, BMI
 -   **핵심 결정**: ⚠️ **근량과 근력을 따로 잡기.** ALM 하나만 두면 "근량 gene 표"가 되고 sarcopenia가 아님. ALM locus 상당수는 체격 locus라서 height·BMI와 같은 signal인지 열로 표시
@@ -140,6 +142,8 @@ Gap은 분야 지도가 있어야 보임. 최근 리뷰 2–3편 → 최근 3년
 🔗 GWAS 읽기와 QC: [W3 §2](../part2/w3_gwas.qmd#w3-s2)
 
 ## 2) [2A] Locus와 fine-mapping {#w14-s4-2}
+
+![LD 때문에 lead 주변 variant가 다 유의해 보임. Fine-mapping은 그중 원인일 수 있는 variant 몇 개와 그 확률(PIP)을 줌. 가상의 예](../../../assets/img/w14/step2a_finemap.svg){fig-align="center"}
 
 -   **질문**: 각 locus에서 원인일 수 있는 variant는 무엇인가?
 -   **예시**: locus 1 (chr2). SuSiE로 95% credible set에 variant 4개, 최고 PIP 0.62
@@ -151,6 +155,8 @@ Gap은 분야 지도가 있어야 보임. 최근 리뷰 2–3편 → 최근 3년
 🔗 fine-mapping과 credible set: [W3 §3.2](../part2/w3_gwas.qmd#w3-s3-2)
 
 ## 3) [2B] Tissue와 cell type 판정 {#w14-s4-3}
+
+![먼저 tissue를 고르고, 그 tissue의 atlas에서 cell type을 고름. 결과는 context 기록으로 남아 뒤 단계가 읽음. 가상의 예](../../../assets/img/w14/step2b_context.svg){fig-align="center"}
 
 [2A]와 동시에 돌림. sumstats만 있으면 되니까
 
@@ -165,13 +171,17 @@ Gap은 분야 지도가 있어야 보임. 최근 리뷰 2–3편 → 최근 3년
 
 ## 4) [3] Variant function {#w14-s4-4}
 
+![credible set variant를 채택 cell type의 ATAC peak과 겹쳐 봄. 다른 cell type에서만 열린 peak은 이 context의 근거가 아님. 가상의 예](../../../assets/img/w14/step3_variant.svg){fig-align="center"}
+
 -   **질문**: credible set variant가 coding인가, 채택 cell type의 regulatory region에 있는가, allele에 따라 활성이 달라지는가?
--   **예시**: locus 1의 variant 4개 중 coding은 없음. 3개가 type II myofiber ATAC peak 안. AlphaGenome 예측에서 1개가 상위 5% 효과
+-   **예시**: locus 1의 variant 4개 중 coding은 없음. v2 하나만 type II myofiber에서 열린 peak 안. v1은 다른 cell type에서만 열린 peak. AlphaGenome 예측에서 v2가 상위 5% 효과
 -   **핵심 결정**: **어느 peak을 쓸지는 [2B]가 정함.** 채택 cell type의 scATAC이 없으면 그 칸은 0이 아니라 NA
 -   ✅ coding variant(missense, pLoF, splice)는 gene이 이미 정해져서 [5]로 바로 감. 같은 credible set에 regulatory variant가 있으면 둘 다 남김
 -   ✅ transcript는 MANE Select가 아니라 **채택 tissue에서 발현되는 isoform** 기준. 근육에서 쓰는 isoform이 다른 gene이 있음
 
 ## 5) [4] Variant → gene {#w14-s4-5}
+
+![GWAS와 같은 variant에서 eQTL signal이 나오는 gene(GENE-A)만 colocalise함. 방향은 genotype별 발현에서 읽음. 가상의 예](../../../assets/img/w14/step4_coloc.svg){fig-align="center"}
 
 여기서 분석 단위가 variant에서 gene으로 바뀜
 
@@ -184,6 +194,8 @@ Gap은 분야 지도가 있어야 보임. 최근 리뷰 2–3편 → 최근 3년
 🔗 colocalisation: [W3 §3.2](../part2/w3_gwas.qmd#w3-s3-2) · 효과 방향과 MR: [W12 §2.1](../part6/w12_network_drug.qmd#w12-s2-1)
 
 ## 6) [5] Gene annotation {#w14-s4-6}
+
+![색이 있는 카드는 등급에 들어가는 근거, 흰 카드는 gene을 고를 때 보는 열. 가상의 예](../../../assets/img/w14/step5_annotation.svg){fig-align="center"}
 
 locus window 안 모든 gene에 네 가지를 붙임. 서로 입력을 주고받지 않아 동시에 돌림
 
@@ -200,6 +212,8 @@ locus window 안 모든 gene에 네 가지를 붙임. 서로 입력을 주고받
 🔗 genetic support와 약물 표적 점검: [W12 §2](../part6/w12_network_drug.qmd#w12-s2), [W12 §3](../part6/w12_network_drug.qmd#w12-s3)
 
 ## 7) [6] Scorecard와 Figure 1 {#w14-s4-7}
+
+![근거 종류를 세고, locus에 묶인 근거(보라 열)가 있어야 A나 B가 됨. NA는 세지 않음. 가상의 예](../../../assets/img/w14/step6_grades.svg){fig-align="center"}
 
 -   **질문**: 어느 gene을 실험실로 보낼까?
 -   **핵심 결정**: ⚠️ **합친 점수를 만들지 않음.** NA 때문에 gene마다 Max가 달라 합친 점수끼리는 비교가 안 됨. 대신 **독립된 근거 종류의 수**로 등급
@@ -285,10 +299,7 @@ no-go가 실패가 아님. 방향을 바꾸는 결과이고, 그 자체로 보�
 
 ## 2) 음성 결과 {#w14-s6-2}
 
-::: {.callout-tip collapse="true"}
-## 음성 결과 보고에 필요한 것
-
-"아무것도 못 찾았다"가 아니라:
+음성 결과도 완결된 결과. 단 "아무것도 못 찾았다"가 아니라 이렇게 보고:
 
 -   ✅ 가설이 틀릴 수 있을 만큼 **구체적**이었음 ("근육 cell type에 enrichment")
 -   ✅ 설계가 효과를 **검출할 수 있었음**: h² z-score, locus 수, eQTL sample 수를 명시
@@ -296,7 +307,6 @@ no-go가 실패가 아님. 방향을 바꾸는 결과이고, 그 자체로 보�
 -   ✅ 다음엔 뭘 다르게 할지 말할 수 있음
 
 "근량 signal은 근육이 아니라 뇌에 몰린다"도 완결된 결과
-:::
 
 ------------------------------------------------------------------------
 

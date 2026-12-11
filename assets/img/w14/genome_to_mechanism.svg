@@ -32,8 +32,8 @@
 <circle cx="204" cy="311.0" r="16" fill="#5B4D80"/><text x="204" y="316.0" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">3</text>
 <text x="230" y="306" font-size="14" font-weight="700" fill="#2f2740">Variant function</text>
 <text x="230" y="326" font-size="12" fill="#6b6280">What does each variant do, in that cell type?</text>
-<text x="510" y="307.5" font-size="12.5" fill="#2f2740">3 variants in type II myofibre ATAC peaks;</text>
-<text x="510" y="324.5" font-size="12.5" fill="#2f2740">no coding variant</text>
+<text x="510" y="307.5" font-size="12.5" fill="#2f2740">v2 sits in a peak open only in</text>
+<text x="510" y="324.5" font-size="12.5" fill="#2f2740">type II myofibres; no coding variant</text>
 <rect x="24" y="350" width="140" height="58" rx="9" fill="#e8f5f0" stroke="#1D9E75" stroke-width="1.4"/>
 <text x="94" y="384.0" font-size="13" font-weight="700" fill="#17694f" text-anchor="middle">gene</text>
 <rect x="176" y="350" width="680" height="58" rx="9" fill="#ffffff" stroke="#d9d4e4" stroke-width="1.2"/>
