@@ -23,7 +23,7 @@
   <text x="86" y="252" font-size="12" font-weight="700" fill="#a8401d">all four: 41</text>
   <text x="46" y="286" font-size="12" fill="#666">Joint models use complete cases.</text>
   <text x="46" y="304" font-size="12" fill="#666">You designed for 300 and will</text>
-  <text x="46" y="322" font-size="12" font-weight="700" fill="#a8401d">analyse 41.</text>
+  <text x="46" y="322" font-size="12" font-weight="700" fill="#a8401d">analyze 41.</text>
 
   <!-- ② scale imbalance -->
   <rect x="308" y="46" width="272" height="300" rx="10" fill="#ffffff" stroke="#BA7517" stroke-width="1.8"/>
@@ -63,5 +63,5 @@
   <!-- footer -->
   <rect x="24" y="362" width="832" height="52" rx="9" fill="#f7f5fa" stroke="#d8d2e4" stroke-width="1.5"/>
   <text x="48" y="384" font-size="12.5" fill="#555">✅ Often the better move is <tspan font-weight="700" fill="#4A3D6B">sequential</tspan> rather than joint integration: use each layer to filter candidates from the previous one</text>
-  <text x="48" y="404" font-size="12.5" fill="#555">(as in the prioritisation table above). It keeps your full n at every step, and every step stays interpretable.</text>
+  <text x="48" y="404" font-size="12.5" fill="#555">(as in the prioritization table above). It keeps your full n at every step, and every step stays interpretable.</text>
 </svg>

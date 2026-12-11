@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 486" width="880" height="486" font-family="Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
 <rect width="880" height="486" fill="#fcfcfb"/>
-<text x="24" y="28" font-size="15" font-weight="700" fill="#4A3D6B">Always colour by both. The middle column is the goal; the right column is the failure nobody shows.</text>
+<text x="24" y="28" font-size="15" font-weight="700" fill="#4A3D6B">Always color by both. The middle column is the goal; the right column is the failure nobody shows.</text>
 <rect x="24" y="46" width="264" height="186" rx="9" fill="#ffffff" stroke="#d8d2e4" stroke-width="1.5"/>
-<text x="40" y="68" font-size="12" font-weight="700" fill="#4A3D6B">BEFORE — coloured by donor</text>
+<text x="40" y="68" font-size="12" font-weight="700" fill="#4A3D6B">BEFORE — colored by donor</text>
 <circle cx="92.5" cy="117.2" r="2.1" fill="#4a4189" fill-opacity="0.85"/>
 <circle cx="101.8" cy="122.5" r="2.1" fill="#4a4189" fill-opacity="0.85"/>
 <circle cx="97.7" cy="122.4" r="2.1" fill="#4a4189" fill-opacity="0.85"/>
@@ -380,7 +380,7 @@
 <circle cx="177.2" cy="202.4" r="2.1" fill="#c3bde0" fill-opacity="0.85"/>
 <circle cx="176.5" cy="201.4" r="2.1" fill="#c3bde0" fill-opacity="0.85"/>
 <rect x="308" y="46" width="264" height="186" rx="9" fill="#ffffff" stroke="#1D9E75" stroke-width="2"/>
-<text x="324" y="68" font-size="12" font-weight="700" fill="#4A3D6B">GOOD — coloured by donor</text>
+<text x="324" y="68" font-size="12" font-weight="700" fill="#4A3D6B">GOOD — colored by donor</text>
 <circle cx="385.1" cy="134.7" r="2.1" fill="#4a4189" fill-opacity="0.85"/>
 <circle cx="403.4" cy="145.0" r="2.1" fill="#4a4189" fill-opacity="0.85"/>
 <circle cx="395.4" cy="144.7" r="2.1" fill="#4a4189" fill-opacity="0.85"/>
@@ -1138,7 +1138,7 @@
 <circle cx="772.3" cy="123.5" r="2.1" fill="#c3bde0" fill-opacity="0.85"/>
 <text x="608" y="223" font-size="11" font-weight="700" fill="#D85A30">✅ donors mixed — looks identical</text>
 <rect x="24" y="248" width="264" height="186" rx="9" fill="#ffffff" stroke="#d8d2e4" stroke-width="1.5"/>
-<text x="40" y="270" font-size="12" font-weight="700" fill="#4A3D6B">BEFORE — coloured by cell type</text>
+<text x="40" y="270" font-size="12" font-weight="700" fill="#4A3D6B">BEFORE — colored by cell type</text>
 <circle cx="92.5" cy="319.2" r="2.1" fill="#185FA5" fill-opacity="0.85"/>
 <circle cx="101.8" cy="324.5" r="2.1" fill="#185FA5" fill-opacity="0.85"/>
 <circle cx="97.7" cy="324.4" r="2.1" fill="#185FA5" fill-opacity="0.85"/>
@@ -1517,7 +1517,7 @@
 <circle cx="176.5" cy="403.4" r="2.1" fill="#D85A30" fill-opacity="0.85"/>
 <text x="40" y="425" font-size="11" font-weight="700" fill="#8A7FA3">cells cluster by donor, not biology</text>
 <rect x="308" y="248" width="264" height="186" rx="9" fill="#ffffff" stroke="#1D9E75" stroke-width="2"/>
-<text x="324" y="270" font-size="12" font-weight="700" fill="#4A3D6B">GOOD — coloured by cell type</text>
+<text x="324" y="270" font-size="12" font-weight="700" fill="#4A3D6B">GOOD — colored by cell type</text>
 <circle cx="385.1" cy="336.7" r="2.1" fill="#185FA5" fill-opacity="0.85"/>
 <circle cx="403.4" cy="347.0" r="2.1" fill="#185FA5" fill-opacity="0.85"/>
 <circle cx="395.4" cy="346.7" r="2.1" fill="#185FA5" fill-opacity="0.85"/>
@@ -2275,5 +2275,5 @@
 <circle cx="772.3" cy="325.5" r="2.1" fill="#D85A30" fill-opacity="0.85"/>
 <text x="608" y="425" font-size="11" font-weight="700" fill="#D85A30">❌ red merged away into another type</text>
 <rect x="24" y="444" width="832" height="34" rx="8" fill="#fbeee8" stroke="#D85A30" stroke-width="1.5"/>
-<text x="48" y="466" font-size="12.5" fill="#a05a3f">⚠️ Both right-hand panels look beautifully mixed <tspan font-weight="700" fill="#a8401d">by donor</tspan>. Only the cell-type colouring reveals that a disease-specific population was erased.</text>
+<text x="48" y="466" font-size="12.5" fill="#a05a3f">⚠️ Both right-hand panels look beautifully mixed <tspan font-weight="700" fill="#a8401d">by donor</tspan>. Only the cell-type coloring reveals that a disease-specific population was erased.</text>
 </svg>

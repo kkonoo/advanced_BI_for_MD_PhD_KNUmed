@@ -3,7 +3,7 @@
 <rect x="0" y="0" width="880" height="488" fill="#fcfcfb"/>
 <text x="24" y="28" font-size="15" fill="#4A3D6B" font-weight="700">A variant in the target gene works like a trial that started at conception.</text>
 <rect x="24" y="46" width="832" height="134" rx="10" fill="#ffffff" stroke="#d8d2e4" stroke-width="1.5"/>
-<text x="44" y="70" font-size="13.5" fill="#4A3D6B" font-weight="700">① Randomised trial</text>
+<text x="44" y="70" font-size="13.5" fill="#4A3D6B" font-weight="700">① Randomized trial</text>
 <circle cx="66" cy="98" r="3.6" fill="#a79dc0"/>
 <path d="M59.6 110.3 Q59.6 102.8 66 102.8 Q72.4 102.8 72.4 110.3 Z" fill="#a79dc0" stroke="none" stroke-width="1.2"/>
 <circle cx="84" cy="98" r="3.6" fill="#a79dc0"/>
@@ -19,7 +19,7 @@
 <text x="84" y="154" font-size="12.5" fill="#4A3D6B" font-weight="700" text-anchor="middle">patients</text>
 <line x1="120" y1="120" x2="152" y2="120" stroke="#8A7FA3" stroke-width="1.4" marker-end="url(#arr)"/>
 <rect x="158" y="98" width="144" height="44" rx="8" fill="#f6f4f9" stroke="#d8d2e4" stroke-width="1.2"/>
-<text x="230" y="116" font-size="12" fill="#4A3D6B" font-weight="700" text-anchor="middle">randomised by</text>
+<text x="230" y="116" font-size="12" fill="#4A3D6B" font-weight="700" text-anchor="middle">randomized by</text>
 <text x="230" y="133" font-size="12" fill="#4A3D6B" font-weight="700" text-anchor="middle">the investigator</text>
 <path d="M302 120 C324 120 320 105.0 340 105.0" fill="none" stroke="#8A7FA3" stroke-width="1.4" marker-end="url(#arr)"/>
 <path d="M302 120 C324 120 320 150.0 340 150.0" fill="none" stroke="#8A7FA3" stroke-width="1.4" marker-end="url(#arr)"/>
@@ -37,7 +37,7 @@
 <text x="787" y="116" font-size="12" fill="#4A3D6B" font-weight="700" text-anchor="middle">compare</text>
 <text x="787" y="133" font-size="12" fill="#4A3D6B" font-weight="700" text-anchor="middle">outcomes</text>
 <rect x="24" y="192" width="832" height="134" rx="10" fill="#ffffff" stroke="#d8d2e4" stroke-width="1.5"/>
-<text x="44" y="216" font-size="13.5" fill="#4A3D6B" font-weight="700">② Mendelian randomisation</text>
+<text x="44" y="216" font-size="13.5" fill="#4A3D6B" font-weight="700">② Mendelian randomization</text>
 <text x="234.6" y="216" font-size="12" fill="#8A7FA3">no lifestyle confounding: the allele was assigned before any of it</text>
 <circle cx="66" cy="244" r="3.6" fill="#a79dc0"/>
 <path d="M59.6 256.3 Q59.6 248.8 66 248.8 Q72.4 248.8 72.4 256.3 Z" fill="#a79dc0" stroke="none" stroke-width="1.2"/>

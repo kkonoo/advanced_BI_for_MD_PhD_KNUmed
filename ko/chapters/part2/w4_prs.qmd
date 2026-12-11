@@ -281,7 +281,7 @@ library(here)
 
 prs <- read_tsv(here("rawdata", "prs_scores.tsv"))
 
-# Standardise so the score reads as SD units — always do this before reporting
+# Standardize so the score reads as SD units — always do this before reporting
 prs <- prs |> mutate(PRS_z = as.numeric(scale(PRS)))
 ```
 
@@ -292,7 +292,7 @@ import numpy as np, pandas as pd
 
 prs = pd.read_csv("rawdata/prs_scores.tsv", sep="\t")
 
-# Standardise so the score reads as SD units — always do this before reporting
+# Standardize so the score reads as SD units — always do this before reporting
 prs["PRS_z"] = (prs.PRS - prs.PRS.mean()) / prs.PRS.std()
 ```
 

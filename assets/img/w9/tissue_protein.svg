@@ -81,7 +81,7 @@
   <rect x="416.0" y="200.0" width="38.0" height="20.0" rx="2" fill="#4A3D6B" fill-opacity="0.1"/>
   <rect x="456.0" y="200.0" width="38.0" height="20.0" rx="2" fill="#4A3D6B" fill-opacity="0.1"/>
   <rect x="496.0" y="200.0" width="38.0" height="20.0" rx="2" fill="#4A3D6B" fill-opacity="0.8"/>
-  <text x="395.0" y="236.0" font-size="10" fill="#D85A30" font-weight="700" text-anchor="middle">tumour</text>
+  <text x="395.0" y="236.0" font-size="10" fill="#D85A30" font-weight="700" text-anchor="middle">tumor</text>
   <text x="435.0" y="236.0" font-size="10" fill="#1D9E75" font-weight="700" text-anchor="middle">CD8 T</text>
   <text x="475.0" y="236.0" font-size="10" fill="#185FA5" font-weight="700" text-anchor="middle">Mφ</text>
   <text x="515.0" y="236.0" font-size="10" fill="#534AB7" font-weight="700" text-anchor="middle">B</text>
@@ -89,11 +89,11 @@
   <text x="476.0" y="105.0" font-size="9.5" fill="#a8401d" font-weight="700" text-anchor="middle">spill</text>
   <text x="325.0" y="270.0" font-size="10.5" fill="#8A7FA3">mean intensity per segmented cell</text>
   <text x="325.0" y="296.0" font-size="11.5" fill="#666">PanCK on a macrophage = spillover</text>
-  <text x="325.0" y="312.0" font-size="11.5" fill="#a8401d" font-weight="700">from the tumour cell next door</text>
+  <text x="325.0" y="312.0" font-size="11.5" fill="#a8401d" font-weight="700">from the tumor cell next door</text>
   <path d="M575 186 L580 186" stroke="#b9b0cc" stroke-width="2"/>
   <path d="M588 186 l-9 -5 v10 z" fill="#b9b0cc"/>
   <rect x="590" y="46" width="266" height="280" rx="10" fill="#ffffff" stroke="#d8d2e4" stroke-width="1.5"/>
-  <text x="608.0" y="72.0" font-size="13" fill="#4A3D6B" font-weight="700">③ Neighbourhoods</text>
+  <text x="608.0" y="72.0" font-size="13" fill="#4A3D6B" font-weight="700">③ Neighborhoods</text>
   <text x="608.0" y="90.0" font-size="10.5" fill="#8A7FA3">the W8 step, with proteins</text>
   <rect x="603" y="100" width="240" height="142" rx="6" fill="#fbfaf8" stroke="#eeeaf3"/>
   <circle cx="778.2" cy="151.7" r="2.8" fill="#d9d3e3" fill-opacity="0.9" stroke="none" stroke-width="1"/>
@@ -521,10 +521,10 @@
   <rect x="623.0" y="107.0" width="44.0" height="14.0" rx="3" fill="#ffffff" fill-opacity="0.9"/>
   <rect x="725.0" y="107.0" width="36.0" height="14.0" rx="3" fill="#ffffff" fill-opacity="0.9"/>
   <text x="795.0" y="168.0" font-size="10" fill="#4A3D6B" font-weight="700" text-anchor="middle">TLS</text>
-  <text x="645.0" y="118.0" font-size="10" fill="#D85A30" font-weight="700" text-anchor="middle">tumour</text>
+  <text x="645.0" y="118.0" font-size="10" fill="#D85A30" font-weight="700" text-anchor="middle">tumor</text>
   <text x="743.0" y="118.0" font-size="10" fill="#4A3D6B" font-weight="700" text-anchor="middle">front</text>
   <circle cx="612.0" cy="258.0" r="4" fill="#D85A30" fill-opacity="0.9" stroke="none" stroke-width="1"/>
-  <text x="620.0" y="262.0" font-size="9.5" fill="#555">tumour</text>
+  <text x="620.0" y="262.0" font-size="9.5" fill="#555">tumor</text>
   <circle cx="660.0" cy="258.0" r="4" fill="#1D9E75" fill-opacity="0.9" stroke="none" stroke-width="1"/>
   <text x="668.0" y="262.0" font-size="9.5" fill="#555">CD8 T</text>
   <circle cx="706.0" cy="258.0" r="4" fill="#185FA5" fill-opacity="0.9" stroke="none" stroke-width="1"/>
@@ -533,7 +533,7 @@
   <text x="746.0" y="262.0" font-size="9.5" fill="#555">B</text>
   <circle cx="762.0" cy="258.0" r="4" fill="#d9d3e3" fill-opacity="0.9" stroke="none" stroke-width="1"/>
   <text x="770.0" y="262.0" font-size="9.5" fill="#555">stroma</text>
-  <text x="608.0" y="296.0" font-size="11.5" fill="#666">Same neighbourhood analysis as W8,</text>
+  <text x="608.0" y="296.0" font-size="11.5" fill="#666">Same neighborhood analysis as W8,</text>
   <text x="608.0" y="312.0" font-size="11.5" fill="#0F6E56" font-weight="700">with the effector proteins themselves</text>
   <rect x="24" y="338" width="832" height="70" rx="8" fill="#fbf7ee" stroke="#e5d3b3" stroke-width="1.5"/>
   <text x="48.0" y="362.0" font-size="12.5" fill="#7a5f2a" font-weight="700">⚠️ Still affinity: every marker is an antibody. Validate each one in your tissue and fixation (§3.1, now on a slide).</text>

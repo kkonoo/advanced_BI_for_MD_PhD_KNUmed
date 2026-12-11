@@ -17,7 +17,7 @@ By the end of this chapter you should be able to:
 -   ⚠️ Distinguish **execution depth** from **judgment depth**, and say which one this course is for
 -   Trace one clinical question through all eight omics layers of the semester
 -   ⚠️ Name the point in a study after which design mistakes become unrecoverable
--   Recognise batch–group confounding from a sample layout alone
+-   Recognize batch–group confounding from a sample layout alone
 -   Say what a fresh, frozen, or FFPE specimen can and cannot become
 -   Set up an R project that still runs in three years
 :::
@@ -77,7 +77,7 @@ Your analyst can tell you the pseudobulk model converged. They cannot tell you t
 -   ✅ **You** know whether a 2% absolute risk difference changes management
 -   ❌ Nobody can supply that for you, and no method compensates for its absence
 
-The gap this course closes is not a coding gap but a **vocabulary gap**. The aim is enough vocabulary to ask the right question and recognise a wrong answer.
+The gap this course closes is not a coding gap but a **vocabulary gap**. The aim is enough vocabulary to ask the right question and recognize a wrong answer.
 :::
 
 ------------------------------------------------------------------------
@@ -111,7 +111,7 @@ The semester is not a tour of techniques. It is one question, pursued downward u
 |  | W10 | Clinical proteomics & biomarkers | limma, MSstats |
 | **Integration** | W11 | Multi-omics integration | MOFA+, mixOmics |
 |  | W12 | Network analysis & drug targets | STRING, igraph |
-| **Capstone** | W13 | Interpretation & visualisation | ggplot2, Quarto |
+| **Capstone** | W13 | Interpretation & visualization | ggplot2, Quarto |
 |  | W14 | Individual project design | — |
 :::
 
@@ -164,7 +164,7 @@ Ask these before a single specimen is collected.
 The thing you can independently repeat. Usually **the patient**, not the cell, not the well, not the technical replicate.
 
 -   ⚠️ 30,000 cells from 3 patients is **n = 3**
--   ⚠️ Two aliquots of the same tumour is **n = 1**
+-   ⚠️ Two aliquots of the same tumor is **n = 1**
 
 **② What is the comparison, exactly?**
 
@@ -179,7 +179,7 @@ Everything that tracks with your grouping is a rival explanation: collection sit
 
 ## 3) Batch effects and confounding {#w1-s3-3}
 
-![Both layouts cost the same. Only one of them can be analysed.](/assets/img/w1/batch_design.svg){fig-align="center"}
+![Both layouts cost the same. Only one of them can be analyzed.](/assets/img/w1/batch_design.svg){fig-align="center"}
 
 ::: {.callout-important collapse="true"}
 ## Limits of batch correction

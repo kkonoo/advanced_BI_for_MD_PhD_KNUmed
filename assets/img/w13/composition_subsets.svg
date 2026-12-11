@@ -6,11 +6,11 @@
 <rect x="24" y="46" width="400" height="38" rx="10" fill="#fbeee8"/>
 <rect x="24" y="74" width="400" height="10" fill="#fbeee8"/>
 <text x="48" y="71" font-size="13.5" fill="#a8401d" font-weight="700">❌ Same template again</text>
-<text x="400" y="71" font-size="11.5" fill="#b58272" text-anchor="end">colour still on condition</text>
+<text x="400" y="71" font-size="11.5" fill="#b58272" text-anchor="end">color still on condition</text>
 <rect x="456" y="46" width="400" height="440" rx="10" fill="#ffffff" stroke="#1D9E75" stroke-width="2"/>
 <rect x="456" y="46" width="400" height="38" rx="10" fill="#e8f5f0"/>
 <rect x="456" y="74" width="400" height="10" fill="#e8f5f0"/>
-<text x="480" y="71" font-size="13.5" fill="#0F6E56" font-weight="700">✅ Colour on the subsets</text>
+<text x="480" y="71" font-size="13.5" fill="#0F6E56" font-weight="700">✅ Color on the subsets</text>
 <text x="832" y="71" font-size="11.5" fill="#7fa89a" text-anchor="end">conditions side by side</text>
 <text x="174" y="112" font-size="9.5" fill="#333">dataset</text>
 <rect x="212.0" y="103.0" width="11.0" height="11.0" fill="#2F6DB0"/><text x="227" y="112" font-size="9" fill="#333">Infected</text>
@@ -106,8 +106,8 @@
 <text x="480" y="400" font-size="11.5" fill="#3d7a68">Proliferating + immature: 15% → 44% of neutrophils.</text>
 <text x="480" y="417" font-size="11.5" fill="#3d7a68">Stages have an order, so one hue: darker = less mature.</text>
 <text x="480" y="434" font-size="11.5" fill="#3d7a68">Bands between the columns show which share grew.</text>
-<text x="480" y="451" font-size="11.5" fill="#0F6E56" font-weight="700">Colour now marks what the question is about.</text>
+<text x="480" y="451" font-size="11.5" fill="#0F6E56" font-weight="700">Color now marks what the question is about.</text>
 <rect x="24" y="498" width="832" height="56" rx="9" fill="#f7f5fa" stroke="#d8d2e4" stroke-width="1.5"/>
-<text x="48" y="520" font-size="12.5" fill="#555">💡 Same kind of data as the cell-type figure, a different question, so a different layout: <tspan font-weight="700" fill="#4A3D6B">colour goes to what you compare</tspan>.</text>
+<text x="48" y="520" font-size="12.5" fill="#555">💡 Same kind of data as the cell-type figure, a different question, so a different layout: <tspan font-weight="700" fill="#4A3D6B">color goes to what you compare</tspan>.</text>
 <text x="48" y="540" font-size="12.5" fill="#555">⚠️ Only 13 Control neutrophils are proliferating. A fold that rests on a handful of cells needs a per-animal check (e.g. FACS).</text>
 </svg>

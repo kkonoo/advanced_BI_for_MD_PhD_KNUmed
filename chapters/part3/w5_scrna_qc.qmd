@@ -24,7 +24,7 @@ By the end of this chapter you should be able to:
 -   ⚠️ Read a knee plot and a QC scatter, and name the population each threshold deletes
 -   Explain how a doublet detector works, and which doublets no detector can see
 -   ⚠️ Read a UMAP responsibly, and say what its distances do and do not mean
--   ⚠️ Say which version of the matrix (raw, normalised, scaled, batch-corrected) each step should use
+-   ⚠️ Say which version of the matrix (raw, normalized, scaled, batch-corrected) each step should use
 -   ⚠️ Explain why per-cell differential expression across conditions is invalid, and what pseudobulk does instead
 :::
 
@@ -52,7 +52,7 @@ Single cell is expensive –\> Be specific! Bulk can be enough in many cases
 
 **✅ Single cell is right for:**
 
--   **Discovering or characterising populations**, including rare ones
+-   **Discovering or characterizing populations**, including rare ones
 -   **Composition**: which cell types shifted in disease
 -   **Cell-type-specific effects**: a gene up in one cell type and down in another, invisible in bulk
 -   **Continuous states**: activation, exhaustion, differentiation, where discrete labels fail
@@ -97,9 +97,9 @@ Every platform trades depth for cells, or cells for depth.
 
 ![](/assets/img/w5/three_vs_five_prime.svg){fig-align="center"}
 
--   ✅ **Most single-cell data is 3′**, including most public atlases. 5′ is the choice when you need clonotypes: T/B cells, tumour immunology, autoimmunity, vaccine responses
+-   ✅ **Most single-cell data is 3′**, including most public atlases. 5′ is the choice when you need clonotypes: T/B cells, tumor immunology, autoimmunity, vaccine responses
 -   ⚠️ For gene counting the two are broadly similar, but **not interchangeable within one comparison**. 3′ and 5′ samples mixed in one study are a batch effect by design
--   💡 For fixed or FFPE samples there is a third route: probe-based kits (10x Flex) that hybridise probes instead of capturing the poly(A) tail
+-   💡 For fixed or FFPE samples there is a third route: probe-based kits (10x Flex) that hybridize probes instead of capturing the poly(A) tail
 -   The bead drawn in §3.2 is a 5′ bead; note the TSO at its end
 
 ## 3) Cells vs nuclei {#w5-s2-2}
@@ -112,7 +112,7 @@ scRNA-seq needs **fresh**, viable tissue dissociated into intact cells
 |   | scRNA-seq | snRNA-seq |
 |--------------------------|:---------------------:|:---------------------:|
 | Frozen / archived tissue | ❌ needs fresh | ✅ |
-| Large or fragile cells (neurons, adipocytes, myofibres, cardiomyocytes) | ❌ lost in dissociation | ✅ |
+| Large or fragile cells (neurons, adipocytes, myofibers, cardiomyocytes) | ❌ lost in dissociation | ✅ |
 | Dissociation stress response | ⚠️ yes: *FOS*, *JUN*, heat-shock genes induced by the protocol | ✅ minimal |
 | Cytoplasmic transcripts | ✅ captured | ❌ missed |
 | Intronic reads | low | high; nuclei are rich in unspliced pre-mRNA |
@@ -189,7 +189,7 @@ Cells that burst during dissociation and loading release their mRNA into the sus
 
 ![](/assets/img/w5/ambient_rna.svg){fig-align="center"}
 
--   **What it looks like**: markers of the most abundant or most fragile cell type at low level in **every** cluster (haemoglobin genes in every cell of a bloody sample, *ALB* in the immune cells of a liver)
+-   **What it looks like**: markers of the most abundant or most fragile cell type at low level in **every** cluster (hemoglobin genes in every cell of a bloody sample, *ALB* in the immune cells of a liver)
 -   **Why it matters**: false co-expression, blurred cluster boundaries, and ⚠️ false DE when one condition releases more soup (diseased, necrotic tissue usually does)
 
 ⚠️ **every droplet-based protocol** has it, and **snRNA-seq the most** (isolating nuclei lyses every cell)
@@ -262,13 +262,13 @@ Two cells in one droplet share a barcode and look like **one cell with a hybrid 
 **DoubletFinder: the logic in four steps**
 
 1.  **Simulate**: make artificial doublets by averaging the profiles of random pairs of real cells (`pN`, default 25% of the merged data)
-2.  **Embed together**: real + artificial cells → normalise, HVGs, PCA
-3.  **Count fake neighbours**: for each real cell, **pANN** = the **p**roportion of **a**rtificial doublets among its **n**earest **n**eighbours. A real doublet sits among the fakes, so its pANN is high
+2.  **Embed together**: real + artificial cells → normalize, HVGs, PCA
+3.  **Count fake neighbors**: for each real cell, **pANN** = the **p**roportion of **a**rtificial doublets among its **n**earest **n**eighbours. A real doublet sits among the fakes, so its pANN is high
 4.  **Threshold**: rank by pANN and call the top *n* as doublets, where *n* = expected rate × cells, reduced by the homotypic fraction it cannot see (`modelHomotypic()`)
 
-The one parameter that matters is **pK**, the neighbourhood size. DoubletFinder sweeps it and keeps the value at which pANN is most **bimodal** (singlets low, doublets high), as scored by BCmvn (mean–variance-normalised bimodality coefficient).
+The one parameter that matters is **pK**, the neighborhood size. DoubletFinder sweeps it and keeps the value at which pANN is most **bimodal** (singlets low, doublets high), as scored by BCmvn (mean–variance-normalized bimodality coefficient).
 
-💡 A clearly bimodal pANN distribution is your evidence that the call works. A unimodal one means doublets are not separable at that neighbourhood size.
+💡 A clearly bimodal pANN distribution is your evidence that the call works. A unimodal one means doublets are not separable at that neighborhood size.
 
 ::: {.panel-tabset group="lang"}
 
@@ -284,7 +284,7 @@ seu <- UpdateSeuratObject(LoadData("pbmc3k")) |>
   FindNeighbors(dims = 1:10, verbose = FALSE) |> FindClusters(resolution = 0.5, verbose = FALSE)
 seu$sample_id <- "pbmc3k"
 
-# one sample at a time, after permissive QC, normalisation, PCA and a rough clustering
+# one sample at a time, after permissive QC, normalization, PCA and a rough clustering
 sweep <- paramSweep(seu, PCs = 1:10, sct = FALSE)
 bcmvn <- find.pK(summarizeSweep(sweep, GT = FALSE))
 pK    <- as.numeric(as.character(bcmvn$pK[which.max(bcmvn$BCmetric)]))
@@ -307,7 +307,7 @@ import scanpy as sc
 ad = sc.datasets.pbmc3k()
 ad.obs["sample_id"] = "pbmc3k"
 
-# Scrublet — the same idea in Python: simulate doublets, score each cell by its simulated neighbours
+# Scrublet — the same idea in Python: simulate doublets, score each cell by its simulated neighbors
 rate = 0.008 * ad.n_obs / 1000                      # ~0.8% per 1,000 cells (10x)
 sc.pp.scrublet(ad, expected_doublet_rate=rate)
 # → new obs columns doublet_score and predicted_doublet
@@ -325,7 +325,7 @@ Same core idea (artificial doublets, and where real cells sit among them), diffe
 +=====================+================================================+===================================================================================================================================+
 | Artificial doublets | random pairs                                   | random, **or between clusters**, focused on the heterotypic ones that matter                                                     |
 +---------------------+------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------+
-| Score               | one statistic (pANN) at one neighbourhood size | gradient-boosted classifier on kNN features at several sizes + library size, detected genes, co-expression; retrained iteratively |
+| Score               | one statistic (pANN) at one neighborhood size | gradient-boosted classifier on kNN features at several sizes + library size, detected genes, co-expression; retrained iteratively |
 +---------------------+------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------+
 | Parameters          | pK sweep; expected *n* set by hand             | threshold set automatically from the expected rate and misclassification                                                          |
 +---------------------+------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------------+
@@ -408,7 +408,7 @@ After QC: **thousands of cells** × \~20,000 genes, mostly zeros
 +-----------------+--------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------+--------------------------+
 | Step            | What it does                                                       | Why                                                                                                                 | Seurat                   |
 +=================+====================================================================+=====================================================================================================================+==========================+
-| **Normalise**   | divide by the cell's total UMIs, × 10,000, then log(1 + x)         | capture efficiency differs several-fold between cells for purely technical reasons; the log reduces the effect of a few huge values | `NormalizeData()`        |
+| **Normalize**   | divide by the cell's total UMIs, × 10,000, then log(1 + x)         | capture efficiency differs several-fold between cells for purely technical reasons; the log reduces the effect of a few huge values | `NormalizeData()`        |
 +-----------------+--------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------+--------------------------+
 | **Select HVGs** | keep \~2,000 genes whose variance exceeds what their mean predicts | most genes are flat or noise; HVGs carry the cell-type signal                                                       | `FindVariableFeatures()` |
 +-----------------+--------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------+--------------------------+
@@ -416,12 +416,12 @@ After QC: **thousands of cells** × \~20,000 genes, mostly zeros
 +-----------------+--------------------------------------------------------------------+---------------------------------------------------------------------------------------------------------------------+--------------------------+
 
 ::: {.callout-note collapse="true"}
-💡 Alternatives: **SCTransform** (Pearson residuals from a regularised negative binomial model, all three steps in one) and **scran** pooled size factors. A large benchmark found the plain shifted log + [**PCA does**]{.underline} as well as or better than the sophisticated options (Ahlmann-Eltze & Huber 2023)\
+💡 Alternatives: **SCTransform** (Pearson residuals from a regularized negative binomial model, all three steps in one) and **scran** pooled size factors. A large benchmark found the plain shifted log + [**PCA does**]{.underline} as well as or better than the sophisticated options (Ahlmann-Eltze & Huber 2023)\
 ⚠️ `ScaleData(vars.to.regress = ...)` can regress out mito %, depth or cell-cycle score. Use sparingly: if the "nuisance" is correlated with biology (cycling cells in a proliferative disease), you regress out the biology too\
 ⚠️ Three versions of the same matrix now sit side by side. §5.1 depends on knowing which is which:
 
 -   `counts`: raw UMIs
--   `data`: log-normalised
+-   `data`: log-normalized
 -   `scale.data`: z-scores, HVGs only
 :::
 
@@ -430,7 +430,7 @@ After QC: **thousands of cells** × \~20,000 genes, mostly zeros
 2,000 HVGs → **10–50 principal components**. Each PC is a weighted combination of genes that move together: a *program*, not a gene.
 
 -   **Denoising**: single genes are noisy, correlated programs are not. Top PCs carry biology, later ones mostly noise
--   **Speed**: everything downstream (neighbours, clustering, UMAP, batch correction) runs on PCs, not genes
+-   **Speed**: everything downstream (neighbors, clustering, UMAP, batch correction) runs on PCs, not genes
 -   **How many?** `ElbowPlot()` shows where the variance explained flattens. Results are fairly stable across 10–50; err high rather than low, since a rare population can live in PC 25
 
 ✅ **Check what drives the top PCs.** If PC1 tracks `nCount_RNA` or `percent.mt`, your main axis of variation is technical, so go back to QC. `VizDimLoadings()` shows the genes\
@@ -444,9 +444,9 @@ With several samples, cells often group by **donor or batch** before cell type. 
 -   **scVI**: learns a new latent space [from raw counts]{.underline}, with batch as a covariate
 -   **Seurat CCA / RPCA**: anchors matched cells between datasets
 
-The corrected embedding is then used for neighbours, clustering and UMAP.
+The corrected embedding is then used for neighbors, clustering and UMAP.
 
-✅ **Check first whether you need it.** Colour the uncorrected UMAP by sample. If cell types already mix across samples, skip it\
+✅ **Check first whether you need it.** Color the uncorrected UMAP by sample. If cell types already mix across samples, skip it\
 ⚠️ **Corrected values are for grouping cells, not for testing genes.** DE goes back to raw counts, with donor in the model (§5.1)\
 ⚠️ Over-correction can erase a disease-specific state (🔗 [W6 §1](w6_scrna_dynamics.qmd#w6-s1))
 
@@ -506,13 +506,13 @@ scVI is the first member of a family (the **scvi-tools** library). All share one
 
 ![](/assets/img/w5/knn_graph.svg){fig-align="center"}
 
--   **Neighbours**: for each cell, the *k* cells closest to it in PC space (Euclidean distance on the top PCs)
--   **kNN graph**: cells are nodes; each cell is linked to its *k* neighbours. Seurat then reweights each link by how many neighbours the two cells **share** (SNN graph), which reduces the influence of outliers
+-   **Neighbors**: for each cell, the *k* cells closest to it in PC space (Euclidean distance on the top PCs)
+-   **kNN graph**: cells are nodes; each cell is linked to its *k* neighbors. Seurat then reweights each link by how many neighbors the two cells **share** (SNN graph), which reduces the influence of outliers
 -   **Why a graph**: cell populations are rarely round blobs. A graph follows the shape of the data, including elongated, branching and continuous populations, and scales to millions of cells
 
 ⚠️ "kNN clustering" is a misnomer. kNN only **builds** the graph; clustering (next) **cuts** it into communities. Nor is it *k*-means, which needs the number of clusters in advance and assumes round clusters.
 
-⚠️ *k* sets the scale (`k.param = 20` in Seurat, `n_neighbors = 15` in scanpy). Small *k* gives fine local structure and more fragments. Large *k* gives a smoother graph, and a population with fewer cells than *k* cannot be its own neighbourhood, so its members link outside it.
+⚠️ *k* sets the scale (`k.param = 20` in Seurat, `n_neighbors = 15` in scanpy). Small *k* gives fine local structure and more fragments. Large *k* gives a smoother graph, and a population with fewer cells than *k* cannot be its own neighborhood, so its members link outside it.
 
 ## 2) clustering {#w5-s4-2}
 
@@ -520,10 +520,10 @@ scVI is the first member of a family (the **scvi-tools** library). All share one
 
 ### ① leiden vs. louvain
 
-Concept only: recognise the names and know what they optimise; no need to implement them.
+Concept only: recognize the names and know what they optimize; no need to implement them.
 
--   Both are **community detection**: divide the graph into groups whose cells are more densely linked to each other than chance would predict (maximising **modularity**)
--   **Louvain** (2008): greedily move each cell into the neighbouring community that most improves modularity; collapse each community into one node; repeat
+-   Both are **community detection**: divide the graph into groups whose cells are more densely linked to each other than chance would predict (maximizing **modularity**)
+-   **Louvain** (2008): greedily move each cell into the neighboring community that most improves modularity; collapse each community into one node; repeat
 -   ⚠️ Known flaw: it can return **badly connected or even disconnected** communities, that is, a ‘cluster’ whose pieces are not linked in the graph
 -   **Leiden** (2019): adds a refinement step that guarantees every community is internally connected; also faster
 -   Defaults: scanpy uses Leiden. Seurat `FindClusters()` uses Louvain (`algorithm = 1`); Leiden is `algorithm = 4`
@@ -560,18 +560,18 @@ Clusters can equally reflect:
 
 ## 3) UMAP {#w5-s4-3}
 
-> a non-linear projection of tens of dimensions into two. It preserves local neighbourhoods reasonably and global structure badly.
+> a non-linear projection of tens of dimensions into two. It preserves local neighborhoods reasonably and global structure badly.
 
 ![](/assets/img/w5/dimred_compare.svg){fig-align="center"}
 
 Why UMAP became the default for complex tissue:
 
 -   **It lays out the same kNN graph as clustering** (§4.1), so its islands usually agree with your clusters
--   **Strong pull between neighbours** gives compact islands with clear gaps, where t-SNE spreads groups evenly over a round cloud
+-   **Strong pull between neighbors** gives compact islands with clear gaps, where t-SNE spreads groups evenly over a round cloud
 -   **It starts from the graph's own (spectral) layout**, not random positions, so related populations tend to land near each other and reruns look alike
 -   **Fast**: millions of cells, where t-SNE is slow
 
-⚠️ The t-distribution is not what makes t-SNE look round. Its heavy tail is in fact what lets t-SNE separate groups at all. The rounder, looser look comes from a **weaker pull between neighbours**, and the arbitrary arrangement from the **random start**. Start t-SNE from PCA and strengthen the pull, and it looks UMAP-like.
+⚠️ The t-distribution is not what makes t-SNE look round. Its heavy tail is in fact what lets t-SNE separate groups at all. The rounder, looser look comes from a **weaker pull between neighbors**, and the arbitrary arrangement from the **random start**. Start t-SNE from PCA and strengthen the pull, and it looks UMAP-like.
 
 ::: {.callout-note collapse="true"}
 ## Caveats in reading a UMAP
@@ -592,9 +592,9 @@ A UMAP is a **picture** of your data, not a **measurement** of it. Any claim tha
 +=============+==========+================================================================================================+==============================================================+
 | **PCA**     | 1901     | global, linear structure; distances meaningful                                                 | input to everything downstream; too crude to *view* clusters |
 +-------------+----------+------------------------------------------------------------------------------------------------+--------------------------------------------------------------+
-| **t-SNE**   | 2008     | local neighbourhoods; global layout arbitrary                                                  | the standard before UMAP; slower                             |
+| **t-SNE**   | 2008     | local neighborhoods; global layout arbitrary                                                  | the standard before UMAP; slower                             |
 +-------------+----------+------------------------------------------------------------------------------------------------+--------------------------------------------------------------+
-| **UMAP**    | 2018     | local neighbourhoods, some global structure; fast                                              | the current default                                          |
+| **UMAP**    | 2018     | local neighborhoods, some global structure; fast                                              | the current default                                          |
 +-------------+----------+------------------------------------------------------------------------------------------------+--------------------------------------------------------------+
 | **PHATE**   | 2019     | continuous transitions and branches                                                            | development, differentiation                                 |
 +-------------+----------+------------------------------------------------------------------------------------------------+--------------------------------------------------------------+
@@ -603,7 +603,7 @@ A UMAP is a **picture** of your data, not a **measurement** of it. Any claim tha
 | **PaCMAP**  | 2021     | a balance of local and global structure                                                        | general-purpose; less common in single-cell papers so far    |
 +-------------+----------+------------------------------------------------------------------------------------------------+--------------------------------------------------------------+
 
-💡 UMAP's reputation for better global structure than t-SNE comes mostly from its **initialisation**, not the algorithm; t-SNE started from PCA does about as well (Kobak & Linderman 2021)
+💡 UMAP's reputation for better global structure than t-SNE comes mostly from its **initialization**, not the algorithm; t-SNE started from PCA does about as well (Kobak & Linderman 2021)
 
 ⚠️ Every one of them is still a 2D picture. The newer methods trade one distortion for another; none turns 2D distance into a measurement (Chari & Pachter 2023)
 :::
@@ -633,24 +633,24 @@ By now each cell carries several versions of its expression (§3.4). Testing on 
 | **Raw UMI counts**\                       | `counts` layer (Seurat), `.layers["counts"]` (scanpy)                                     | **pseudobulk DE** (§5.3), any count model                | comparing cells directly (depth differs)                 |
 | (or ambient-corrected)                    |                                                                                           |                                                          |                                                          |
 +-------------------------------------------+-------------------------------------------------------------------------------------------+----------------------------------------------------------+----------------------------------------------------------+
-| **Log-normalised**                        | `data` layer (Seurat), `.X` after `normalize_total` + `log1p` (scanpy)                    | cluster markers within one dataset (§5.2), feature plots | condition comparisons with cells as *n*                  |
+| **Log-normalized**                        | `data` layer (Seurat), `.X` after `normalize_total` + `log1p` (scanpy)                    | cluster markers within one dataset (§5.2), feature plots | condition comparisons with cells as *n*                  |
 +-------------------------------------------+-------------------------------------------------------------------------------------------+----------------------------------------------------------+----------------------------------------------------------+
 | **Scaled (z-scores)**                     | `scale.data` layer (Seurat), `.X` after `sc.pp.scale` (scanpy)                            | PCA, heatmaps                                            | any DE                                                   |
 +-------------------------------------------+-------------------------------------------------------------------------------------------+----------------------------------------------------------+----------------------------------------------------------+
-| **Batch-corrected**\                      | reductions, e.g. `harmony` (Seurat), `.obsm["X_pca_harmony"]`, `.obsm["X_scVI"]` (scanpy) | neighbours, clustering, UMAP                             | any DE                                                   |
+| **Batch-corrected**\                      | reductions, e.g. `harmony` (Seurat), `.obsm["X_pca_harmony"]`, `.obsm["X_scVI"]` (scanpy) | neighbors, clustering, UMAP                             | any DE                                                   |
 | (from Harmony / scVI)                     |                                                                                           |                                                          |                                                          |
 +-------------------------------------------+-------------------------------------------------------------------------------------------+----------------------------------------------------------+----------------------------------------------------------+
-| **scVI normalised / denoised expression** | `get_normalized_expression()` output, usually stored in `.layers` (scvi-tools)            | visualisation; scVI's own DE                             | standard tests that assume [observed counts]{.underline} |
+| **scVI normalized / denoised expression** | `get_normalized_expression()` output, usually stored in `.layers` (scvi-tools)            | visualization; scVI's own DE                             | standard tests that assume [observed counts]{.underline} |
 +-------------------------------------------+-------------------------------------------------------------------------------------------+----------------------------------------------------------+----------------------------------------------------------+
 
 ::: {.callout-tip collapse="true"}
-⚠️ scanpy gotcha: `normalize_total`, `log1p` and `scale` **overwrite `.X` in place**. Copy the raw counts into `.layers["counts"]` *before* normalising. Otherwise they are gone, and pseudobulk has nothing to sum.
+⚠️ scanpy gotcha: `normalize_total`, `log1p` and `scale` **overwrite `.X` in place**. Copy the raw counts into `.layers["counts"]` *before* normalizing. Otherwise they are gone, and pseudobulk has nothing to sum.
 
-**Re-normalise after subsetting one cell type?**
+**Re-normalize after subsetting one cell type?**
 
 -   **For sub-clustering: partly, yes.** Re-run HVG selection, scaling and PCA on the subset: the HVGs of the whole tissue mostly separate cell types from each other, not states within one type
--   **Log-normalisation itself: no.** It is computed per cell, so subsetting does not change it
--   **For DE: not relevant.** Pseudobulk starts from raw counts, and DESeq2/edgeR normalise across pseudo-samples themselves
+-   **Log-normalization itself: no.** It is computed per cell, so subsetting does not change it
+-   **For DE: not relevant.** Pseudobulk starts from raw counts, and DESeq2/edgeR normalize across pseudo-samples themselves
 
 ⚠️ Exception: SCTransform residuals depend on the data they were fitted on. With several SCT models (merged samples), run `PrepSCTFindMarkers()` before testing
 :::
@@ -680,7 +680,7 @@ The consequence:
 
 > for each **donor × cell type**, sum the counts across cells.
 
-You now have a small matrix of pseudo-samples. Analyse it with DESeq2 or edgeR exactly as in last semester's bulk workflow.
+You now have a small matrix of pseudo-samples. Analyze it with DESeq2 or edgeR exactly as in last semester's bulk workflow.
 
 ::: {.panel-tabset group="lang"}
 
@@ -944,7 +944,7 @@ install.packages(c("harmony", "CellChat"))
 +---------------------------------+--------------------------------------------------------------------------------------------+
 | Homotypic / heterotypic doublet | Same-type pair (nearly undetectable) / different-type pair (hybrid profile)                |
 +---------------------------------+--------------------------------------------------------------------------------------------+
-| pANN                            | DoubletFinder's score: proportion of artificial doublets among a cell's nearest neighbours |
+| pANN                            | DoubletFinder's score: proportion of artificial doublets among a cell's nearest neighbors |
 +---------------------------------+--------------------------------------------------------------------------------------------+
 | MAD                             | Median absolute deviation: basis for per-sample, data-driven QC cutoffs                   |
 +---------------------------------+--------------------------------------------------------------------------------------------+
@@ -952,15 +952,15 @@ install.packages(c("harmony", "CellChat"))
 +---------------------------------+--------------------------------------------------------------------------------------------+
 | Dissociation artifact           | Gene expression induced by the protocol, not the biology                                   |
 +---------------------------------+--------------------------------------------------------------------------------------------+
-| Log-normalisation               | Scale each cell to the same total, then take log(1 + x)                                    |
+| Log-normalization               | Scale each cell to the same total, then take log(1 + x)                                    |
 +---------------------------------+--------------------------------------------------------------------------------------------+
 | HVG                             | Highly variable genes selected before PCA                                                  |
 +---------------------------------+--------------------------------------------------------------------------------------------+
 | Batch correction                | Aligning samples in the embedding so cells group by type, not by batch                     |
 +---------------------------------+--------------------------------------------------------------------------------------------+
-| kNN / SNN graph                 | Each cell linked to its nearest (or shared) neighbours in PC space                         |
+| kNN / SNN graph                 | Each cell linked to its nearest (or shared) neighbors in PC space                         |
 +---------------------------------+--------------------------------------------------------------------------------------------+
-| UMAP / t-SNE                    | Non-linear 2D embeddings, for visualisation only                                          |
+| UMAP / t-SNE                    | Non-linear 2D embeddings, for visualization only                                          |
 +---------------------------------+--------------------------------------------------------------------------------------------+
 | Leiden / Louvain                | Graph-based community detection on the kNN graph; Leiden guarantees connected clusters     |
 +---------------------------------+--------------------------------------------------------------------------------------------+

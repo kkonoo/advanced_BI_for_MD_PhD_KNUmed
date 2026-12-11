@@ -55,5 +55,5 @@
 
   <!-- footer note -->
   <rect x="40" y="352" width="800" height="36" rx="8" fill="#fbf7ee" stroke="#e5d3b3" stroke-width="1.5"/>
-  <text x="62" y="375" font-size="13" fill="#7a5f2a">⚠️ "Can you analyse this for me?" arriving after sequencing is the most expensive sentence in translational research.</text>
+  <text x="62" y="375" font-size="13" fill="#7a5f2a">⚠️ "Can you analyze this for me?" arriving after sequencing is the most expensive sentence in translational research.</text>
 </svg>

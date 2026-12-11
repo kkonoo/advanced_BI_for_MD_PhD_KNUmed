@@ -195,7 +195,7 @@ Here the unit of analysis changes from variant to gene.
 
 ## 6) [5] Gene annotation {#w14-s4-6}
 
-![Filled cards are evidence that counts towards the grade; white cards are columns you read when choosing. Invented example.](/assets/img/w14/step5_annotation.svg){fig-align="center"}
+![Filled cards are evidence that counts toward the grade; white cards are columns you read when choosing. Invented example.](/assets/img/w14/step5_annotation.svg){fig-align="center"}
 
 Every gene in the locus window gets four annotations. They do not depend on each other, so they run in parallel.
 
@@ -251,7 +251,7 @@ Give each hidden assumption from §3 a **risk** score and **the time until you c
 | Changing a grade A gene gives a phenotype in C2C12 | 4 | 12 months | wet lab |
 | The same effect replicates in mice | 4 | 24 months | wet lab |
 
-Risk: 1 almost certain · 2 likely · 3 a coin flip · 4 probably not · 5 almost certainly not. Score honestly, **leaning towards being wrong**.
+Risk: 1 almost certain · 2 likely · 3 a coin flip · 4 probably not · 5 almost certainly not. Score honestly, **leaning toward being wrong**.
 
 -   🚩 A risk 4–5 assumption checked only after 18 months / more than 2–3 assumptions at risk 4–5 / risky assumptions chained one after another / easy things first
 -   🟢 **The riskiest assumption checked within six months** / several outcomes are all meaningful / if A fails there is a path to B

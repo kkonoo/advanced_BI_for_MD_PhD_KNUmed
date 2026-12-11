@@ -305,7 +305,7 @@
 <text x="500" y="322" font-size="12" font-weight="700" fill="#0F6E56">→ this is why W8 exists: deconvolution.</text>
 <rect x="24" y="358" width="832" height="46" rx="8" fill="#f7f5fa" stroke="#d8d2e4" stroke-width="1.5"/>
 <circle cx="48" cy="374" r="5" fill="#185FA5"/>
-<text x="60" y="378" font-size="12" fill="#555">tumour</text>
+<text x="60" y="378" font-size="12" fill="#555">tumor</text>
 <circle cx="158" cy="374" r="5" fill="#1D9E75"/>
 <text x="170" y="378" font-size="12" fill="#555">T cell</text>
 <circle cx="268" cy="374" r="5" fill="#BA7517"/>

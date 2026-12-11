@@ -18,7 +18,7 @@ knitr:
 By the end of this chapter you should be able to:
 
 -   Say what a GWAS asks, and what it structurally cannot answer
--   Recognise a trait's genetic architecture and why it decides the study design
+-   Recognize a trait's genetic architecture and why it decides the study design
 -   ⚠️ Read a QQ plot before the Manhattan plot, and say what λ means
 -   Explain why the threshold is 5×10⁻⁸ and what "suggestive" is worth
 -   ⚠️ Explain why the reported lead SNP is usually not the causal one
@@ -40,7 +40,7 @@ By the end of this chapter you should be able to:
 -   **Drug target validation**: targets with human genetic support are roughly **twice** as likely to survive to approval
 -   **Disease subtyping**: the same ICD code can cover different genetic architectures and different biology
 -   **Risk stratification**: polygenic scores in preventive medicine (🔗 [W4](w4_prs.qmd))
--   **Shared aetiology**: genetic correlation quantifies why two of your diagnoses keep co-occurring
+-   **Shared etiology**: genetic correlation quantifies why two of your diagnoses keep co-occurring
 -   **Causal inference**: Mendelian randomization tests causality without running an RCT
 
 💡 Open any recent *Nature Medicine* issue. There is a good chance GWAS data supports the clinical claim, three citations down.
@@ -72,7 +72,7 @@ SNP (single-nucleotide polymorphism)
 Schizophrenia GWAS found essentially **nothing** at n in the hundreds, and **108 loci** at n in the tens of thousands. The biology did not change.
 
 -   ⚠️ Most "failed" early GWAS were not wrong. They were **underpowered for a polygenic architecture**
--   💡 This is why a 200-patient single-centre GWAS is not a viable project, and why consortium membership is the actual currency in this field
+-   💡 This is why a 200-patient single-center GWAS is not a viable project, and why consortium membership is the actual currency in this field
 
 Effect size and druggability are also unrelated. The common *HMGCR* variant explains only \~0.26% of LDL variance, yet statins are among the most consequential drugs ever made.
 :::
@@ -203,7 +203,7 @@ LD both **enables** GWAS, because one measured variant tags dozens of unmeasured
 
 → *"Somewhere in a haplotype block containing rs1234567 and \~40 other variants, something is doing something."*
 
--   ❌ The lead SNP is the one with the smallest p-value in **this sample**. Re-run in another cohort and a neighbour often wins
+-   ❌ The lead SNP is the one with the smallest p-value in **this sample**. Re-run in another cohort and a neighbor often wins
 -   ⚠️ A paper that discusses the biology of the lead SNP specifically, without fine-mapping, is over-reading its own data
 -   ✅ Correct phrasing is "the locus", and modern papers use it
 :::
@@ -230,7 +230,7 @@ LD both **enables** GWAS, because one measured variant tags dozens of unmeasured
 
 ⚠️ **About 90% of GWAS hits are non-coding.** This single fact is why the rest of this course exists.
 
-**③ Variant → gene.** An **eQTL** is a variant that affects a gene's expression. **Colocalisation** asks whether the GWAS and eQTL signals share the *same* causal variant.
+**③ Variant → gene.** An **eQTL** is a variant that affects a gene's expression. **Colocalization** asks whether the GWAS and eQTL signals share the *same* causal variant.
 
 ::: {.panel-tabset group="lang"}
 
@@ -294,12 +294,12 @@ print("PP.H4.abf =", round(pp[4], 3))   # > 0.8 → they share a causal variant
 
 :::
 
--   ❌ **The nearest gene is wrong roughly half the time.** Enhancers routinely skip over their neighbours
+-   ❌ **The nearest gene is wrong roughly half the time.** Enhancers routinely skip over their neighbors
 -   ⚠️ Watch the **direction**: a risk allele can *down*-regulate a gene that appears *up* in patients. That incoherence often reflects an impaired protective response, and it decides agonist versus antagonist
 
-**④ Gene → cell type.** Colocalisation names a gene, not a place. Frameworks such as **sc-linker** combine single-cell data with GWAS through stratified LD-score regression and recover microglia in Alzheimer's, T cells in eczema. We come back to this in 🔗 [W5](../part3/w5_scrna_qc.qmd).
+**④ Gene → cell type.** Colocalization names a gene, not a place. Frameworks such as **sc-linker** combine single-cell data with GWAS through stratified LD-score regression and recover microglia in Alzheimer's, T cells in eczema. We come back to this in 🔗 [W5](../part3/w5_scrna_qc.qmd).
 
-**⑤ Causality.** Mendelian randomization uses variants as **instruments** randomised at conception, so they mimic a lifelong RCT immune to lifestyle confounding.
+**⑤ Causality.** Mendelian randomization uses variants as **instruments** randomized at conception, so they mimic a lifelong RCT immune to lifestyle confounding.
 
 ```
 Genetic variants  →  LDL level  →  CAD
@@ -394,7 +394,7 @@ No installation. Bring one disease you actually treat.
 
 -   ① How many associations are reported? How many studies?
 -   ② Click the largest study. What was the **sample size**, and the **ancestry**?
--   ③ Look at the reported variants. How many are labelled with a gene, and how many are intergenic?
+-   ③ Look at the reported variants. How many are labeled with a gene, and how many are intergenic?
 -   ④ ⚠️ Is there **any** East Asian study for your disease? What was its n compared with the European one?
 
 ## 2) Searching Open Targets {#w3-s7-2}
@@ -566,7 +566,7 @@ print("lambda_1000 :", round(1 + (lam(clean.P) - 1) * 1000 / n_eff, 4))
 | Fine-mapping | Narrowing a locus to the variants that could be causal |
 | PIP / credible set | Per-variant posterior probability / smallest 95% set |
 | eQTL | Variant affecting a gene's expression level |
-| Colocalisation | Test that two signals share one causal variant (PP.H4) |
+| Colocalization | Test that two signals share one causal variant (PP.H4) |
 | Mendelian randomization | Using variants as instruments to test causality |
 | Pleiotropy | One variant affecting multiple traits, which breaks MR assumption 3 |
 | PheWAS | One variant scanned against all phenotypes |

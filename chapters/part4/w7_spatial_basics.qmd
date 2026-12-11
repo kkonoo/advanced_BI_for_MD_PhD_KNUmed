@@ -22,8 +22,8 @@ By the end of this chapter you should be able to:
 -   ⚠️ Say why **FFPE compatibility** is the single most important practical fact in this chapter
 -   ⚠️ Explain why a Visium spot is not a cell, and what follows from that
 -   ⚠️ Explain how cell segmentation on single-cell platforms can create co-expression that is not there
--   ⚠️ Recognise the physical artifacts (folds, edges, necrosis) that can be mistaken for biology
--   Say why neighbouring spots are not independent observations
+-   ⚠️ Recognize the physical artifacts (folds, edges, necrosis) that can be mistaken for biology
+-   Say why neighboring spots are not independent observations
 -   Say what spatially aware clustering adds, and what its smoothing can erase
 -   State what your n is in a spatial experiment
 :::
@@ -44,10 +44,10 @@ Everything through W6 was done on cells in suspension. The protocol's first step
 
 ## 2) Questions spatial data can answer {#w7-s1-2}
 
--   **Architecture**: is the immune infiltrate inside the tumour, or stuck at the margin? (immune-excluded vs inflamed vs desert)
--   **Neighbourhoods**: which cell types are actually adjacent, as opposed to merely co-present
--   **Gradients**: distance from a vessel, from the invasion front, from a germinal centre
--   **Regional heterogeneity**: one part of the tumour resistant, another sensitive
+-   **Architecture**: is the immune infiltrate inside the tumor, or stuck at the margin? (immune-excluded vs inflamed vs desert)
+-   **Neighborhoods**: which cell types are actually adjacent, as opposed to merely co-present
+-   **Gradients**: distance from a vessel, from the invasion front, from a germinal center
+-   **Regional heterogeneity**: one part of the tumor resistant, another sensitive
 -   **Linking back to histology**: the images pathologists have been reading for 150 years
 
 💡 Notice how many of these are things a pathologist already assesses by eye. Spatial transcriptomics is, in large part, **putting molecular numbers on judgements your department already makes**. That is also why your pathologist is the most useful collaborator in this chapter.
@@ -117,22 +117,22 @@ A standard Visium spot is 55 µm across and typically contains **1–10 cells**,
 Xenium, CosMx and MERFISH do not measure cells either, and neither does Visium HD. They measure **molecules at coordinates** (or 2 µm bins). A cell exists only after **cell segmentation** assigns each molecule to an outline.
 
 -   **Nucleus only** (DAPI): clean, but drops the cytoplasm, so counts are low
--   **Nucleus + fixed expansion**: the common default. Recovers counts, but in dense tissue the outline extends into the neighbour and **includes its transcripts**
+-   **Nucleus + fixed expansion**: the common default. Recovers counts, but in dense tissue the outline extends into the neighbor and **includes its transcripts**
 -   **Better outlines**: a membrane stain, or tools that use the transcripts themselves (`Baysor`). Better, still not ground truth
 -   **Visium HD**: 2 µm bins regrouped into cells (`bin2cell`, or 10x's own segmentation), which gives the same problem with a different input
 
 ::: {.callout-warning collapse="true"}
 ## Limits of segmented cells
 
--   ❌ **"Macrophages in the tumour nest express epithelial genes"**: the classic transcript spillover artefact. A thin cell squeezed between tumour cells picks up their transcripts: a doublet (🔗 [W5 §3.3](../part3/w5_scrna_qc.qmd#w5-s3-3)) in a new form
--   ❌ **"These two cell types touch, so they are signalling"**: contact is exactly where outlines are most wrong, so a ligand–receptor pair can be created by the segmentation itself
+-   ❌ **"Macrophages in the tumor nest express epithelial genes"**: the classic transcript spillover artifact. A thin cell squeezed between tumor cells picks up their transcripts: a doublet (🔗 [W5 §3.3](../part3/w5_scrna_qc.qmd#w5-s3-3)) in a new form
+-   ❌ **"These two cell types touch, so they are signaling"**: contact is exactly where outlines are most wrong, so a ligand–receptor pair can be created by the segmentation itself
 
 ✅ Before trusting cell-level results: how often does a marker that should be exclusive (e.g. `PTPRC` vs `EPCAM`) show up in the wrong cell type, and is it worse at cell–cell contacts? Then look at the outlines on the image. The same rule applies as for the H&E in 🔗 [§5](#w7-s5).
 :::
 
 ------------------------------------------------------------------------
 
-# 4. Analysing Spatial Data {#w7-s4}
+# 4. Analyzing Spatial Data {#w7-s4}
 
 ## 1) The pipeline {#w7-s4-1}
 
@@ -141,18 +141,18 @@ Xenium, CosMx and MERFISH do not measure cells either, and neither does Visium H
 -   Same skeleton as scRNA-seq (🔗 [W5 §3.1](../part3/w5_scrna_qc.qmd#w5-s3-1)), with bins in place of cells. There is no cell calling or doublet step, because a bin is a grid square, not a captured cell
 -   ✅ Two steps the table does not show, and you should add: **QC against the H&E image**, and **relating domains back to histology** (🔗 [§5](#w7-s5))
 -   ⚠️ "Wilcoxon" for DE between domains treats every bin as independent, which inflates p-values (🔗 [§4.3](#w7-s4-3)). Pseudobulk per sample × domain is the safer row
--   Deconvolution, neighbourhood enrichment and cell–cell communication are covered in 🔗 [W8](w8_spatial_integration.qmd)
+-   Deconvolution, neighborhood enrichment and cell–cell communication are covered in 🔗 [W8](w8_spatial_integration.qmd)
 
 ⚠️ Note that standard clustering **ignores coordinates entirely**: it clusters spots the way Seurat clusters cells. If domains still come out spatially coherent, that is a good sign; if they do not, that is informative too. Methods that do use the coordinates are in 🔗 [§4.4](#w7-s4-4).
 
 ## 2) Spatially variable genes {#w7-s4-2}
 
-Different question from differential expression: not *"does this gene differ between groups?"* but *"is this gene's expression organised in space at all?"*
+Different question from differential expression: not *"does this gene differ between groups?"* but *"is this gene's expression organized in space at all?"*
 
 -   Tools: `SpatialDE`, `nnSVG`, Moran's I, `SPARK`
 -   ✅ Useful for discovery when you do not yet know which regions matter
 
-## 3) Dependence between neighbouring spots {#w7-s4-3}
+## 3) Dependence between neighboring spots {#w7-s4-3}
 
 ::: {.callout-important collapse="true"}
 ## Spatial autocorrelation
@@ -168,20 +168,20 @@ Any test that treats 4,000 spots as 4,000 independent observations will produce 
 
 ## 4) Spatial domains and niches {#w7-s4-4}
 
-![A spot's neighbours are a second measurement of the same tissue.](/assets/img/w7/spatial_domains.svg){fig-align="center"}
+![A spot's neighbors are a second measurement of the same tissue.](/assets/img/w7/spatial_domains.svg){fig-align="center"}
 
-The spatial autocorrelation that inflates p-values in §4.3 is, for clustering, **signal**: neighbouring spots measure the same tissue again.
+The spatial autocorrelation that inflates p-values in §4.3 is, for clustering, **signal**: neighboring spots measure the same tissue again.
 
-**① Spatially aware domains**: a spot's label depends on its own expression **and** its neighbours'
+**① Spatially aware domains**: a spot's label depends on its own expression **and** its neighbors'
 
--   `BayesSpace`: a prior that pulls neighbouring spots towards the same label
--   `BANKSY`: adds each spot's neighbour-averaged expression as extra features, weighted by **λ**, then clusters as usual. At λ = 0 this is ordinary clustering. Runs inside Seurat (🔗 [§6.5](#w7-s6-5))
--   `GraphST`: a graph neural network on the spatial neighbour graph
+-   `BayesSpace`: a prior that pulls neighboring spots toward the same label
+-   `BANKSY`: adds each spot's neighbor-averaged expression as extra features, weighted by **λ**, then clusters as usual. At λ = 0 this is ordinary clustering. Runs inside Seurat (🔗 [§6.5](#w7-s6-5))
+-   `GraphST`: a graph neural network on the spatial neighbor graph
 -   ✅ Salt-and-pepper labels become contiguous domains; noisy spots stop flipping between clusters
 -   ⚠️ **The smoothness is now partly your input.** A coherent domain was a good sign in §4.1, but here you asked for it
 -   ⚠️ **Too much smoothing erases small structures** such as a tertiary lymphoid structure (TLS), a micrometastasis, or a thin layer. Compare with λ = 0 before reporting a domain map
 
-**② Niches**: cluster by **what is around** each location (the composition of the local neighbourhood) rather than by its own expression. That is where the genuinely spatial biology is, and it needs deconvolution first. 🔗 [W8](w8_spatial_integration.qmd).
+**② Niches**: cluster by **what is around** each location (the composition of the local neighborhood) rather than by its own expression. That is where the genuinely spatial biology is, and it needs deconvolution first. 🔗 [W8](w8_spatial_integration.qmd).
 
 ------------------------------------------------------------------------
 
@@ -199,7 +199,7 @@ If a "novel spatial domain" coincides exactly with the edge of the section, a fo
 💡 And the corresponding advice for your own work: sit down with your pathologist **before** picking the block, not after getting the data.
 :::
 
-⚠️ **Your n is still the patient.** Three sections from one tumour is n = 1, the same rule as 🔗 [W1 §3.2](../part1/w1_intro.qmd#w1-s3-2) and 🔗 [W5 §5](../part3/w5_scrna_qc.qmd#w5-s5). Spatial experiments are expensive per sample, which pushes designs toward few patients and many spots. That is the wrong direction for anything you want to generalise.
+⚠️ **Your n is still the patient.** Three sections from one tumor is n = 1, the same rule as 🔗 [W1 §3.2](../part1/w1_intro.qmd#w1-s3-2) and 🔗 [W5 §5](../part3/w5_scrna_qc.qmd#w5-s5). Spatial experiments are expensive per sample, which pushes designs toward few patients and many spots. That is the wrong direction for anything you want to generalize.
 
 ------------------------------------------------------------------------
 
@@ -216,7 +216,7 @@ If a "novel spatial domain" coincides exactly with the edge of the section, a fo
 
 ```{python}
 #| include: false
-# silence spatialdata's INFO log (ANSI-coloured, printed by sq.gr.spatial_neighbors)
+# silence spatialdata's INFO log (ANSI-colored, printed by sq.gr.spatial_neighbors)
 import logging, spatialdata
 logging.getLogger("spatialdata._logging").setLevel(logging.WARNING)
 ```
@@ -263,7 +263,7 @@ sq.pl.spatial_scatter(ad, color="total_counts",
                       title="Look for folds and edges before anything else")
 plt.show()
 
-sc.pp.normalize_total(ad); sc.pp.log1p(ad)        # log-normalisation in place of SCTransform
+sc.pp.normalize_total(ad); sc.pp.log1p(ad)        # log-normalization in place of SCTransform
 sc.pp.highly_variable_genes(ad, n_top_genes=3000)
 sc.pp.pca(ad, n_comps=30); sc.pp.neighbors(ad, n_pcs=30)
 sc.tl.leiden(ad, resolution=0.6, key_added="clusters", flavor="igraph", n_iterations=2)
@@ -298,7 +298,7 @@ SpatialFeaturePlot(br, features = top, ncol = 3, alpha = c(0.1, 1))
 ### Python
 
 ```{python}
-sq.gr.spatial_neighbors(ad)                       # Visium hex grid: 6 neighbours
+sq.gr.spatial_neighbors(ad)                       # Visium hex grid: 6 neighbors
 hvg = ad.var.sort_values("dispersions_norm", ascending=False).index[:1000]
 sq.gr.spatial_autocorr(ad, mode="moran", genes=hvg)
 
@@ -344,7 +344,7 @@ library(Banksy); library(SeuratWrappers)
 
 br$expr_cluster <- br$seurat_clusters   # keep the expression-only labels
 
-# lambda = weight on the neighbours: ~0.2 for cell typing, ~0.8 for tissue domains
+# lambda = weight on the neighbors: ~0.2 for cell typing, ~0.8 for tissue domains
 br <- RunBanksy(br, lambda = 0.8, assay = "SCT", slot = "data",
                 features = "variable", k_geom = 18)   # sets DefaultAssay to "BANKSY"
 br <- RunPCA(br, features = rownames(br), npcs = 30, reduction.name = "pca.banksy") |>
@@ -358,14 +358,14 @@ SpatialDimPlot(br, group.by = "expr_cluster") |
 ### Python
 
 ```{python}
-# BANKSY written out: own expression + lambda-weighted neighbour mean, then cluster as usual
+# BANKSY written out: own expression + lambda-weighted neighbor mean, then cluster as usual
 # (full method: pip install pybanksy)
 lam, k_geom = 0.8, 18
 ad.obs["expr_cluster"] = ad.obs["clusters"]      # keep the expression-only labels
 
 sq.gr.spatial_neighbors(ad, coord_type="generic", n_neighs=k_geom, key_added="banksy")
 W = ad.obsp["banksy_connectivities"]
-W = W.multiply(1 / W.sum(axis=1)).tocsr()         # row-normalise -> neighbour mean
+W = W.multiply(1 / W.sum(axis=1)).tocsr()         # row-normalize -> neighbor mean
 X = ad[:, ad.var.highly_variable].X.toarray()
 z = lambda m: (m - m.mean(0)) / (m.std(0) + 1e-8)
 bk = sc.AnnData(np.hstack([np.sqrt(1 - lam) * z(X), np.sqrt(lam) * z(W @ X)]))
@@ -392,12 +392,12 @@ sq.pl.spatial_scatter(ad, color=["expr_cluster", "banksy_cluster"])
 -   Resolution and transcriptome breadth trade against each other. Imaging = single cell, targeted panel. Sequencing = whole transcriptome, multi-cell spots
 -   ✅ **Most platforms work on FFPE**, which puts a retrospective, outcome-linked cohort within reach of a resident today
 -   ⚠️ **A 55 µm spot is 1–10 cells.** It has a composition, not a cell type. Co-expression within a spot is not co-expression within a cell
--   ⚠️ **On single-cell platforms, a cell is a segmentation.** Thin cells squeezed between others pick up their neighbours' transcripts, producing fake co-expression and fake contact
+-   ⚠️ **On single-cell platforms, a cell is a segmentation.** Thin cells squeezed between others pick up their neighbors' transcripts, producing fake co-expression and fake contact
 -   ⚠️ Standard clustering ignores coordinates; spatially coherent domains are a good sign, not a guarantee
--   ✅ Spatially aware clustering (BayesSpace, BANKSY) uses the neighbours, so domains come out cleaner. ⚠️ The smoothness is partly assumed and can erase small structures, so compare with λ = 0
--   ⚠️ **Neighbouring spots are not independent.** Thousands of tiny p-values is a symptom of ignoring that
+-   ✅ Spatially aware clustering (BayesSpace, BANKSY) uses the neighbors, so domains come out cleaner. ⚠️ The smoothness is partly assumed and can erase small structures, so compare with λ = 0
+-   ⚠️ **Neighboring spots are not independent.** Thousands of tiny p-values is a symptom of ignoring that
 -   ⚠️ Folds, section edges and necrosis all produce convincing "domains". ✅ Always show the H&E beside the map
--   ⚠️ **n is still the patient.** Three sections from one tumour is n = 1
+-   ⚠️ **n is still the patient.** Three sections from one tumor is n = 1
 
 ------------------------------------------------------------------------
 
@@ -412,13 +412,13 @@ sq.pl.spatial_scatter(ad, color=["expr_cluster", "banksy_cluster"])
 | FFPE | Formalin-fixed paraffin-embedded; the pathology archive format |
 | DV200 | RNA quality metric for FFPE; the number to ask for |
 | Cell segmentation | Assigning molecules (or bins) to cell outlines; the step that creates "cells" on imaging platforms and Visium HD |
-| Transcript spillover | A neighbour's transcripts counted in the wrong cell after segmentation |
+| Transcript spillover | A neighbor's transcripts counted in the wrong cell after segmentation |
 | Spatial domain | A cluster of spots with similar expression |
-| Spatially aware clustering | Clustering that uses each spot's neighbours as well as its own expression (BayesSpace, BANKSY, GraphST) |
-| Spatially variable gene | A gene whose expression is organised in space |
+| Spatially aware clustering | Clustering that uses each spot's neighbors as well as its own expression (BayesSpace, BANKSY, GraphST) |
+| Spatially variable gene | A gene whose expression is organized in space |
 | Moran's I | Classical statistic for spatial autocorrelation |
 | Spatial autocorrelation | Nearby measurements resemble each other by construction |
-| Niche / neighbourhood | The local cellular composition around a location (W8) |
+| Niche / neighborhood | The local cellular composition around a location (W8) |
 
 ------------------------------------------------------------------------
 

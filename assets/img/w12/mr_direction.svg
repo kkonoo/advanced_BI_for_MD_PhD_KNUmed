@@ -65,7 +65,7 @@
 <rect x="200.8" y="442" width="11" height="11" rx="2" fill="#ffffff" stroke="#8A7FA3" stroke-width="1.1"/>
 <text x="217.8" y="452" font-size="12" fill="#8A7FA3">QTL from the disease tissue</text>
 <rect x="436.7" y="422" width="11" height="11" rx="2" fill="#ffffff" stroke="#8A7FA3" stroke-width="1.1"/>
-<text x="453.7" y="432" font-size="12" fill="#8A7FA3">colocalisation with the disease GWAS</text>
+<text x="453.7" y="432" font-size="12" fill="#8A7FA3">colocalization with the disease GWAS</text>
 <rect x="436.7" y="442" width="11" height="11" rx="2" fill="#ffffff" stroke="#8A7FA3" stroke-width="1.1"/>
 <text x="453.7" y="452" font-size="12" fill="#8A7FA3">pleiotropy checks (MR-Egger, weighted median)</text>
 </svg>

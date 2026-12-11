@@ -45,8 +45,8 @@ W6까지는 전부 suspension 속 cell로 분석. 그런데 protocol의 첫 단�
 ## 2) Spatial 데이터로 답할 수 있는 질문 {#w7-s1-2}
 
 -   **Architecture**: 면역세포 침윤이 종양 안에 있나, 경계에서 멈춰 있나? (immune-excluded vs inflamed vs desert)
--   **Neighbourhood**: 그냥 같이 있는 게 아니라 실제로 붙어 있는 cell type은?
--   **Gradient**: 혈관, invasion front, germinal centre로부터의 거리에 따라 뭐가 달라지나?
+-   **Neighborhood**: 그냥 같이 있는 게 아니라 실제로 붙어 있는 cell type은?
+-   **Gradient**: 혈관, invasion front, germinal center로부터의 거리에 따라 뭐가 달라지나?
 -   **Regional heterogeneity**: 종양 한쪽은 저항, 다른 쪽은 민감?
 -   **Histology와 연결**: 병리의사가 150년 동안 읽어 온 영상과 분자 정보를 잇기
 
@@ -124,8 +124,8 @@ Xenium, CosMx, MERFISH, 그리고 Visium HD도 cell을 측정하는 건 아님. 
 ::: {.callout-warning collapse="true"}
 ## Segmentation 결과 해석의 한계
 
--   ❌ **"종양 둥지 속 macrophage가 epithelial gene을 발현한다"**: 대표적인 transcript spillover artefact. 종양 cell 사이에 끼인 얇은 cell에 이웃의 transcript가 섞여 들어감. 형태만 다를 뿐 doublet(🔗 [W5 §3.3](../part3/w5_scrna_qc.qmd#w5-s3-3))과 같은 문제
--   ❌ **"두 cell type이 맞닿아 있으니 signalling한다"**: 경계선이 가장 많이 틀리는 곳이 바로 접촉면이라서, segmentation 때문에 ligand–receptor 쌍이 만들어질 수 있음
+-   ❌ **"종양 둥지 속 macrophage가 epithelial gene을 발현한다"**: 대표적인 transcript spillover artifact. 종양 cell 사이에 끼인 얇은 cell에 이웃의 transcript가 섞여 들어감. 형태만 다를 뿐 doublet(🔗 [W5 §3.3](../part3/w5_scrna_qc.qmd#w5-s3-3))과 같은 문제
+-   ❌ **"두 cell type이 맞닿아 있으니 signaling한다"**: 경계선이 가장 많이 틀리는 곳이 바로 접촉면이라서, segmentation 때문에 ligand–receptor 쌍이 만들어질 수 있음
 
 ✅ Cell 수준 결과를 믿기 전에: 배타적이어야 할 marker(예: `PTPRC` vs `EPCAM`)가 엉뚱한 cell type에서 얼마나 나오나, 접촉면에서 더 심한가? 그다음 영상 위에 경계선을 겹쳐 보기. 🔗 [§5](#w7-s5)에서 H&E를 함께 보는 것과 같은 원칙
 :::
@@ -141,7 +141,7 @@ Xenium, CosMx, MERFISH, 그리고 Visium HD도 cell을 측정하는 건 아님. 
 -   구조는 scRNA-seq(🔗 [W5 §3.1](../part3/w5_scrna_qc.qmd#w5-s3-1))과 같고 cell 자리에 bin. Cell calling, doublet 단계 x. Bin은 격자 칸이지 포획된 cell이 아니기 때문
 -   ✅ 표에는 없지만 꼭 넣어야 할 두 단계: **H&E 영상과 대조한 QC**, **domain을 histology와 연결** (🔗 [§5](#w7-s5))
 -   ⚠️ Domain 간 DE를 "Wilcoxon"으로 하면 bin을 전부 독립으로 취급해서 p-value가 부풀려짐 (🔗 [§4.3](#w7-s4-3)). Sample × domain pseudobulk가 더 안전함
--   Deconvolution, neighbourhood enrichment, cell–cell communication은 🔗 [W8](w8_spatial_integration.qmd)에서 다룸
+-   Deconvolution, neighborhood enrichment, cell–cell communication은 🔗 [W8](w8_spatial_integration.qmd)에서 다룸
 
 ⚠️ 표준 clustering은 **좌표를 완전히 무시**함. Seurat가 cell을 묶듯 spot을 묶음. 그런데도 domain이 공간적으로 이어져 나오면 좋은 신호이고, 안 이어지면 그것도 정보가 됨. 좌표까지 쓰는 방법은 🔗 [§4.4](#w7-s4-4)
 
@@ -176,12 +176,12 @@ DE와는 다른 질문: *"이 gene이 그룹 간에 다른가?"*가 아니라 *"
 
 -   `BayesSpace`: 이웃 spot을 같은 label 쪽으로 끌어당기는 prior
 -   `BANKSY`: 이웃 spot의 평균 발현을 feature로 덧붙이고 **λ**로 가중한 뒤 평소처럼 clustering. λ = 0이면 일반 clustering과 같음. Seurat 안에서 돌아감 (🔗 [§6.5](#w7-s6-5))
--   `GraphST`: spatial neighbour graph 위의 graph neural network
+-   `GraphST`: spatial neighbor graph 위의 graph neural network
 -   ✅ 흩어져 섞인 label이 이어진 domain으로 정리됨. Noisy한 spot이 cluster 사이를 오가지 않음
 -   ⚠️ **이제 매끄러움 일부는 내가 넣은 가정.** §4.1에선 이어진 domain이 좋은 신호였지만, 여기선 내가 그렇게 되도록 요구한 것
 -   ⚠️ **너무 매끄럽게 하면 작은 구조가 지워짐.** 예: tertiary lymphoid structure(TLS), micrometastasis, 얇은 층. Domain 지도를 해석하기 전에 λ = 0과 비교
 
-**② Niche**: 자기 발현이 아니라 **주변에 뭐가 있는지**(국소 neighbourhood의 조성)로 묶기. 진짜 spatial biology는 여기서 나오고, 그러려면 먼저 deconvolution이 필요함 (🔗 [W8](w8_spatial_integration.qmd))
+**② Niche**: 자기 발현이 아니라 **주변에 뭐가 있는지**(국소 neighborhood의 조성)로 묶기. 진짜 spatial biology는 여기서 나오고, 그러려면 먼저 deconvolution이 필요함 (🔗 [W8](w8_spatial_integration.qmd))
 
 ------------------------------------------------------------------------
 
@@ -216,7 +216,7 @@ DE와는 다른 질문: *"이 gene이 그룹 간에 다른가?"*가 아니라 *"
 
 ```{python}
 #| include: false
-# silence spatialdata's INFO log (ANSI-coloured, printed by sq.gr.spatial_neighbors)
+# silence spatialdata's INFO log (ANSI-colored, printed by sq.gr.spatial_neighbors)
 import logging, spatialdata
 logging.getLogger("spatialdata._logging").setLevel(logging.WARNING)
 ```
@@ -263,7 +263,7 @@ sq.pl.spatial_scatter(ad, color="total_counts",
                       title="Look for folds and edges before anything else")
 plt.show()
 
-sc.pp.normalize_total(ad); sc.pp.log1p(ad)        # log-normalisation in place of SCTransform
+sc.pp.normalize_total(ad); sc.pp.log1p(ad)        # log-normalization in place of SCTransform
 sc.pp.highly_variable_genes(ad, n_top_genes=3000)
 sc.pp.pca(ad, n_comps=30); sc.pp.neighbors(ad, n_pcs=30)
 sc.tl.leiden(ad, resolution=0.6, key_added="clusters", flavor="igraph", n_iterations=2)
@@ -298,7 +298,7 @@ SpatialFeaturePlot(br, features = top, ncol = 3, alpha = c(0.1, 1))
 ### Python
 
 ```{python}
-sq.gr.spatial_neighbors(ad)                       # Visium hex grid: 6 neighbours
+sq.gr.spatial_neighbors(ad)                       # Visium hex grid: 6 neighbors
 hvg = ad.var.sort_values("dispersions_norm", ascending=False).index[:1000]
 sq.gr.spatial_autocorr(ad, mode="moran", genes=hvg)
 
@@ -344,7 +344,7 @@ library(Banksy); library(SeuratWrappers)
 
 br$expr_cluster <- br$seurat_clusters   # keep the expression-only labels
 
-# lambda = weight on the neighbours: ~0.2 for cell typing, ~0.8 for tissue domains
+# lambda = weight on the neighbors: ~0.2 for cell typing, ~0.8 for tissue domains
 br <- RunBanksy(br, lambda = 0.8, assay = "SCT", slot = "data",
                 features = "variable", k_geom = 18)   # sets DefaultAssay to "BANKSY"
 br <- RunPCA(br, features = rownames(br), npcs = 30, reduction.name = "pca.banksy") |>
@@ -358,14 +358,14 @@ SpatialDimPlot(br, group.by = "expr_cluster") |
 ### Python
 
 ```{python}
-# BANKSY written out: own expression + lambda-weighted neighbour mean, then cluster as usual
+# BANKSY written out: own expression + lambda-weighted neighbor mean, then cluster as usual
 # (full method: pip install pybanksy)
 lam, k_geom = 0.8, 18
 ad.obs["expr_cluster"] = ad.obs["clusters"]      # keep the expression-only labels
 
 sq.gr.spatial_neighbors(ad, coord_type="generic", n_neighs=k_geom, key_added="banksy")
 W = ad.obsp["banksy_connectivities"]
-W = W.multiply(1 / W.sum(axis=1)).tocsr()         # row-normalise -> neighbour mean
+W = W.multiply(1 / W.sum(axis=1)).tocsr()         # row-normalize -> neighbor mean
 X = ad[:, ad.var.highly_variable].X.toarray()
 z = lambda m: (m - m.mean(0)) / (m.std(0) + 1e-8)
 bk = sc.AnnData(np.hstack([np.sqrt(1 - lam) * z(X), np.sqrt(lam) * z(W @ X)]))
@@ -418,7 +418,7 @@ sq.pl.spatial_scatter(ad, color=["expr_cluster", "banksy_cluster"])
 | Spatially variable gene | 발현 양상이 공간적으로 조직되어 있는 유전자 |
 | Moran's I | 공간 자기상관을 측정하는 고전적 통계량 |
 | Spatial autocorrelation | 가까운 위치의 측정값이 설계상 서로 닮는 현상 |
-| Niche / neighbourhood | 한 위치 주변의 국소 세포 조성(W8) |
+| Niche / neighborhood | 한 위치 주변의 국소 세포 조성(W8) |
 
 ------------------------------------------------------------------------
 

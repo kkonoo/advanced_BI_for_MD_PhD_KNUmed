@@ -39,5 +39,5 @@
   <text x="48" y="370" font-size="12.5" fill="#3d7a68"><tspan font-weight="700" fill="#0F6E56">Set the right background</tspan>: the genes actually tested, not the whole genome. One argument; it changes the answer.</text>
   <text x="48" y="392" font-size="12.5" fill="#3d7a68"><tspan font-weight="700" fill="#0F6E56">Use GSEA on the ranked list</tspan> rather than a cut-off list: no arbitrary threshold, and it uses the effect sizes.</text>
   <text x="48" y="414" font-size="12.5" fill="#3d7a68"><tspan font-weight="700" fill="#0F6E56">Prefer specific gene sets</tspan>: Hallmark, Reactome pathways, or a curated set for your disease, over top-level GO.</text>
-  <text x="48" y="436" font-size="12.5" fill="#3d7a68"><tspan font-weight="700" fill="#0F6E56">Then name genes.</tspan> "Enriched for interferon signalling, driven by <tspan font-style="italic">IFI44L</tspan>, <tspan font-style="italic">ISG15</tspan> and <tspan font-style="italic">MX1</tspan>" is a sentence a reader can act on.</text>
+  <text x="48" y="436" font-size="12.5" fill="#3d7a68"><tspan font-weight="700" fill="#0F6E56">Then name genes.</tspan> "Enriched for interferon signaling, driven by <tspan font-style="italic">IFI44L</tspan>, <tspan font-style="italic">ISG15</tspan> and <tspan font-style="italic">MX1</tspan>" is a sentence a reader can act on.</text>
 </svg>

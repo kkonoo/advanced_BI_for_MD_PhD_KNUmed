@@ -84,7 +84,7 @@
   <circle cx="514.6" cy="151.2" r="3.4" fill="#ffffff" fill-opacity="1.0" stroke="#1D9E75" stroke-width="1.5"/>
   <circle cx="503.8" cy="198.1" r="3.4" fill="#ffffff" fill-opacity="1.0" stroke="#1D9E75" stroke-width="1.5"/>
   <circle cx="485.0" cy="175.3" r="3.4" fill="#ffffff" fill-opacity="1.0" stroke="#1D9E75" stroke-width="1.5"/>
-  <text x="440.0" y="256.0" font-size="10" fill="#8A7FA3" text-anchor="middle">shaded = signalling range · 13 of 40 T cells inside</text>
+  <text x="440.0" y="256.0" font-size="10" fill="#8A7FA3" text-anchor="middle">shaded = signaling range · 13 of 40 T cells inside</text>
   <text x="325.0" y="296.0" font-size="11.5" fill="#666">Receivers out of range drop out</text>
   <text x="325.0" y="312.0" font-size="11.5" fill="#4A3D6B" font-weight="700">→ only pairs that could actually meet</text>
   <path d="M575 186 L580 186" stroke="#b9b0cc" stroke-width="2"/>
@@ -118,5 +118,5 @@
   <text x="608.0" y="312.0" font-size="11.5" fill="#0F6E56" font-weight="700">but still mRNA: rung ③ at most (§3)</text>
   <rect x="24" y="338" width="832" height="70" rx="8" fill="#fbf7ee" stroke="#e5d3b3" stroke-width="1.5"/>
   <text x="48.0" y="362.0" font-size="12.5" fill="#7a5f2a" font-weight="700">⚠️ Still mRNA next to mRNA: no protein, no binding, no response measured. Distance removes impossible pairs; it proves none.</text>
-  <text x="48.0" y="388.0" font-size="12.5" fill="#7a5f2a">💡 Contact signals need direct neighbours; secreted ones reach further. On Visium, sender and receiver can share one 55 µm spot.</text>
+  <text x="48.0" y="388.0" font-size="12.5" fill="#7a5f2a">💡 Contact signals need direct neighbors; secreted ones reach further. On Visium, sender and receiver can share one 55 µm spot.</text>
 </svg>

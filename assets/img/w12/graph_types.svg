@@ -36,7 +36,7 @@
 <text x="543.5" y="235" font-size="11.5" fill="#5B4D80">+ or −</text>
 <text x="543.5" y="288" font-size="11" fill="#8A7FA3" font-weight="700">e.g.</text>
 <text x="543.5" y="305" font-size="11.5" fill="#5B4D80">activation vs inhibition</text>
-<text x="543.5" y="320" font-size="11.5" fill="#5B4D80">in signalling</text>
+<text x="543.5" y="320" font-size="11.5" fill="#5B4D80">in signaling</text>
 <line x1="543.5" y1="198" x2="673.5" y2="198" stroke="#eee9f3" stroke-width="1.2"/>
 <rect x="698" y="46" width="158" height="304" rx="10" fill="#ffffff" stroke="#d8d2e4" stroke-width="1.5"/>
 <text x="712" y="72" font-size="13.5" fill="#4A3D6B" font-weight="700">⑤ Bipartite</text>

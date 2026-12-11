@@ -4,11 +4,11 @@
 
   <!-- tissue schematic -->
   <rect x="24" y="46" width="440" height="300" rx="10" fill="#ffffff" stroke="#d8d2e4" stroke-width="1.5"/>
-  <text x="48" y="72" font-size="13" font-weight="700" fill="#4A3D6B">One tumour section</text>
+  <text x="48" y="72" font-size="13" font-weight="700" fill="#4A3D6B">One tumor section</text>
 
   <!-- tumour mass -->
   <path d="M60 110 C 140 88, 240 96, 268 150 C 292 200, 250 268, 168 288 C 96 304, 52 250, 56 190 Z" fill="#dbe6f2" stroke="#9db8d1" stroke-width="1.5"/>
-  <text x="150" y="180" font-size="12.5" font-weight="700" fill="#2a5a86" text-anchor="middle">tumour nest</text>
+  <text x="150" y="180" font-size="12.5" font-weight="700" fill="#2a5a86" text-anchor="middle">tumor nest</text>
   <text x="150" y="198" font-size="11" fill="#5d7fa0" text-anchor="middle">hypoxic core</text>
 
   <!-- stroma -->
@@ -36,8 +36,8 @@
   <!-- right: two readings -->
   <rect x="496" y="46" width="360" height="140" rx="10" fill="#ffffff" stroke="#534AB7" stroke-width="1.8"/>
   <text x="520" y="72" font-size="13" font-weight="700" fill="#534AB7">Ⓐ at the invasion front</text>
-  <text x="520" y="98" font-size="12" fill="#666">Touching tumour cells, in the hypoxic margin.</text>
-  <text x="520" y="120" font-size="12" fill="#666">Its neighbours are proliferating and CD8 T cells</text>
+  <text x="520" y="98" font-size="12" fill="#666">Touching tumor cells, in the hypoxic margin.</text>
+  <text x="520" y="120" font-size="12" fill="#666">Its neighbors are proliferating and CD8 T cells</text>
   <text x="520" y="138" font-size="12" fill="#666">are excluded from this zone.</text>
   <text x="520" y="166" font-size="12.5" font-weight="700" fill="#4A3D6B">→ candidate mediator of immune exclusion</text>
 
@@ -45,7 +45,7 @@
   <text x="520" y="226" font-size="13" font-weight="700" fill="#534AB7">Ⓑ beside a vessel, 400 µm away</text>
   <text x="520" y="252" font-size="12" fill="#666">Perivascular, well oxygenated, next to stroma.</text>
   <text x="520" y="274" font-size="12" fill="#666">Plausibly just arrived, plausibly on its way out.</text>
-  <text x="520" y="296" font-size="12" fill="#666">Neighbours are fibroblasts and endothelium.</text>
+  <text x="520" y="296" font-size="12" fill="#666">Neighbors are fibroblasts and endothelium.</text>
   <text x="520" y="324" font-size="12.5" font-weight="700" fill="#4A3D6B">→ a different cell, biologically</text>
 
   <!-- footer -->

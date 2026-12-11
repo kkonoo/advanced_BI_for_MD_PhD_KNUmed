@@ -20,7 +20,7 @@ By the end of this chapter you should be able to:
 -   ⚠️ Explain why missing values in proteomics are not missing at random, and how the choice of imputation changes conclusions
 -   Run a differential abundance analysis with `limma` and say why it is not just a t-test
 -   ⚠️ Place a biomarker claim on the discovery → verification → validation → clinical ladder
--   ⚠️ Recognise the wrong-control-group error, and design around it
+-   ⚠️ Recognize the wrong-control-group error, and design around it
 -   Say what an AUC of 0.94 in a discovery study is worth
 -   Distinguish diagnostic, prognostic and predictive biomarkers, and say which one a study actually tested
 -   Write the design for a biomarker study you could run in your own department
@@ -162,7 +162,7 @@ The answer to the motivating question: **no**, not from that study.
 ::: {.callout-warning collapse="true"}
 ## Differences in sample collection
 
-Cases were bled in an oncology ward and controls at a screening centre, so collection tube, time to processing and fasting state all differ systematically between groups (🔗 [W9 §6](w9_proteomics_tech.qmd#w9-s6)). Some of that AUC reflects **where the blood was drawn**.
+Cases were bled in an oncology ward and controls at a screening center, so collection tube, time to processing and fasting state all differ systematically between groups (🔗 [W9 §6](w9_proteomics_tech.qmd#w9-s6)). Some of that AUC reflects **where the blood was drawn**.
 :::
 
 ✅ Ask: were cases and controls sampled at the same point in the care pathway, in the same place, into the same tubes?
@@ -194,7 +194,7 @@ Sensitivity 90%, specificity 90%:
 
 **③ Fix the collection protocol before the first sample.** Same tubes, same time-to-spin, same aliquot volume, freeze–thaw logged. Written down, one page.
 
-**④ Randomise across batches.** 🔗 [W1 §3.3](../part1/w1_intro.qmd#w1-s3-3). In a real analysis, this is the part that matters most!
+**④ Randomize across batches.** 🔗 [W1 §3.3](../part1/w1_intro.qmd#w1-s3-3). In a real analysis, this is the part that matters most!
 
 **⑤ Reserve a validation set before you look at anything.** Split by patient, ideally by recruitment site or time period.
 
@@ -207,7 +207,7 @@ You do not need a new prospective cohort to start.
 
 -   ✅ Many hospitals bank residual serum or plasma. Ask what exists and under what consent
 -   ✅ A retrospective set selected **by outcome** (responders vs non-responders, relapsed vs not) is a stronger design than consecutive recruitment, and it already has follow-up attached
--   ⚠️ The catch: banked samples were collected under whatever conditions prevailed at the time, so pre-analytical variation is a real risk. Check whether collection was protocolised
+-   ⚠️ The catch: banked samples were collected under whatever conditions prevailed at the time, so pre-analytical variation is a real risk. Check whether collection was protocolized
 -   ✅ An affinity panel on 300 banked samples is often cheaper and far more informative than MS on 30 fresh ones
 :::
 

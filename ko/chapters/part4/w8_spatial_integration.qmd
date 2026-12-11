@@ -17,7 +17,7 @@ execute:
 - ⚠️ reference 데이터셋이 답을 결정하는 이유와 reference를 신뢰하기 전에 확인할 사항을 말할 수 있다
 - 단일세포 해상도 데이터는 deconvolution 대신 annotation하는 이유와, 그 label이 어디서 틀리는지 말할 수 있다
 - 세포 유형 지도와 **niche** 지도를 구분하고, 대개 두 번째 지도에 생물학적 의미가 있는 이유를 말할 수 있다
-- ⚠️ structure-preserving null을 사용해 co-localisation을 검정할 수 있다
+- ⚠️ structure-preserving null을 사용해 co-localization을 검정할 수 있다
 - ⚠️ 이웃한 spot이 유의성을 부풀리는 이유와 그 대처법을 말할 수 있다
 - ⚠️ spot이 아니라 환자를 단위로 환자군 간 niche를 비교할 수 있다
 - ⚠️ ligand–receptor 추론에 거리 제한이 더해 주는 것과 여전히 보여 주지 못하는 것을 말할 수 있다
@@ -41,7 +41,7 @@ execute:
 
 | 방법 | 접근법 | 특징 |
 |---------------|--------------------------|------------------------------|
-| **RCTD** | 통계 model, platform 효과까지 modelling | 견고, 널리 쓰임 |
+| **RCTD** | 통계 model, platform 효과까지 modeling | 견고, 널리 쓰임 |
 | **cell2location** | Bayesian, absolute abundance 추정 | ✅ 비율뿐 아니라 cell 수까지 |
 | **CARD** | spot 간 spatial correlation 이용 | 이웃 spot 정보를 함께 씀 |
 | **SPOTlight** | NMF 기반 | 빠름 |
@@ -103,12 +103,12 @@ Spot별 cell type 지도도 유용하지만 여전히 한 번에 한 위치만 �
 
 💡 왼쪽 패널에서 빠지는 것을 보기. T cell과 macrophage는 거의 어디에나 있지만 **거의 어디서도 우세하지 않음**. 그래서 "우세 cell type" 지도에선 완전히 사라짐. 정체성(identity)이 아니라 조성(composition)을 봐야 면역 biology가 보임
 
-## 2) Co-localisation 분석 {#w8-s2-2}
+## 2) Co-localization 분석 {#w8-s2-2}
 
 ::: {.callout-warning collapse="true"}
 ## Null model 선택
 
-Co-localisation("Cell type A와 B가 기대보다 자주 같이 나온다")을 말하려면 먼저 *기대*를 정의해야 함
+Co-localization("Cell type A와 B가 기대보다 자주 같이 나온다")을 말하려면 먼저 *기대*를 정의해야 함
 
 - ❌ **Complete spatial randomness**는 잘못된 null. 조직은 무작위가 아님(층, 혈관, 피막, 샘). 거의 어떤 두 cell type을 골라도 이 null보다는 자주 같이 나옴 (거의 무조건 유의하게 나옴)
 - ✅ 전체 architecture와 cell type별 총 abundance는 유지한 채 **조직 안에서 label permutation**
@@ -272,7 +272,7 @@ library(FNN)
 coords <- GetTissueCoordinates(sp)
 nn     <- get.knn(as.matrix(coords), k = 6)$nn.index
 
-# neighbourhood composition per spot
+# neighborhood composition per spot
 nbr_comp <- t(apply(nn, 1, \(idx) colMeans(props[idx, , drop = FALSE])))
 
 set.seed(1)
@@ -289,7 +289,7 @@ from sklearn.cluster import KMeans
 coords = sp.obsm["spatial"]
 nn = NearestNeighbors().fit(coords).kneighbors(coords, n_neighbors=7, return_distance=False)[:, 1:]   # drop self
 
-# neighbourhood composition per spot
+# neighborhood composition per spot
 nbr_comp = props.to_numpy()[nn].mean(axis=1)
 
 sp.obs["niche"] = KMeans(n_clusters=5, n_init=10, random_state=1).fit_predict(nbr_comp).astype(str)
@@ -303,7 +303,7 @@ sq.pl.spatial_scatter(sp, color="niche")
 ### R
 
 ```{r}
-# Does your co-localisation survive a structure-preserving null?
+# Does your co-localization survive a structure-preserving null?
 observed <- cor(props[, "CD8 T"], props[, "Macrophage"])
 
 null <- replicate(1000, {
@@ -318,7 +318,7 @@ cat("observed:", round(observed, 3),
 ### Python
 
 ```{python}
-# Does your co-localisation survive a structure-preserving null?
+# Does your co-localization survive a structure-preserving null?
 observed = np.corrcoef(props["CD8 T"], props["Macrophage"])[0, 1]
 
 rng  = np.random.default_rng(1)
@@ -367,9 +367,9 @@ print("observed:", round(observed, 3), " null 95%:", np.round(np.quantile(null, 
 | Absolute abundance | 비율이 아니라 추정된 세포 수 |
 | Cell-level annotation | 단일세포 참조를 이용해 분할된 세포마다 label 하나를 붙이는 방법. 단일세포 해상도 플랫폼에서 deconvolution을 대신함 |
 | Panel | Imaging 플랫폼이 측정하도록 미리 고른 유전자 목록. marker가 빠진 세포 유형은 부를 수 없음 |
-| Niche / neighbourhood | 한 위치 주변에서 반복되는 국소 세포 조성 |
+| Niche / neighborhood | 한 위치 주변에서 반복되는 국소 세포 조성 |
 | Niche fraction (per patient) | 환자 절편 중 각 niche가 차지하는 비율. 환자군 비교의 단위 |
-| Co-localisation | 두 세포 유형이 우연히 기대되는 빈도보다 자주 함께 나타나는 현상 |
+| Co-localization | 두 세포 유형이 우연히 기대되는 빈도보다 자주 함께 나타나는 현상 |
 | Structure-preserving null | 조직의 공간 구조를 유지한 채 비교 기준을 만드는 순열 방법 |
 | Label transfer | 단일세포 주석을 공간 데이터에 투영하는 방법 |
 | Spatially constrained CCC | 신호 도달 범위 안의 세포 쌍으로 제한한 ligand–receptor 분석 |

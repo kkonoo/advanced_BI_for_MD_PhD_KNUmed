@@ -74,5 +74,5 @@
 <rect x="446" y="360" width="410" height="76" rx="9" fill="#e8f5f0" stroke="#1D9E75" stroke-width="1.8"/>
 <text x="470" y="384" font-size="12.5" font-weight="700" fill="#0F6E56">✅ The useful reading is the row pattern</text>
 <text x="470" y="406" font-size="12" fill="#3d7a68">Factor 2 is shared across three omics layers, which points</text>
-<text x="470" y="424" font-size="12" fill="#3d7a68">to a coordinated programme. Factor 3 is RNA-only: check it first.</text>
+<text x="470" y="424" font-size="12" fill="#3d7a68">to a coordinated program. Factor 3 is RNA-only: check it first.</text>
 </svg>

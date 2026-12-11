@@ -1,5 +1,5 @@
 ---
-title: "W13. Interpretation & Visualisation"
+title: "W13. Interpretation & Visualization"
 author: "Eunji Ha"
 date: last-modified
 format: html
@@ -54,7 +54,7 @@ Four principles. The two examples that follow (§2, §3) apply them.
 
 -   ✅ **Main**: figures that show a claim directly
 -   ✅ **Supplement**: QC, parameter comparisons, the marker plots used for annotation, robustness checks that do not change the claim, full gene lists (as tables)
--   ⚠️ A six-panel "characterisation" figure asks the reader to do your interpreting for you. QC panels are not wasted; they belong in the supplement
+-   ⚠️ A six-panel "characterization" figure asks the reader to do your interpreting for you. QC panels are not wasted; they belong in the supplement
 
 ## 2) Ordering the figures {#w13-s1-2}
 
@@ -73,16 +73,16 @@ Don't pick from habit. First decide **what the reader has to compare with what**
 
 -   ✅ With small n (≤ 10), plot each sample as a point instead of a bar. n is patients or animals, not cells
 -   ✅ Order categories by meaning or by value, not alphabetically
--   ✅ Give the same group or cell type the same colour in every figure. Avoid red–green pairs
+-   ✅ Give the same group or cell type the same color in every figure. Avoid red–green pairs
 -   ⚠️ **Never a dual y-axis.** Two scales on one plot let the author choose the apparent relationship. Use two panels instead, or index both to a common baseline
 -   ⚠️ UMAP is a map for orientation. Don't read meaning into distances between clusters
 
 ::: {.callout-tip collapse="true"}
 ## Basic rules for omics figures
 
--   ✅ **Show the patients.** Points per patient, coloured by nothing else, are more convincing than any summary statistic
--   ✅ **Direct labelling.** With two to four series, labels on the plot beat a legend the reader has to keep glancing back at
--   ✅ **Tone down the background.** Grid lines and axes in light grey; the data is the only thing that should be dark. Use the accent colour for the one thing the claim needs
+-   ✅ **Show the patients.** Points per patient, colored by nothing else, are more convincing than any summary statistic
+-   ✅ **Direct labeling.** With two to four series, labels on the plot beat a legend the reader has to keep glancing back at
+-   ✅ **Tone down the background.** Grid lines and axes in light gray; the data is the only thing that should be dark. Use the accent color for the one thing the claim needs
 :::
 
 ## 4) Figures vs. tables {#w13-s1-4}
@@ -117,7 +117,7 @@ A standard figure in RNA-seq papers: DE between patients and controls → GSEA t
 
 ![Panel a shows which gene sets move, b how one of them is enriched, and c which genes drive it. The evidence for a group difference is the NES and FDR in a and b.](/assets/img/w13/leading_edge.svg){fig-align="center"}
 
--   ✅ Show only a few top gene sets in a. Bars start at zero (NES), and the accent colour goes only to the set examined in b
+-   ✅ Show only a few top gene sets in a. Bars start at zero (NES), and the accent color goes only to the set examined in b
 -   ✅ The **leading edge** is the set of genes that push the running enrichment score up to its peak. It lets you name genes instead of a pathway
 -   ✅ One column per sample in the heatmap, grouped, with n shown. A patient who barely responds stays visible
 -   ✅ Conclusion sentence: *"Patients show an interferon-α response (NES 2.4, FDR < 0.001), led by IFI44L, ISG15 and MX1 (n = 6 vs 6)."*
@@ -131,9 +131,9 @@ Making this one figure involves both **figure traps** and **analysis traps**.
 Where they turn up in this example:
 
 -   ⚠️ **Truncated axis.** A bar chart of the top gene sets (NES or −log~10~ FDR, as in panel a) or of key-gene expression that does not start at zero inflates the difference, because a bar's length *is* the value. If zero is uninformative, use points or a dot plot instead
--   ⚠️ **Rainbow colour map** on the heatmap. Not perceptually ordered, invents boundaries where data is smooth, and fails in greyscale and for colour-vision deficiency. ✅ Use a single-hue sequential ramp for magnitude, and a two-hue diverging ramp with a neutral midpoint for signed values such as z-scores
+-   ⚠️ **Rainbow color map** on the heatmap. Not perceptually ordered, invents boundaries where data is smooth, and fails in greyscale and for color-vision deficiency. ✅ Use a single-hue sequential ramp for magnitude, and a two-hue diverging ramp with a neutral midpoint for signed values such as z-scores
 -   ⚠️ **Bars that hide n.** A qPCR check of the key genes (n = 3) drawn as bar plus SEM implies a precision you do not have. ✅ With n ≤ 10, plot the individual points
--   ⚠️ **Row-scaled heatmap.** Row scaling forces every gene to span the full colour range, so noise looks structured. A diverging scale with an off-centre midpoint exaggerates one direction. ✅ Say "z-score per gene" in the legend and centre the scale at zero
+-   ⚠️ **Row-scaled heatmap.** Row scaling forces every gene to span the full color range, so noise looks structured. A diverging scale with an off-center midpoint exaggerates one direction. ✅ Say "z-score per gene" in the legend and center the scale at zero
 
 ## 2) Analysis traps {#w13-s2-2}
 
@@ -238,7 +238,7 @@ gseaGO.res2d[["Term", "NES", "FDR q-val"]].head(6)
 
 ### ④ Naming the driver genes
 
-"Enriched for immune response" is compatible with almost any inflammatory tissue. **"Interferon signalling, driven by *IFI44L*, *ISG15* and *MX1*"** is a sentence a reader can act on, and check. The leading edge gives you those gene names.
+"Enriched for immune response" is compatible with almost any inflammatory tissue. **"Interferon signaling, driven by *IFI44L*, *ISG15* and *MX1*"** is a sentence a reader can act on, and check. The leading edge gives you those gene names.
 
 ------------------------------------------------------------------------
 
@@ -248,12 +248,12 @@ These are Figures 1–2 of the order cards in §1. Almost every scRNA-seq paper 
 
 ## 1) Comparing change across cell types {#w13-s3-1}
 
-![Same data, same bars. Sorting and labelling alone put the answer in the first row.](/assets/img/w13/composition_celltypes.svg){fig-align="center"}
+![Same data, same bars. Sorting and labeling alone put the answer in the first row.](/assets/img/w13/composition_celltypes.svg){fig-align="center"}
 
 The question is "which cell type changes most between conditions?", so the figure should show that answer first.
 
 -   ✅ **Sort by the number the question asks about.** Alphabetical or cluster order is just the order of the analysis. Sorted by fold, the top row is the answer
--   ✅ **Drop the grey count panel; put the cell number under each name.** Cell numbers are reference information and do not need a panel of their own
+-   ✅ **Drop the gray count panel; put the cell number under each name.** Cell numbers are reference information and do not need a panel of their own
 -   ✅ **Write the fold as a number.** Don't make the reader compare bar ends by eye
 -   ⚠️ **Scale both samples to the same size before splitting the bar.** On raw counts, every bar leans toward the sample with more cells, and 0.5 no longer means "no change"
 
@@ -261,9 +261,9 @@ The question is "which cell type changes most between conditions?", so the figur
 
 Neutrophils changed most, so the next question is which neutrophils. The data has the same form as in 1) (composition by condition), but now the subsets are the subject.
 
-![With the same template, the subsets are buried in the axis labels. Colour the subsets and put the conditions side by side.](/assets/img/w13/composition_subsets.svg){fig-align="center"}
+![With the same template, the subsets are buried in the axis labels. Color the subsets and put the conditions side by side.](/assets/img/w13/composition_subsets.svg){fig-align="center"}
 
--   ✅ **Colour goes to what you compare.** Here that is the subsets, so they get the colour and the conditions sit side by side on the x-axis
+-   ✅ **Color goes to what you compare.** Here that is the subsets, so they get the color and the conditions sit side by side on the x-axis
 -   ✅ **Ordered subsets get one sequential hue.** Maturation stages have an order, so darker means less mature, and the immature subsets you want to stress stand out on their own
 -   ✅ **Compute shares within the parent population.** On the left, 68% of mature neutrophils come from the infected sample, which looks like an increase. It only reflects nearly three times more neutrophils overall: within neutrophils, the mature share fell from 67% to 50%
 -   ⚠️ **Check the cell numbers behind each fold.** Only 13 control neutrophils are proliferating. A fold resting on a handful of cells needs a per-animal check such as FACS (Figure 3 of the order cards). With one library per condition, a fold describes; it does not test
@@ -274,11 +274,11 @@ Neutrophils changed most, so the next question is which neutrophils. The data ha
 | | 1) All cell types | 2) Neutrophil subsets |
 |--------------|-----------------------------|-----------------------------|
 | Question | Which cell type changes most? | Which maturation stages grow within neutrophils? |
-| Colour | Condition | Subset (one hue, in maturation order) |
+| Color | Condition | Subset (one hue, in maturation order) |
 | Axis | Cell types, sorted by fold | The two conditions side by side |
 | Numbers | Cell number under each name, fold on the right | % inside the bars, fold on the right |
 
-✅ The question decides the figure, not the shape of the data. Put what the reader must compare closest together and give it the strongest colour.
+✅ The question decides the figure, not the shape of the data. Put what the reader must compare closest together and give it the strongest color.
 :::
 
 ------------------------------------------------------------------------
@@ -295,14 +295,14 @@ Three to five cards, for your W14 project or an analysis you are doing now.
 
 ## 2) Reviewing the figure you brought {#w13-s4-2}
 
-Work in pairs. For your neighbour's figure:
+Work in pairs. For your neighbor's figure:
 
 -   ① Write its conclusion as one sentence. Can you?
 -   ② Does the plot fit the comparison the reader has to see? Is there a better form in the §1 gallery?
 -   ③ Does the axis start at zero, and should it?
 -   ④ Can you see the n? Can you see individual patients?
 -   ⑤ If there is a heatmap: how were the genes chosen, and was it row-scaled?
--   ⑥ If there is a colour scale: sequential, diverging, or rainbow, and does it match the job?
+-   ⑥ If there is a color scale: sequential, diverging, or rainbow, and does it match the job?
 -   ⑦ Which panel could move to the supplement without weakening the point?
 
 ## 3) Rebuild one plot {#w13-s4-3}
@@ -400,11 +400,11 @@ plt.show()
 -   ✅ **Figure order is the order of the argument.** The conclusion sentences, read in order, should read like the results of the abstract
 -   ✅ **Choose the plot from the comparison to show.** Never a dual y-axis
 -   ✅ **Trends in figures, values to look up in tables.** Never the same data in both
--   ⚠️ Four figure traps: **truncated axes**, **rainbow colour maps**, **bars hiding n**, **row-scaled heatmaps**
+-   ⚠️ Four figure traps: **truncated axes**, **rainbow color maps**, **bars hiding n**, **row-scaled heatmaps**
 -   ⚠️ Selecting genes because they differ, then showing them as a heatmap, **creates** the blocks (circular selection). A leading-edge heatmap names the genes; the evidence is the GSEA statistic
 -   ⚠️ **The enrichment background determines the result.** Use the genes you actually tested, not the genome. Collapse redundant GO terms; prefer GSEA on the ranked list
--   ✅ **Name genes, not terms.** "Interferon signalling, driven by *ISG15*" beats "immune response"
--   ✅ Even for the same composition data, the question decides the figure: colour what you compare, sort by the number the question asks about
+-   ✅ **Name genes, not terms.** "Interferon signaling, driven by *ISG15*" beats "immune response"
+-   ✅ Even for the same composition data, the question decides the figure: color what you compare, sort by the number the question asks about
 
 ------------------------------------------------------------------------
 
@@ -423,7 +423,7 @@ plt.show()
 | GSEA | Enrichment on a ranked list, without a cut-off |
 | Leading edge | The genes that push a GSEA running score to its peak; the genes driving the set |
 | Term redundancy | Nested GO terms reporting the same finding repeatedly |
-| Direct labelling | Naming series on the plot instead of in a legend |
+| Direct labeling | Naming series on the plot instead of in a legend |
 
 ------------------------------------------------------------------------
 

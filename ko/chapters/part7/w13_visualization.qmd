@@ -54,7 +54,7 @@ knitr:
 
 -   ✅ **Main**: 주장을 직접 보여 주는 그림
 -   ✅ **Supplement**: QC, 분석 parameter 비교, annotation에 쓴 marker 그림, 주장을 바꾸지 않는 재현 확인, 전체 gene 목록(표)
--   ⚠️ 6-panel짜리 "characterisation" 그림은 해석을 독자에게 떠넘기는 것. QC panel은 버리지 말고 supplement로
+-   ⚠️ 6-panel짜리 "characterization" 그림은 해석을 독자에게 떠넘기는 것. QC panel은 버리지 말고 supplement로
 
 ## 2) 그림 순서 정하기 {#w13-s1-2}
 
@@ -81,7 +81,7 @@ knitr:
 ## 오믹스 그림의 기본 원칙
 
 -   ✅ **환자를 보여주기.** 다른 걸로 색칠하지 않은 환자별 point가 어떤 요약통계보다 나음
--   ✅ **Direct labelling.** Series가 2–4개면 그림 위에 바로 이름을 쓰는 편이 눈이 왔다 갔다 해야 하는 legend보다 나음
+-   ✅ **Direct labeling.** Series가 2–4개면 그림 위에 바로 이름을 쓰는 편이 눈이 왔다 갔다 해야 하는 legend보다 나음
 -   ✅ **배경 요소는 뒤로.** Grid와 축은 연한 회색, 진한 건 data뿐. 강조색은 주장에 필요한 것 하나에만
 :::
 
@@ -238,7 +238,7 @@ gseaGO.res2d[["Term", "NES", "FDR q-val"]].head(6)
 
 ### ④ 주도 유전자 명시
 
-"면역반응 enrichment"는 거의 모든 염증 조직에 해당함. **"*IFI44L*, *ISG15*, *MX1*이 주도하는 interferon signalling"** 은 독자가 써먹고 확인할 수 있는 문장. 그 gene 이름을 주는 게 leading edge
+"면역반응 enrichment"는 거의 모든 염증 조직에 해당함. **"*IFI44L*, *ISG15*, *MX1*이 주도하는 interferon signaling"** 은 독자가 써먹고 확인할 수 있는 문장. 그 gene 이름을 주는 게 leading edge
 
 ------------------------------------------------------------------------
 
@@ -403,7 +403,7 @@ plt.show()
 -   ⚠️ 그림의 함정 넷: **truncated axis**, **rainbow color map**, **n을 숨기는 막대**, **row scaling한 heatmap**
 -   ⚠️ 차이 나는 gene을 골라 heatmap으로 그리면 block을 **만들어냄** (circular selection). Leading-edge heatmap은 gene 이름을 보여 줄 뿐이고, 증거는 GSEA 통계
 -   ⚠️ **Enrichment background가 결과를 좌우함.** Genome 전체가 아니라 실제로 검정한 gene으로. 중복 GO term은 합치고, 되도록 순위 목록으로 GSEA
--   ✅ **Term 대신 gene 이름.** "면역반응"보다 "*ISG15*가 주도하는 interferon signalling"이 나음
+-   ✅ **Term 대신 gene 이름.** "면역반응"보다 "*ISG15*가 주도하는 interferon signaling"이 나음
 -   ✅ 같은 composition data라도 질문이 그림을 정함. 색은 비교할 대상에, 정렬은 질문이 묻는 숫자로
 
 ------------------------------------------------------------------------
@@ -423,7 +423,7 @@ plt.show()
 | GSEA | 임계값 없이 순위가 매겨진 전체 목록을 사용하는 풍부도 분석 |
 | Leading edge | GSEA에서 running score가 최고점에 이르기까지 기여한 gene. 그 gene set을 이끄는 gene |
 | Term redundancy | 서로 포함 관계인 GO 용어가 같은 결과를 반복해 보고하는 현상 |
-| Direct labelling | 범례 대신 그림 위에 각 계열의 이름을 직접 쓰는 방식 |
+| Direct labeling | 범례 대신 그림 위에 각 계열의 이름을 직접 쓰는 방식 |
 
 ------------------------------------------------------------------------
 

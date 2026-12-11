@@ -167,7 +167,7 @@
 <circle cx="750" cy="390" r="11" fill="#efecf5" stroke="#b9b1cc" stroke-width="1.2"/>
 <circle cx="750" cy="454" r="11" fill="#efecf5" stroke="#b9b1cc" stroke-width="1.2"/>
 <circle cx="776" cy="422" r="11" fill="#efecf5" stroke="#b9b1cc" stroke-width="1.2"/>
-<text x="568" y="358" font-size="12" fill="#185FA5" font-weight="700" text-anchor="middle">hub: most neighbours (degree)</text>
+<text x="568" y="358" font-size="12" fill="#185FA5" font-weight="700" text-anchor="middle">hub: most neighbors (degree)</text>
 <text x="648" y="492" font-size="12" fill="#a8401d" font-weight="700" text-anchor="middle">bottleneck: most shortest paths</text>
 <text x="648" y="508" font-size="12" fill="#a8401d" font-weight="700" text-anchor="middle">pass through it (betweenness)</text>
 <text x="466" y="537" font-size="11.5" fill="#8A7FA3">remove X and the network splits in two</text>
