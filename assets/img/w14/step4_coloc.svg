@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 418" width="880" height="418" font-family="Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
 <defs><marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8A7FA3"/></marker></defs>
 <rect x="0.0" y="0.0" width="880.0" height="418.0" rx="0" fill="#fcfcfb"/>
-<text x="24.0" y="28.0" font-size="15" fill="#4A3D6B" font-weight="700" text-anchor="start">Colocalisation: do the GWAS signal and the gene's eQTL come from the same variant?</text>
+<text x="24.0" y="28.0" font-size="15" fill="#4A3D6B" font-weight="700" text-anchor="start">Colocalization: do the GWAS signal and the gene's eQTL come from the same variant?</text>
 <text x="24.0" y="66.0" font-size="12.5" fill="#2f2740" font-weight="700" text-anchor="start">GWAS: ALM</text>
 <text x="24.0" y="84.0" font-size="11" fill="#6b6280" font-weight="400" text-anchor="start">locus 1</text>
 <line x1="120.0" y1="108.0" x2="430.0" y2="108.0" stroke="#d9d4e4" stroke-width="1.4"/>
@@ -199,7 +199,7 @@
 <rect x="470.0" y="216.0" width="200.0" height="16.0" rx="3" fill="#f3f0f7"/>
 <rect x="470.0" y="216.0" width="8.0" height="16.0" rx="3" fill="#8fc9b4"/>
 <text x="680.0" y="229.0" font-size="12.5" fill="#6b6280" font-weight="700" text-anchor="start">0.04</text>
-<text x="720.0" y="155.0" font-size="12" fill="#17694f" font-weight="700" text-anchor="start">GENE-A colocalises</text>
+<text x="720.0" y="155.0" font-size="12" fill="#17694f" font-weight="700" text-anchor="start">GENE-A colocalizes</text>
 <text x="720.0" y="229.0" font-size="12" fill="#6b6280" font-weight="700" text-anchor="start">PP.H3 0.88:</text>
 <text x="720.0" y="245.0" font-size="11.5" fill="#6b6280" font-weight="400" text-anchor="start">a different variant</text>
 <text x="24.0" y="290.0" font-size="12.5" fill="#2f2740" font-weight="700" text-anchor="start">Direction (SMR): GENE-A expression in muscle by genotype at the shared variant</text>

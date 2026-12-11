@@ -103,7 +103,7 @@ Gap은 분야 지도가 있어야 보임. 최근 리뷰 2–3편 → 최근 3년
 | Gap | ALM locus의 signal이 어느 cell type의 어느 gene으로 가는지 모름 |
 | 질문 | ALM risk variant는 근육의 어느 cell type에서 어느 gene의 발현을 바꿀까? |
 | 가설 | ALM heritability는 type II myofiber의 열린 chromatin에 몰려 있고, 상위 locus의 일부는 그 cell type에서 gene 발현을 낮춰 근량을 줄인다 |
-| 예측 | ① type II myofiber 특이 gene·peak에서 heritability enrichment가 다른 cell type보다 높다 ② 상위 locus 중 일부가 근육 eQTL과 colocalise하고 risk allele에서 발현이 낮다 |
+| 예측 | ① type II myofiber 특이 gene·peak에서 heritability enrichment가 다른 cell type보다 높다 ② 상위 locus 중 일부가 근육 eQTL과 colocalize하고 risk allele에서 발현이 낮다 |
 | 대안 가설 | signal은 근육이 아니라 뇌(운동 신경)나 결합조직에 몰려 있다 |
 
 -   ✅ **틀릴 수 있어야 함**: 어떤 결과면 틀렸다고 할지 미리. 여기선 "근육 cell type에서 enrichment가 없으면"
@@ -114,7 +114,7 @@ Gap은 분야 지도가 있어야 보임. 최근 리뷰 2–3편 → 최근 3년
 -   생물학적: risk variant는 대부분 gene 발현 조절로 작동한다 (GWAS hit의 약 90%가 non-coding, 🔗 [W3 §3.2](../part2/w3_gwas.qmd#w3-s3-2))
 -   생물학적: 근량 signal은 근육 안에서 작동한다
 -   기술적: 공개된 근육 scRNA·scATAC atlas가 있다
--   기술적: 근육 eQTL의 sample 수로 colocalisation을 잡을 수 있다
+-   기술적: 근육 eQTL의 sample 수로 colocalization을 잡을 수 있다
 -   기술적: 고른 gene을 바꾸면 cell이나 mouse에서 근육 표현형이 보인다
 
 ------------------------------------------------------------------------
@@ -181,7 +181,7 @@ Gap은 분야 지도가 있어야 보임. 최근 리뷰 2–3편 → 최근 3년
 
 ## 5) [4] Variant → gene {#w14-s4-5}
 
-![GWAS와 같은 variant에서 eQTL signal이 나오는 gene(GENE-A)만 colocalise함. 방향은 genotype별 발현에서 읽음. 가상의 예](../../../assets/img/w14/step4_coloc.svg){fig-align="center"}
+![GWAS와 같은 variant에서 eQTL signal이 나오는 gene(GENE-A)만 colocalize함. 방향은 genotype별 발현에서 읽음. 가상의 예](../../../assets/img/w14/step4_coloc.svg){fig-align="center"}
 
 여기서 분석 단위가 variant에서 gene으로 바뀜
 
@@ -191,7 +191,7 @@ Gap은 분야 지도가 있어야 보임. 최근 리뷰 2–3편 → 최근 3년
 -   ✅ 방향은 score가 아니라 **열로** 남김. knockdown을 할지 overexpression을 할지 정하는 정보
 -   ⚠️ nearest gene과 Open Targets L2G는 비교용 열. L2G를 score에 넣으면 coloc을 두 번 셈
 
-🔗 colocalisation: [W3 §3.2](../part2/w3_gwas.qmd#w3-s3-2) · 효과 방향과 MR: [W12 §2.1](../part6/w12_network_drug.qmd#w12-s2-1)
+🔗 colocalization: [W3 §3.2](../part2/w3_gwas.qmd#w3-s3-2) · 효과 방향과 MR: [W12 §2.1](../part6/w12_network_drug.qmd#w12-s2-1)
 
 ## 6) [5] Gene annotation {#w14-s4-6}
 
@@ -247,7 +247,7 @@ locus window 안 모든 gene에 네 가지를 붙임. 서로 입력을 주고받
 | ALM GWAS의 검정력이 충분하다 (h² z ≥ 4) | 1 | 2주 | [1] |
 | 근량 signal이 근육 cell type에 몰린다 | 3 | 2개월 | [2B] |
 | 근육 cell type scATAC이 공개돼 있다 | 3 | 1개월 | [2B] |
-| 근육 eQTL로 상위 locus 일부가 colocalise한다 | 3 | 4개월 | [4] |
+| 근육 eQTL로 상위 locus 일부가 colocalize한다 | 3 | 4개월 | [4] |
 | A 등급 gene을 바꾸면 C2C12에서 표현형이 보인다 | 4 | 12개월 | wet lab |
 | 같은 효과가 mouse에서 재현된다 | 4 | 24개월 | wet lab |
 
@@ -359,7 +359,7 @@ Data 만지기 전에 쓰기. 한 페이지, 제목 열 개. 아래는 sarcopeni
 ## 흔한 실패 유형
 
 -   ❌ **gene 목록에서 멈춤.** "후보 gene 50개를 찾았어요". 어느 cell type에서, 어느 방향으로? 실험 하나로 이어지게
--   ❌ **tissue를 정하지 않음.** 전 tissue eQTL 중 최대를 쓰면 무엇이든 어딘가에서 colocalise함
+-   ❌ **tissue를 정하지 않음.** 전 tissue eQTL 중 최대를 쓰면 무엇이든 어딘가에서 colocalize함
 -   ❌ **n이 틀림.** "cell이 40,000개예요". donor는 몇 명? (🔗 [W5 §5](../part3/w5_scrna_qc.qmd#w5-s5))
 -   ❌ **위험한 가정을 마지막에.** mouse 실험이 되어야만 의미가 있는 설계
 :::
@@ -436,7 +436,7 @@ Data 만지기 전에 쓰기. 한 페이지, 제목 열 개. 아래는 sarcopeni
 | Unit of analysis | 그 단계에서 결과표의 한 행이 되는 단위 (disease, variant, gene) |
 | Credible set | 원인 variant를 정해진 확률(예: 95%)로 포함하는 가장 작은 variant 집합 |
 | Context (tissue, cell type) | genetic signal이 몰린 곳. 뒤 단계에서 쓸 ATAC과 QTL을 정함 |
-| Colocalisation | 두 signal(GWAS와 QTL)이 같은 원인 variant를 공유하는지 보는 분석 |
+| Colocalization | 두 signal(GWAS와 QTL)이 같은 원인 variant를 공유하는지 보는 분석 |
 | Evidence tier | 독립된 근거 종류의 수로 매긴 gene 등급 (A, B, C) |
 | Scorecard | locus × gene 행에 근거 항목을 0 / 1 / NA로 적은 표 |
 | Unit of replication | 독립적으로 반복할 수 있는 대상(대개 사람, donor) |
@@ -460,7 +460,7 @@ Munafò MR, et al. [*A manifesto for reproducible science.*](https://doi.org/10.
 Liu H, et al. [*Kidney multiome-based genetic scorecard reveals convergent coding and regulatory variants.*](https://doi.org/10.1126/science.adp4753) Science. 2025.\
 Finucane HK, et al. [*Heritability enrichment of specifically expressed genes identifies disease-relevant tissues and cell types.*](https://doi.org/10.1038/s41588-018-0081-4) Nat Genet. 2018.\
 Wang G, et al. [*A simple new approach to variable selection in regression, with application to genetic fine mapping.*](https://doi.org/10.1111/rssb.12388) J R Stat Soc B. 2020.\
-Giambartolomei C, et al. [*Bayesian test for colocalisation between pairs of genetic association studies using summary statistics.*](https://doi.org/10.1371/journal.pgen.1004383) PLoS Genet. 2014.
+Giambartolomei C, et al. [*Bayesian test for colocalization between pairs of genetic association studies using summary statistics.*](https://doi.org/10.1371/journal.pgen.1004383) PLoS Genet. 2014.
 
 ### 예시 (sarcopenia)
 

@@ -84,7 +84,7 @@
 <circle cx="536.0" cy="97.0" r="4.0" fill="#5B4D80"/>
 <circle cx="440.0" cy="82.0" r="7.5" fill="none" stroke="#D85A30" stroke-width="2"/>
 <text x="428.0" y="78.0" font-size="11" fill="#D85A30" font-weight="700" text-anchor="end">lead SNP</text>
-<text x="840.0" y="76.0" font-size="10.5" fill="#6b6280" font-weight="400" text-anchor="end">colour = LD (r²) with the lead</text>
+<text x="840.0" y="76.0" font-size="10.5" fill="#6b6280" font-weight="400" text-anchor="end">color = LD (r²) with the lead</text>
 <text x="24.0" y="256.0" font-size="12.5" fill="#2f2740" font-weight="700" text-anchor="start">② Fine-mapping (SuSiE): posterior inclusion probability (PIP) per variant</text>
 <line x1="90.0" y1="358.0" x2="840.0" y2="358.0" stroke="#d9d4e4" stroke-width="1.4"/>
 <line x1="90.0" y1="268.0" x2="90.0" y2="358.0" stroke="#d9d4e4" stroke-width="1.4"/>

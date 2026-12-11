@@ -13,7 +13,7 @@
 <line x1="314.0" y1="105.0" x2="330.0" y2="176.0" stroke="#c9c2d8" stroke-width="1.2"/>
 <rect x="566.0" y="50.0" width="290.0" height="110.0" rx="9" fill="#e8f5f0" stroke="#1D9E75" stroke-width="1.2"/>
 <text x="580.0" y="74.0" font-size="12.5" fill="#17694f" font-weight="700" text-anchor="start">5b  Expression in the chosen cell type</text>
-<text x="580.0" y="98.0" font-size="11.5" fill="#2f2740" font-weight="400" text-anchor="start">Detected in type II myofibres</text>
+<text x="580.0" y="98.0" font-size="11.5" fill="#2f2740" font-weight="400" text-anchor="start">Detected in type II myofibers</text>
 <text x="580.0" y="117.0" font-size="11.5" fill="#2f2740" font-weight="400" text-anchor="start">and specific to them</text>
 <text x="842.0" y="150.0" font-size="10.5" fill="#17694f" font-weight="700" text-anchor="end">adds evidence</text>
 <line x1="566.0" y1="105.0" x2="550.0" y2="176.0" stroke="#c9c2d8" stroke-width="1.2"/>
