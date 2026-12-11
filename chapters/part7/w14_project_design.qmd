@@ -242,16 +242,16 @@ What the collaborator table looks like (invented example):
 
 Give each hidden assumption from §3 a **risk** score and **the time until you can check it**.
 
-| Assumption (sarcopenia) | Risk 1–5 | Time to check | Step |
+| Assumption (sarcopenia) | Risk | Time to check | Step |
 |-----------------------------------------|:---:|:---:|:---:|
-| The ALM GWAS is well powered (h² z ≥ 4) | 1 | 2 weeks | [1] |
-| The lean mass signal is concentrated in muscle cell types | 3 | 2 months | [2B] |
-| Muscle cell type scATAC is publicly available | 3 | 1 month | [2B] |
-| Some top loci colocalize with muscle eQTL | 3 | 4 months | [4] |
-| Changing a grade A gene gives a phenotype in C2C12 | 4 | 12 months | wet lab |
-| The same effect replicates in mice | 4 | 24 months | wet lab |
+| The ALM GWAS is well powered (h² z ≥ 4) | 1 | 2 weeks | [1] |
+| The lean mass signal is concentrated in muscle cell types | 3 | 2 months | [2B] |
+| Muscle cell type scATAC is publicly available | 3 | 1 month | [2B] |
+| Some top loci colocalize with muscle eQTL | 3 | 4 months | [4] |
+| Changing a grade A gene gives a phenotype in C2C12 | 4 | 12 months | wet lab |
+| The same effect replicates in mice | 4 | 24 months | wet lab |
 
-Risk: 1 almost certain · 2 likely · 3 a coin flip · 4 probably not · 5 almost certainly not. Score honestly, **leaning toward being wrong**.
+Risk (1–5): 1 almost certain · 2 likely · 3 a coin flip · 4 probably not · 5 almost certainly not. Score honestly, **leaning toward being wrong**.
 
 -   🚩 A risk 4–5 assumption checked only after 18 months / more than 2–3 assumptions at risk 4–5 / risky assumptions chained one after another / easy things first
 -   🟢 **The riskiest assumption checked within six months** / several outcomes are all meaningful / if A fails there is a path to B
