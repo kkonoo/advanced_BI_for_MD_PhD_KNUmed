@@ -1,5 +1,5 @@
 ---
-title: "W14. 개인 프로젝트 설계"
+title: "W14. 연구 설계"
 author: "Eunji Ha"
 date: last-modified
 format: html
@@ -13,159 +13,353 @@ execute:
 
 이 장을 마치면 다음을 할 수 있어야 합니다.
 
--   폭넓은 관심사를 비교, 측정값, 데이터 출처가 있는 질문으로 좁힐 수 있다
--   ⚠️ Feasibility를 정직하게 판단하고 대부분의 첫 프로젝트가 실패하는 사분면을 알아볼 수 있다
--   분석을 시작하기 전에 네 개의 그림을 계획할 수 있다
--   자신의 프로젝트가 evidence ladder의 어느 단계까지 도달할 수 있는지 밝히고 다음 단계를 명시할 수 있다
--   ⚠️ 음성 결과가 완결된 프로젝트인 이유를 말할 수 있다
+-   아이디어 여러 개를 성공 가능성과 영향 두 축으로 비교하고, 고른 주제의 gap을 근거 논문과 함께 쓸 수 있다
+-   gap을 질문 → 가설 → 예측으로 바꾸고, 그 뒤에 숨은 가정을 적을 수 있다
+-   GWAS에서 disease mechanism까지 가는 단계를 분석 단위(disease → variant → gene) 순서로 설계할 수 있다
+-   ⚠️ 가장 위험한 가정을 가장 먼저 확인하도록 일정을 짜고 go/no-go를 정할 수 있다
+-   분석이 evidence ladder의 어느 단계까지 닿는지 밝히고, 다음 단계로 올릴 실험을 명시할 수 있다
 -   작성된 one-page protocol을 가지고 수업을 마칠 수 있다
 :::
 
 > 🤔 **동기 질문**
 >
-> 6개월 동안 매주 오후 한 번을 쓸 수 있습니다. 그 시간에 무엇을 할 가치가 있을까요?
+> Sarcopenia 연구를 시작하려고 근육량(ALM) GWAS를 열었더니 locus가 799개 나왔습니다. 실험할 수 있는 gene은 많아야 두세 개. 어느 gene부터, 왜 그 gene인지 어떻게 정할까요?
 
 ------------------------------------------------------------------------
 
-# 1. 질문 좁히기 {#w14-s1}
+# 1. 한 그림으로 보는 접근 {#w14-s1}
 
-![단계마다 범위를 좁힘. 실제로 착수할 수 있는 건 마지막 문장뿐](../../../assets/img/w14/scoping.svg){fig-align="center"}
+우리 연구실의 출발점은 genome. GWAS signal에서 시작해 어느 variant가, 어느 cell type에서, 어느 gene을, 어느 방향으로 바꾸는지 좁혀 가고, 마지막에 wet lab으로 넘김
 
-쓸 수 있는 질문엔 네 가지가 들어 있음:
+![하나의 disease를 단계마다 따라감. 왼쪽 열은 그 단계의 분석 단위](../../../assets/img/w14/genome_to_mechanism.svg){fig-align="center"}
 
--   **대상 집단**: 어떤 환자, 진료 과정의 어느 시점
--   **비교**: 무엇 vs 무엇
--   **측정값**: 실제로 뭘 정량하나
--   **데이터 출처**: 어디서 오나, 이미 있나
+-   ✅ **분석 단위가 바뀌는 순서대로** 단계를 놓음: disease(trait, tissue) → variant(locus, credible set) → gene
+-   ✅ **tissue와 cell type은 gene을 보기 전에** disease 수준에서 정함. 그래야 뒤에서 같은 정보를 두 번 세지 않음 (§4)
+-   ✅ 끝은 gene 목록이 아니라 **실험할 수 있는 기전 가설** 한 문장: "어느 cell type에서 어느 gene을 올리면/내리면 무엇이 바뀐다"
+-   💡 이 장은 처음부터 끝까지 **sarcopenia 하나**로 감. 주제 고르기(§2)부터 protocol(§7)까지 같은 예
 
-⚠️ 넷 중 하나라도 빠지면 프로젝트가 아니라 관심사
+::: {.callout-important collapse="true"}
+## 이 장의 예시에 대해
 
-::: {.callout-tip collapse="true"}
-## 문장 틀
-
-> *“\_\_\_\_ [대상 집단]에서, \_\_\_\_ [측정값]은 \_\_\_\_와 \_\_\_\_ [비교] 사이에 차이가 있는가? \_\_\_\_ [데이터 출처]를 사용한다.”*
-
-빈칸을 다 못 채우면 그 빈 칸이 바로 다음 할 일. 그리고 대개 분석이 아님: 병리과에 전화 한 통, 또는 공개 database에서 한 시간
+-   ALM GWAS의 규모(UK Biobank 450,243명, 799 locus)는 실제 논문 값 (Pei 2020)
+-   **gene 이름(GENE-A 등), variant, PIP, PP.H4 같은 수치는 모두 지어낸 것.** 설계를 보여 주기 위한 예이고 실제 결과가 아님
+-   단계와 parameter는 연구실 target gene discovery pipeline의 설계를 따름. 형식은 Liu 2025 (*Science*)의 genetic scorecard
 :::
 
 ------------------------------------------------------------------------
 
-# 2. 실현 가능성 (Feasibility) {#w14-s2}
+# 2. 주제 고르기와 gap {#w14-s2}
 
-![첫 프로젝트 대부분은 왼쪽 아래에서 멈추고, 거의 다 다섯 달째에야 알아챔](../../../assets/img/w14/feasibility.svg){fig-align="center"}
+## 1) 아이디어를 여러 개 {#w14-s2-1}
 
-## 1) 보유 데이터 점검 {#w14-s2-1}
+주제는 며칠 만에 고르고 몇 년 동안 풂. 고르는 데 시간을 더 써도 됨 (Fischbach 2024)
 
-전공의들이 늘 과소평가하는 목록:
+-   ✅ 아이디어 **3–5개**를 한 줄씩 쓰고, 각각 **성공 가능성 1–5**, **영향 1–5**로 매기기. 목표는 오른쪽 위
+-   ✅ 첫 아이디어는 의심부터. 나란히 놓고 비교해야 보임
 
--   ✅ **병리 archive**: outcome이 연결된 FFPE block. Spatial도 proteomics도 FFPE에서 됨 (🔗 [W7 §2.2](../part4/w7_spatial_basics.qmd#w7-s2-2))
--   ✅ **잔여 임상 검체**: 기관에 따라 기존 동의로 보관 중인 serum/plasma
--   ✅ **EHR**: 검사, 영상 판독, 약물, outcome이 이미 디지털로 있음
--   ✅ **다른 목적으로 모은 공개 data**: GEO, CELLxGENE, TCGA, UK Biobank return file. 질문 A에 답하려고 만든 dataset에 내 질문 B의 답이 들어 있는 경우가 정말 많음
--   ✅ **우리 과의 예전 연구**: 한 가지 목적으로 한 번 분석하고 끝난 data
+| 아이디어 (sarcopenia) | 성공 가능성 | 영향 |
+|-------------------------------------|:---:|:---:|
+| 노인 근육 scRNA-seq을 새로 만들기 | 2 | 3 |
+| ALM GWAS locus에서 근육 cell type별 target gene 찾기 | 4 | 4 |
+| PRS로 sarcopenia 고위험군 예측 | 4 | 2 |
+| 근감소 환자 혈장 proteomics biomarker | 3 | 3 |
 
-💡 좋은 전공의 프로젝트는 대개 **기존 dataset 하나**에 **원래 연구에선 아무도 관심 없던 임상 질문 하나**를 더한 것
+**아이디어 펌프.** 막히면 이렇게 물어보기
 
-## 2) 시간과 비용 {#w14-s2-2}
+-   💡 **체계적으로 넓히기**: gene 하나의 eQTL → 모든 cell type의 eQTL 지도
+-   💡 **기술의 한계**: GWAS는 locus는 주지만 gene과 cell type은 안 줌. 바로 이 장의 주제
+-   💡 **정지 사진 → 변화**: 한 시점 조직 → 노화·질병 진행 궤적
+-   💡 **짖지 않는 개**: 왜 이 risk variant는 이 cell type에서만 효과가 없을까?
 
-| 단계 | 현실적인 시간 |
-|-------------------------|-----------------------------------------|
-| 보관 검체 IRB / 윤리 승인 | ⚠️ 1–4개월, 여기서부터 일정이 시작됨 |
-| Block 찾고 반출 | 2–6주, 누군가 직접 해야 함 |
-| 절편, QC(DV200) | 2–4주 |
-| Core 시설 assay | 4–12주 |
-| 분석 | ⚠️ 항상 계획보다 오래 걸림 |
-| 논문 쓰기 | 그보다 더 오래 |
+⚠️ 함정 셋: 할 줄 아는 기술 때문에 고른 질문 / "이 tool을 내 data에도" (관찰만 늘고 질문은 안 열림) / 첫 아이디어에 빠지기
 
-⚠️ 윤리 신청은 첫 주에 시작. 더 열심히 해도 줄일 수 없는 유일한 단계
+## 2) Gap은 근거와 함께 {#w14-s2-2}
+
+Gap은 분야 지도가 있어야 보임. 최근 리뷰 2–3편 → 최근 3년 1차 논문 → 인용 따라가기 순서로 읽고, 분야 지도를 5–10줄로 쓰기
+
+| Gap 종류 | 이런 모습 | Sarcopenia 예 |
+|------------------|-------------------------|-------------------------------------|
+| 데이터가 없음 | 이 해상도·조직·시점이 아직 없음 | 노인 근육 cell type별 eQTL이 거의 없음 |
+| 결과가 다름 | 연구마다 결론이 다름 | 근량과 근력 GWAS가 다른 locus를 가리킴 (Jones 2021) |
+| 방법의 한계 | 지금 방법으로 구분 못 함 | bulk 근육 eQTL로는 satellite cell의 signal이 안 보임 |
+| 안 본 집단 | 인종·연령·질환 단계 | GWAS 대부분 EUR. 한국인 자료는 재현용 정도 |
+
+이 장에서 고른 gap 하나:
+
+> **ALM GWAS locus가 수백 개인데, 그 signal이 근육의 어느 cell type에서 어느 gene을 통해 작동하는지는 대부분 모른다.**
+
+-   ✅ gap마다 **왜 아직 열려 있는지**와 그걸 보여 주는 **논문 2편**을 같이 적기
+-   ⚠️ "아무도 안 했다"는 정말 찾아봤을 때만. 아니면 "거의 없다"와 그 논문들
+-   ✅ 반대 결과도 일부러 찾기: "failed to replicate", "no association"
 
 ------------------------------------------------------------------------
 
-# 3. 그림 계획 {#w14-s3}
+# 3. 질문 → 가설 → 예측 → 숨은 가정 {#w14-s3}
+
+질문은 "무엇이 궁금한가", 가설은 "답이 이럴 것이다", 예측은 "그렇다면 data에서 이게 보일 것이다"
+
+| 단계 | Sarcopenia 예 |
+|-----------|---------------------------------------------------|
+| Gap | ALM locus의 signal이 어느 cell type의 어느 gene으로 가는지 모름 |
+| 질문 | ALM risk variant는 근육의 어느 cell type에서 어느 gene의 발현을 바꿀까? |
+| 가설 | ALM heritability는 type II myofiber의 열린 chromatin에 몰려 있고, 상위 locus의 일부는 그 cell type에서 gene 발현을 낮춰 근량을 줄인다 |
+| 예측 | ① type II myofiber 특이 gene·peak에서 heritability enrichment가 다른 cell type보다 높다 ② 상위 locus 중 일부가 근육 eQTL과 colocalise하고 risk allele에서 발현이 낮다 |
+| 대안 가설 | signal은 근육이 아니라 뇌(운동 신경)나 결합조직에 몰려 있다 |
+
+-   ✅ **틀릴 수 있어야 함**: 어떤 결과면 틀렸다고 할지 미리. 여기선 "근육 cell type에서 enrichment가 없으면"
+-   ✅ 한 문장에 가설 하나. 예측은 data와 분석이 보이게
+
+**숨은 가정.** "당연히 그렇겠지" 하는 것을 다 적기. 이게 §5의 가정 표가 됨
+
+-   생물학적: risk variant는 대부분 gene 발현 조절로 작동한다 (GWAS hit의 약 90%가 non-coding, 🔗 [W3 §3.2](../part2/w3_gwas.qmd#w3-s3-2))
+-   생물학적: 근량 signal은 근육 안에서 작동한다
+-   기술적: 공개된 근육 scRNA·scATAC atlas가 있다
+-   기술적: 근육 eQTL의 sample 수로 colocalisation을 잡을 수 있다
+-   기술적: 고른 gene을 바꾸면 cell이나 mouse에서 근육 표현형이 보인다
+
+------------------------------------------------------------------------
+
+# 4. 파이프라인으로 설계하기 {#w14-s4}
+
+가설을 확인할 단계를 그림(§1) 순서대로 짬. 단계마다 **무슨 질문인지**, **예시에서 무엇이 나오는지**, **설계에서 정할 핵심 결정 하나**
+
+원칙 셋:
+
+-   ✅ **locus에서 출발**. 분석 단위가 disease → variant → gene으로 바뀌는 순서
+-   ✅ **tissue·cell type은 먼저**. gene을 보기 전에 정해야 coloc score와 expression score가 같은 정보를 두 번 세지 않음
+-   ✅ **NA와 0은 다름**. 자료가 없어 비운 칸은 분모에서 빼고 score / Max로 봄
+
+## 1) [1] Disease 정의와 summary statistics {#w14-s4-1}
+
+-   **질문**: 어떤 trait의, 어떤 GWAS인가?
+-   **예시**: primary trait = ALM (Pei 2020, EUR, 450,243명). validation trait = low grip strength (Jones 2021), walking pace. confounder trait = height, BMI
+-   **핵심 결정**: ⚠️ **근량과 근력을 따로 잡기.** ALM 하나만 두면 "근량 gene 표"가 되고 sarcopenia가 아님. ALM locus 상당수는 체격 locus라서 height·BMI와 같은 signal인지 열로 표시
+-   ✅ sumstats는 GRCh38, 같은 allele 기준으로 맞추고, h² z-score·LDSC intercept·유의 locus 수를 기록
+-   ⚠️ ALM, grip, pQTL이 모두 UK Biobank. "독립 재현"이라 부를 수 있는 건 FinnGen, EAS 자료 정도
+
+🔗 GWAS 읽기와 QC: [W3 §2](../part2/w3_gwas.qmd#w3-s2)
+
+## 2) [2A] Locus와 fine-mapping {#w14-s4-2}
+
+-   **질문**: 각 locus에서 원인일 수 있는 variant는 무엇인가?
+-   **예시**: locus 1 (chr2). SuSiE로 95% credible set에 variant 4개, 최고 PIP 0.62
+-   **핵심 결정**: **LD reference.** UKB GWAS라 UKB LD 행렬(사실상 in-sample)을 씀. 1000G EUR(503명)은 작아서 SuSiE에서 가짜 signal이 잘 나옴
+-   ✅ lead SNP 하나가 아니라 **credible set 전체와 PIP**를 넘겨야 뒤에서 annotation·QTL과 겹쳐 볼 수 있음
+-   ✅ 한 locus의 signal이 여럿이면 signal마다 따로. 결과표의 행은 **locus × gene**
+-   ⚠️ credible set이 50개를 넘으면 "해상도 낮음"으로 표시. 큰 set은 우연히 peak에 걸리는 variant가 많아짐
+
+🔗 fine-mapping과 credible set: [W3 §3.2](../part2/w3_gwas.qmd#w3-s3-2)
+
+## 3) [2B] Tissue와 cell type 판정 {#w14-s4-3}
+
+[2A]와 동시에 돌림. sumstats만 있으면 되니까
+
+-   **질문**: genetic signal이 몰린 tissue와 cell type은?
+-   **예시**: LDSC-SEG와 MAGMA 둘 다에서 skeletal muscle 유의 → 근육 atlas에서 scDRS로 type II myofiber 채택
+-   **핵심 결정**: ⚠️ **결과가 예상과 다를 수 있음.** sarcopenia는 근육이 아니라 뇌나 결합조직이 나올 수 있음. 그러면 그게 결과. 수동 지정(근육)과 다르면 둘 다 돌리고 기록
+-   ✅ tissue를 먼저, 그다음 그 tissue의 atlas에서 cell type. atlas에 없는 cell type은 찾을 수 없음
+-   ✅ 여기서 정한 것(채택 cell type, 그 cell type의 ATAC·QTL이 있는지)을 **context 기록**으로 남기고 [3], [4]가 읽음
+-   ⚠️ expression specificity 기반이라 인과가 아님. "signal이 몰린 cell type"까지
+
+🔗 cell type annotation과 donor 단위: [W5 §4](../part3/w5_scrna_qc.qmd#w5-s4), [W5 §5](../part3/w5_scrna_qc.qmd#w5-s5)
+
+## 4) [3] Variant function {#w14-s4-4}
+
+-   **질문**: credible set variant가 coding인가, 채택 cell type의 regulatory region에 있는가, allele에 따라 활성이 달라지는가?
+-   **예시**: locus 1의 variant 4개 중 coding은 없음. 3개가 type II myofiber ATAC peak 안. AlphaGenome 예측에서 1개가 상위 5% 효과
+-   **핵심 결정**: **어느 peak을 쓸지는 [2B]가 정함.** 채택 cell type의 scATAC이 없으면 그 칸은 0이 아니라 NA
+-   ✅ coding variant(missense, pLoF, splice)는 gene이 이미 정해져서 [5]로 바로 감. 같은 credible set에 regulatory variant가 있으면 둘 다 남김
+-   ✅ transcript는 MANE Select가 아니라 **채택 tissue에서 발현되는 isoform** 기준. 근육에서 쓰는 isoform이 다른 gene이 있음
+
+## 5) [4] Variant → gene {#w14-s4-5}
+
+여기서 분석 단위가 variant에서 gene으로 바뀜
+
+-   **질문**: 이 signal은 어느 gene의 발현·splicing·protein 변화와 같은 variant를 공유하는가? 방향은?
+-   **예시**: 근육 eQTL(GTEx, FUSION)과 coloc-SuSiE → GENE-A PP.H4 0.92. SMR로 risk allele에서 GENE-A 발현 감소. 같은 window의 GENE-B는 sQTL coloc만
+-   **핵심 결정**: **score에 쓰는 QTL context는 채택 tissue만.** 전 tissue 중 최대를 쓰면 context를 고른 의미가 없어짐. 다른 tissue 결과는 비교용 열로
+-   ✅ 방향은 score가 아니라 **열로** 남김. knockdown을 할지 overexpression을 할지 정하는 정보
+-   ⚠️ nearest gene과 Open Targets L2G는 비교용 열. L2G를 score에 넣으면 coloc을 두 번 셈
+
+🔗 colocalisation: [W3 §3.2](../part2/w3_gwas.qmd#w3-s3-2) · 효과 방향과 MR: [W12 §2.1](../part6/w12_network_drug.qmd#w12-s2-1)
+
+## 6) [5] Gene annotation {#w14-s4-6}
+
+locus window 안 모든 gene에 네 가지를 붙임. 서로 입력을 주고받지 않아 동시에 돌림
+
+| | 무엇 | 예시 (GENE-A) |
+|---|---------------|-----------------------------|
+| 5a | gene-level genetic evidence: rare variant burden, Mendelian gene, mouse phenotype | pLoF burden에서 grip strength 감소, KO mouse에서 grip 감소 |
+| 5b | 채택 cell type에서의 발현 (specificity와 검출률 같이) | type II myofiber에서 발현되고 특이적 |
+| 5c | 방향과 safety | 방향 "활성" (올려야 risk 감소). 활성할 gene이라 LoF 불내성은 위험 신호 아님 |
+| 5d | 실험·약물 접근성 | mouse ortholog, KO mouse, C2C12에서 발현, CDS 2.1 kb라 AAV 가능 |
+
+-   ✅ **근거가 없는 gene도 표에 남김.** [4]에서 놓쳤지만 burden으로 잡히는 gene을 살림
+-   ⚠️ 접근성(약물, AAV)은 causal 근거가 아님. 순위는 근거로 매기고 접근성은 고를 때 봄
+
+🔗 genetic support와 약물 표적 점검: [W12 §2](../part6/w12_network_drug.qmd#w12-s2), [W12 §3](../part6/w12_network_drug.qmd#w12-s3)
+
+## 7) [6] Scorecard와 Figure 1 {#w14-s4-7}
+
+-   **질문**: 어느 gene을 실험실로 보낼까?
+-   **핵심 결정**: ⚠️ **합친 점수를 만들지 않음.** NA 때문에 gene마다 Max가 달라 합친 점수끼리는 비교가 안 됨. 대신 **독립된 근거 종류의 수**로 등급
+    -   **A**: 서로 다른 근거 종류가 둘 이상 + 이 locus에 묶인 근거(coding variant 또는 QTL coloc)가 하나 이상
+    -   **B**: locus에 묶인 근거 한 종류
+    -   **C**: burden·Mendelian·mouse처럼 gene 자체의 근거만. window 안에 우연히 놓인 유명한 gene이 A가 되는 걸 막음
+-   ✅ 표는 둘. **내부용**은 원 수치와 0/1/NA 전부(다시 계산용), **공동연구용**은 B 이상만 등급·근거 요약·권장 실험으로
+-   ✅ 같은 disease에서 이미 알려진 gene이 상위에 나오는지가 pipeline의 **positive control**
+
+공동연구용 표의 모습 (지어낸 예):
+
+| locus | gene | 등급 | 근거 요약 | cell type | 방향 · 권장 실험 |
+|--------------|------------|:---:|-------------------------|------------|--------------------|
+| locus 1 (ALM, grip) | GENE-A | A | 근육 eQTL coloc + pLoF burden + KO mouse grip 감소 | type II myofiber | **활성**: overexpression |
+| | GENE-B | B | 근육 sQTL coloc | type II myofiber | **불일치**: 양쪽 다 |
+| locus 2 (ALM) | GENE-C | A | missense (PIP 0.71) + Mendelian myopathy gene | satellite cell | **근거 없음**: variant knock-in |
+| locus 4 (grip) | – | | B 이상 gene 없음 → "후보 없음" sheet | | |
+
+💡 locus 4처럼 **gene을 못 정한 locus도 결과**. 빼지 말고 따로 적기
+
+🔗 여러 층의 근거가 수렴하는지 보기: [W11 §3](../part6/w11_multiomics.qmd#w11-s3)
+
+------------------------------------------------------------------------
+
+# 5. 가정 표와 go/no-go {#w14-s5}
+
+§3에서 적은 숨은 가정마다 **위험도**와 **확인까지 걸리는 기간**을 매김
+
+| 가정 (sarcopenia) | 위험도 1–5 | 확인까지 | 어느 단계에서 |
+|-----------------------------------------|:---:|:---:|:---:|
+| ALM GWAS의 검정력이 충분하다 (h² z ≥ 4) | 1 | 2주 | [1] |
+| 근량 signal이 근육 cell type에 몰린다 | 3 | 2개월 | [2B] |
+| 근육 cell type scATAC이 공개돼 있다 | 3 | 1개월 | [2B] |
+| 근육 eQTL로 상위 locus 일부가 colocalise한다 | 3 | 4개월 | [4] |
+| A 등급 gene을 바꾸면 C2C12에서 표현형이 보인다 | 4 | 12개월 | wet lab |
+| 같은 효과가 mouse에서 재현된다 | 4 | 24개월 | wet lab |
+
+위험도: 1 거의 확실 · 2 그럴 것 · 3 반반 · 4 아마 아님 · 5 거의 안 됨. **내가 틀렸다는 쪽으로** 정직하게
+
+-   🚩 위험도 4–5를 1년 반 뒤에야 확인 / 4–5가 2–3개 넘음 / 위험한 가정이 줄줄이 / 쉬운 것만 먼저
+-   🟢 **가장 위험한 가정을 6개월 안에** / 결과가 여러 가지여도 의미가 있음 / A가 안 되면 B로 갈 길이 있음
+
+이 예에서 가장 먼저 확인할 것은 **"signal이 근육에 몰린다"**. 공개 data만으로 2개월이면 답이 나옴
+
+::: {.callout-tip collapse="true"}
+## go/no-go 한 장: [2B] tissue 판정
+
+| 칸 | 적을 것 |
+|-------|----------------------------------------------|
+| 질문 | ALM heritability가 skeletal muscle에 몰리는가? |
+| 방법 | GTEx v10 expression으로 LDSC-SEG + MAGMA gene-property |
+| go | 두 방법 모두에서 근육이 FDR 5% 안 → 근육 atlas로 cell type 판정 |
+| no-go | 근육이 안 나오고 뇌가 나옴 → 질문을 "운동 신경 cell type"으로 바꾸고 [3]의 peak과 [4]의 QTL을 뇌로 |
+| 기간 | 2개월 |
+
+no-go가 실패가 아님. 방향을 바꾸는 결과이고, 그 자체로 보고할 수 있음
+:::
+
+위험을 줄이는 방법: 확인을 앞당기기 · 후보 gene을 여러 개 · 질문을 조금 바꾸기 · 다른 data(EAS GWAS, 혈액 eQTL) · 보완 방법 더하기
+
+------------------------------------------------------------------------
+
+# 6. 결과를 미리 그려 보기 {#w14-s6}
 
 ![시작 전에 Figure 2를 설명 못 하면 질문이 아직 구체적이지 않은 것](../../../assets/img/w14/capstone_plan.svg){fig-align="center"}
 
-## 1) 근거 수준 정하기 {#w14-s3-1}
+분석 전에 그림 넷의 caption을 숫자만 비워 두고 쓰기. Sarcopenia 예에서는
+
+| 그림 | 보여 줄 것 | Caption 초안 |
+|------|----------------|--------------------------------------------------|
+| 1 | data와 흐름 | ALM GWAS (n = 450,243)의 \_\_개 locus에서 \_\_개 credible set을 만들었다 |
+| 2 | 답 | ALM heritability는 \_\_ cell type에 몰리고, \_\_개 locus에서 A 등급 gene \_\_개가 나왔다 |
+| 3 | 기전 | GENE-A의 risk allele은 type II myofiber에서 발현을 \_\_배 낮춘다 (locus 그림) |
+| 4 | 의미 | A 등급 gene \_\_개 중 \_\_개는 mouse ortholog와 KO가 있어 바로 실험할 수 있다 |
+
+## 1) 근거 수준 정하기 {#w14-s6-1}
 
 🔗 [W8 §3](../part4/w8_spatial_integration.qmd#w8-s3)의 evidence ladder: 기술 → 가설 → 일치 → 지지 → 입증
 
-전공의 프로젝트가 현실적으로 닿을 수 있는 단계는 **③ 일치**. 그렇다고 명시하고, ④나 ⑤로 올릴 실험을 제시하면 출판도 연구비 신청도 가능하고, 정직하기도 함
+-   이 파이프라인이 닿는 곳은 **③ 일치**. coloc, enrichment, burden이 같은 gene을 가리킨다는 것까지
+-   ④로 올리는 건 실험: GENE-A를 type II myofiber(또는 C2C12)에서 overexpression해서 근관 크기가 바뀌는지
+-   ⚠️ 문제는 ③에서 멈춘 게 아님. ③ 수준의 근거에 "GENE-A *drives* sarcopenia" 같은 ⑤ 수준의 동사를 쓰는 것
 
-⚠️ 심사에서 문제가 되는 건 ③에서 멈춘 게 아님. ③ 수준의 근거로 ⑤ 수준의 동사를 쓰는 것
-
-## 2) 음성 결과 {#w14-s3-2}
+## 2) 음성 결과 {#w14-s6-2}
 
 ::: {.callout-tip collapse="true"}
 ## 음성 결과 보고에 필요한 것
 
 "아무것도 못 찾았다"가 아니라:
 
--   ✅ 가설이 틀릴 수 있을 만큼 **구체적**이었음
--   ✅ 설계가 효과를 **검출할 수 있었음**: 어느 크기의 효과까지 검정력이 있었는지 명시
--   ✅ 측정은 제대로 됨: positive control이 예상대로 나옴
+-   ✅ 가설이 틀릴 수 있을 만큼 **구체적**이었음 ("근육 cell type에 enrichment")
+-   ✅ 설계가 효과를 **검출할 수 있었음**: h² z-score, locus 수, eQTL sample 수를 명시
+-   ✅ 측정은 제대로 됨: 이미 알려진 근육 gene이 예상대로 상위에 나옴 (positive control)
 -   ✅ 다음엔 뭘 다르게 할지 말할 수 있음
 
-p-value 하나 건진 낚시 연구보다 나은 기여. 그리고 14주 수업에선 훨씬 현실적인 목표
+"근량 signal은 근육이 아니라 뇌에 몰린다"도 완결된 결과
 :::
 
 ------------------------------------------------------------------------
 
-# 4. One-page protocol {#w14-s4}
+# 7. One-page protocol {#w14-s7}
 
-Data 만지기 전에 쓰기. 한 페이지, 제목 열 개
+Data 만지기 전에 쓰기. 한 페이지, 제목 열 개. 아래는 sarcopenia 예로 채운 것
 
 ```
-1. 질문          네 빈칸을 모두 채운 한 문장
-2. 중요성        진료에서 바뀔 의사결정
-3. 대상 집단     포함·제외 기준과 존재하는 환자 수
-4. 비교          집단 A 대 집단 B, 그리고 matching 방법
-5. 측정          플랫폼, assay, 정량할 대상
-6. n             반복 단위가 무엇인지 함께 명시  ⚠️
-7. 교란요인      batch, 채취 기관, tube 종류, 담당자와 대처 계획
-8. 분석          데이터를 보기 전 지금 결정한 일차 검정
-9. 그림          빈칸이 있는 문장으로 작성한 caption 네 개
-10. 중단 조건    무엇이 나오면 이 프로젝트를 포기할 것인가?
+1. 질문        ALM risk variant는 근육의 어느 cell type에서 어느 gene의 발현을 바꾸는가?
+2. 중요성      sarcopenia에 승인된 약이 없음. 실험할 gene 두세 개를 근거로 고르기
+3. 대상·data   ALM GWAS (Pei 2020), 검증 low grip strength (Jones 2021), walking pace
+4. 비교        채택 cell type vs 다른 cell type (enrichment), risk vs non-risk allele (QTL)
+5. 측정        credible set, cell type enrichment, PP.H4, burden p, mouse phenotype
+6. n           GWAS는 사람 450,243명. eQTL은 donor 수 (GTEx 근육 816명)  ⚠️ cell 수 아님
+7. 교란요인    체격(height, BMI) 공유 locus, UKB 표본 겹침, QTL ancestry 불일치
+8. 분석        [1]~[6] parameter를 지금 고정 (설계판에서 복사), 등급 기준 A/B/C
+9. 그림        §6의 caption 네 개
+10. 중단 조건  아래
 ```
 
 ::: {.callout-important collapse="true"}
 ## 10번 항목: 중단 기준
 
-어떤 결과가 나오면 멈출지 지금 정하기
+어떤 결과가 나오면 멈추거나 방향을 바꿀지 지금 정하기
 
--   "DV200이 적절한 block이 25개 미만이면 검정력이 부족하므로 중단"
--   "positive control이 안 갈리면 assay가 안 되는 것이므로 중단"
--   "효과가 X보다 작으면 진료를 바꿀 수 없으므로 중단"
+-   "ALM h² z-score가 4 미만이면 [2B] 판정이 의미가 없으므로 tissue를 수동 지정하고 그렇다고 밝힘"
+-   "근육이 FDR 5% 안에 안 들면 근육 cell type 가설은 버리고 나온 tissue로 질문을 바꿈"
+-   "A 등급 gene이 하나도 없으면 실험으로 넘기지 않고 '후보 없음'으로 보고"
+-   "알려진 근육 gene이 상위에 안 나오면 pipeline 설정부터 다시 봄"
 
 ⚠️ 미리 쓰면 protocol, 결과 보고 정하면 합리화
 :::
 
 ------------------------------------------------------------------------
 
-# 5. Workshop {#w14-s5}
+# 8. Workshop과 학기 정리 {#w14-s8}
 
-## 1) 짝 피드백 {#w14-s5-1}
+## 1) 짝 피드백 {#w14-s8-1}
 
--   ① **질문을 한 문장으로.** 상대가 다시 말해보기. 제대로 이해했나?
--   ② §2의 **어느 사분면**? 정직하게
--   ③ 답을 보여줄 **Figure 2를 종이에 그리기.** 축은?
--   ④ **n은?** unit of replication은?
--   ⑤ 예상 결과를 혼자서도 만들어낼 수 있는 **교란요인 하나**
+자기 disease 하나로 §1의 그림을 채워 오기. 짝과 바꿔 읽고:
+
+-   ① **질문을 한 문장으로.** 상대가 다시 말해보기
+-   ② **gap**과 근거 논문 2편은?
+-   ③ [2B]에서 **예상과 다른 tissue**가 나오면 어떻게 할지
+-   ④ **가장 위험한 가정**과 그걸 6개월 안에 확인할 방법
+-   ⑤ **n은?** unit of replication은?
 -   ⑥ **10번 (stopping rule)**: 뭐가 나오면 멈추나?
 
 ::: {.callout-warning collapse="true"}
 ## 흔한 실패 유형
 
--   ❌ **너무 넓음.** "면역 미세환경을 보고 싶어요". 비교가 나올 때까지 §1 적용
--   ❌ **n이 틀림.** "Cell이 40,000개예요". 환자는 몇 명? (🔗 [W5 §5](../part3/w5_scrna_qc.qmd#w5-s5))
--   ❌ **Data가 아직 없음.** "새로 검체를 모을게요". 6개월 안에 몇 개? 정직한 답은 대개 10개 미만
+-   ❌ **gene 목록에서 멈춤.** "후보 gene 50개를 찾았어요". 어느 cell type에서, 어느 방향으로? 실험 하나로 이어지게
+-   ❌ **tissue를 정하지 않음.** 전 tissue eQTL 중 최대를 쓰면 무엇이든 어딘가에서 colocalise함
+-   ❌ **n이 틀림.** "cell이 40,000개예요". donor는 몇 명? (🔗 [W5 §5](../part3/w5_scrna_qc.qmd#w5-s5))
+-   ❌ **위험한 가정을 마지막에.** mouse 실험이 되어야만 의미가 있는 설계
 :::
 
-## 2) 최종 발표 준비 {#w14-s5-2}
+## 2) 최종 발표 준비 {#w14-s8-2}
 
 **제출물:**
 
 -   ✅ 제목 열 개를 다 채운 one-page protocol
--   ✅ Figure 1(cohort) 초안, 대충이라도
+-   ✅ 자기 disease로 채운 §1 그림과 §5 가정 표
 -   ✅ Figure 2(답) 초안, 또는 숫자만 비워둔 caption
 -   ✅ 손으로 친 숫자 없이 render되는 Quarto 문서 (🔗 [W2 §3](../part1/w2_scripts_ai.qmd#w2-s3))
 -   ✅ Git 저장소에 올린 코드 (🔗 [W2 §4](../part1/w2_scripts_ai.qmd#w2-s4)). ⚠️ `.gitignore`에 `rawdata/` 포함
@@ -173,17 +367,15 @@ Data 만지기 전에 쓰기. 한 페이지, 제목 열 개
 **발표:** 15분 + 질의응답 5분
 
 ```
-배경                 2분   임상 문제
+배경                 2분   임상 문제와 gap
 질문                 1분   한 문장, 그리고 답할 수 있는 이유
-데이터와 방법        3분   가진 데이터, 수행한 분석, 제외한 항목
+설계와 데이터        3분   단계별 핵심 결정, 가장 위험한 가정
 결과               5–7분   그림 네 개, 그림마다 메시지 하나
-해석                 2분   근거 단계와 다음 단계로 올릴 방법
+해석                 2분   근거 단계와 다음 단계로 올릴 실험
 임상적 의미          1분   결과가 참이라면 무엇이 바뀌는가?
 ```
 
-------------------------------------------------------------------------
-
-# 6. 학기 정리 {#w14-s6}
+## 3) 학기 정리 {#w14-s8-3}
 
 이 수업을 시작할 땐 bulk RNA-seq을 돌려서 gene 목록을 만들 수 있었음
 
@@ -197,14 +389,14 @@ Data 만지기 전에 쓰기. 한 페이지, 제목 열 개
 -   Network hub가 논문 수 때문에 생긴 artifact임을 알아봄
 -   통계를 돌리기도 전에 잘못된 대조군을 찾아냄
 
-전부 코딩이 아니라 판단임. 그리고 남에게 맡길 수 없는 부분
+그리고 이 장에서 그걸 한 줄로 이음: **genome → variant → cell type → gene → 실험**
 
 ::: {.callout-tip collapse="true"}
 ## 세 가지 연구 습관
 
--   ✅ **Unit of replication이 뭔지 묻기.** 모든 논문, 모든 회의, 모든 설계에서. 이 분야에서 가장 쓸모 있는 질문 하나
--   ✅ data를 만들기 전에 **답이 이미 있는지 찾아보기.** 브라우저에서 한 시간씩 습관처럼. 연구비 하나를 통째로 아낀 경우도 있음
--   ✅ **Caption부터 쓰기.** 그림이든 논문이든 프로젝트든, 문장이 흐릿하면 작업도 흐릿해짐
+-   ✅ **Unit of replication이 뭔지 묻기.** 모든 논문, 모든 회의, 모든 설계에서
+-   ✅ data를 만들기 전에 **답이 이미 있는지 찾아보기.** Open Targets, GWAS Catalog, eQTL Catalogue에서 한 시간
+-   ✅ **Caption부터 쓰기.** 문장이 흐릿하면 작업도 흐릿해짐
 
 💡 하나 더: 결과가 너무 깔끔해 보이면, 가설이 틀렸을 때 이 설계가 뭘 만들어냈을지 물어보기
 :::
@@ -213,15 +405,14 @@ Data 만지기 전에 쓰기. 한 페이지, 제목 열 개
 
 # 📝 요약
 
--   쓸 수 있는 질문에는 **대상 집단, 비교, 측정값, 데이터 출처**가 들어 있음
--   ⚠️ 넷 중 하나라도 빠지면 관심사지 프로젝트가 아님
--   ✅ 가치도 높고 feasibility도 높은 사분면에서 시작: **outcome이 연결된 보관 검체**, 또는 **새 질문으로 다시 보는 공개 data**
--   ⚠️ 윤리 신청은 첫 주에. 줄일 수 없는 단계
--   ✅ **분석 전에 그림 네 개를 계획**: cohort · 답 · 기전 · 의미
--   ✅ 닿을 수 있는 **evidence ladder 단계**와, 한 단계 올려줄 실험을 명시
--   ✅ 가설이 구체적이고 설계가 효과를 검출할 수 있었다면 **음성 결과도 완결**
+-   ✅ 출발은 genome: **disease → variant → gene** 순서로 분석 단위가 바뀌고, 끝은 **실험할 수 있는 기전 가설**
+-   ✅ 주제는 아이디어 3–5개를 **성공 가능성 × 영향**으로 비교해서. gap은 **근거 논문과 함께**
+-   ✅ gap → 질문 → 가설 → 예측, 그리고 **숨은 가정**을 적기
+-   ✅ **tissue·cell type은 gene을 보기 전에** 정함. 같은 정보를 두 번 세지 않으려고
+-   ⚠️ **NA와 0은 다름.** 합친 점수 대신 **독립된 근거 종류의 수**로 등급
+-   ✅ **가장 위험한 가정을 가장 먼저**: sarcopenia라면 "signal이 근육에 몰린다"를 2개월 안에
+-   ✅ 파이프라인이 닿는 곳은 **③ 일치**. ④로 올릴 실험(방향에 맞춘 knockdown / overexpression)을 명시
 -   ⚠️ **"뭐가 나오면 그만둘지"**를 미리 쓰기. 나중에 정하면 합리화
--   ✅ 세 가지 습관: unit of replication 묻기, 답이 이미 있는지 확인, caption부터 쓰기
 
 ------------------------------------------------------------------------
 
@@ -229,32 +420,43 @@ Data 만지기 전에 쓰기. 한 페이지, 제목 열 개
 
 | 용어 | 한 줄 정의 |
 |-------------------------|-----------------------------------------|
-| Scoping | 넓은 관심사를 실제로 답할 수 있는 질문으로 좁히는 과정 |
-| Unit of replication | 독립적으로 반복할 수 있는 대상(대개 환자) |
-| Feasibility | 정해진 일정과 자원 안에서 필요한 데이터를 확보할 수 있는 정도 |
-| One-page protocol | 데이터를 다루기 전에 열 개 핵심 항목으로 작성하는 연구계획서 |
-| Stopping rule | 프로젝트를 중단하거나 방향을 바꾸게 할 결과를 미리 정한 기준 |
+| Research gap | 아직 답이 없는 곳. 왜 열려 있는지와 그걸 보여 주는 논문을 같이 적음 |
+| Hidden assumption | 가설 뒤에서 당연하다고 여기는 생물학적·기술적 전제 |
+| Go/no-go | 가장 위험한 가정을 확인하고 계속할지 방향을 바꿀지 미리 정한 기준 |
+| Unit of analysis | 그 단계에서 결과표의 한 행이 되는 단위 (disease, variant, gene) |
+| Credible set | 원인 variant를 정해진 확률(예: 95%)로 포함하는 가장 작은 variant 집합 |
+| Context (tissue, cell type) | genetic signal이 몰린 곳. 뒤 단계에서 쓸 ATAC과 QTL을 정함 |
+| Colocalisation | 두 signal(GWAS와 QTL)이 같은 원인 variant를 공유하는지 보는 분석 |
+| Evidence tier | 독립된 근거 종류의 수로 매긴 gene 등급 (A, B, C) |
+| Scorecard | locus × gene 행에 근거 항목을 0 / 1 / NA로 적은 표 |
+| Unit of replication | 독립적으로 반복할 수 있는 대상(대개 사람, donor) |
 | Evidence ladder | 기술 → 가설 → 일치함 → 지지됨 → 입증됨으로 근거 수준을 구분하는 체계 |
-| Positive control | 분석법이 제대로 작동했음을 보여 주는, 존재가 이미 확인된 신호 |
+| Positive control | 분석법이 제대로 작동했음을 보여 주는, 이미 알려진 신호 |
+| Stopping rule | 프로젝트를 중단하거나 방향을 바꾸게 할 결과를 미리 정한 기준 |
 | Pre-specification | 데이터를 보기 전에 분석 방법과 판단 기준을 미리 정해 두기 |
 
 ------------------------------------------------------------------------
 
 # ➕ 참고문헌
 
-### 연구 설계와 보고
+### 문제 고르기와 설계
 
+Fischbach MA. [*Problem choice and decision trees in science and engineering.*](https://doi.org/10.1016/j.cell.2024.03.012) Cell. 2024.\
 Lazic SE. [*Experimental Design for Laboratory Biologists.*](https://doi.org/10.1017/9781139696647) Cambridge University Press. 2016.\
-Collins GS, et al. [*TRIPOD: transparent reporting of a multivariable prediction model.*](https://doi.org/10.7326/M14-0697) Ann Intern Med. 2015.\
-Kilkenny C, et al. [*Improving bioscience research reporting: the ARRIVE guidelines.*](https://doi.org/10.1371/journal.pbio.1000412) PLoS Biol. 2010.
-
-### 프로젝트가 실패하는 이유
-
-Ioannidis JPA. [*Why most published research findings are false.*](https://doi.org/10.1371/journal.pmed.0020124) PLoS Med. 2005.\
-Ioannidis JPA, Bossuyt PMM. [*Waste, leaks, and failures in the biomarker pipeline.*](https://doi.org/10.1373/clinchem.2016.254649) Clin Chem. 2017.\
 Munafò MR, et al. [*A manifesto for reproducible science.*](https://doi.org/10.1038/s41562-016-0021) Nat Hum Behav. 2017.
+
+### Genome에서 target gene까지
+
+Liu H, et al. [*Kidney multiome-based genetic scorecard reveals convergent coding and regulatory variants.*](https://doi.org/10.1126/science.adp4753) Science. 2025.\
+Finucane HK, et al. [*Heritability enrichment of specifically expressed genes identifies disease-relevant tissues and cell types.*](https://doi.org/10.1038/s41588-018-0081-4) Nat Genet. 2018.\
+Wang G, et al. [*A simple new approach to variable selection in regression, with application to genetic fine mapping.*](https://doi.org/10.1111/rssb.12388) J R Stat Soc B. 2020.\
+Giambartolomei C, et al. [*Bayesian test for colocalisation between pairs of genetic association studies using summary statistics.*](https://doi.org/10.1371/journal.pgen.1004383) PLoS Genet. 2014.
+
+### 예시 (sarcopenia)
+
+Pei YF, et al. [*The genetic architecture of appendicular lean mass characterized by association analysis in the UK Biobank study.*](https://doi.org/10.1038/s42003-020-01334-0) Commun Biol. 2020.\
+Jones G, et al. [*Genome-wide meta-analysis of muscle weakness identifies 15 susceptibility loci in older men and women.*](https://doi.org/10.1038/s41467-021-20918-w) Nat Commun. 2021.
 
 ### 실무 자료
 
-Bryan J. [*Happy Git and GitHub for the useR.*](https://happygitwithr.com)\
-[Quarto publishing](https://quarto.org/docs/publishing/github-pages.html) · [Open Targets](https://platform.opentargets.org) · [CELLxGENE](https://cellxgene.cziscience.com) · [GEO](https://www.ncbi.nlm.nih.gov/geo/)
+[Open Targets](https://platform.opentargets.org) · [GWAS Catalog](https://www.ebi.ac.uk/gwas/) · [eQTL Catalogue](https://www.ebi.ac.uk/eqtl/) · [CELLxGENE](https://cellxgene.cziscience.com) · [Quarto publishing](https://quarto.org/docs/publishing/github-pages.html)

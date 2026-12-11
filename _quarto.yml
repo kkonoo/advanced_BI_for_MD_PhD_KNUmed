@@ -79,7 +79,7 @@ website:
           - href: chapters/part7/w13_visualization.qmd
             text: "W13. Interpretation & Visualisation"
           - href: chapters/part7/w14_project_design.qmd
-            text: "W14. Individual Project Design"
+            text: "W14. Research Design"
 
   sidebar:
     - id: english
@@ -129,7 +129,7 @@ website:
             - href: chapters/part7/w13_visualization.qmd
               text: "W13. Interpretation & Visualisation"
             - href: chapters/part7/w14_project_design.qmd
-              text: "W14. Individual Project Design"
+              text: "W14. Research Design"
     - id: korean
       style: "floating"
       search: true
@@ -177,7 +177,7 @@ website:
             - href: ko/chapters/part7/w13_visualization.qmd
               text: "W13. 해석과 시각화"
             - href: ko/chapters/part7/w14_project_design.qmd
-              text: "W14. 개인 프로젝트 설계"
+              text: "W14. 연구 설계"
 
   page-footer:
     left: "Copyright 2026, Eunji"
