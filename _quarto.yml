@@ -190,6 +190,8 @@ format:
       dark: darkly
     respect-user-color-scheme: true
     css: assets/html.css
+    filters:
+      - filters/table-widths.lua
     toc: true
     toc-depth: 4
     toc-title: "Contents"

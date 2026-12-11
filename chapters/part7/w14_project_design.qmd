@@ -225,12 +225,12 @@ Every gene in the locus window gets four annotations. They do not depend on each
 
 What the collaborator table looks like (invented example):
 
-| locus | gene | grade | evidence summary | cell type | direction · experiment |
-|--------------|------------|:---:|-------------------------|------------|--------------------|
-| locus 1 (ALM, grip) | GENE-A | A | muscle eQTL coloc + pLoF burden + weaker grip in KO mouse | type II myofiber | **activate**: overexpression |
-| | GENE-B | B | muscle sQTL coloc | type II myofiber | **discordant**: try both |
-| locus 2 (ALM) | GENE-C | A | missense (PIP 0.71) + Mendelian myopathy gene | satellite cell | **no evidence**: variant knock-in |
-| locus 4 (grip) | – | | no gene at B or above → "no candidate" sheet | | |
+| gene (locus) | grade | evidence summary | direction · experiment (cell type) |
+|------------|:---:|---------------------------|------------------------|
+| **GENE‑A** (locus 1: ALM, grip) | A | muscle eQTL coloc + pLoF burden + weaker grip in KO mouse | **activate**: overexpress in type II myofibers |
+| **GENE‑B** (locus 1) | B | muscle sQTL coloc | **discordant**: try both in type II myofibers |
+| **GENE‑C** (locus 2: ALM) | A | missense (PIP 0.71) + Mendelian myopathy gene | **no evidence**: variant knock‑in in satellite cells |
+| – (locus 4: grip) | | no gene at B or above → "no candidate" sheet | |
 
 💡 A locus where no gene could be chosen, like locus 4, **is also a result**. List it separately rather than dropping it.
 
@@ -242,16 +242,16 @@ What the collaborator table looks like (invented example):
 
 Give each hidden assumption from §3 a **risk** score and **the time until you can check it**.
 
-| Assumption (sarcopenia) | Risk 1–5 | Time to check | Step |
+| Assumption (sarcopenia) | Risk | Time to check | Step |
 |-----------------------------------------|:---:|:---:|:---:|
-| The ALM GWAS is well powered (h² z ≥ 4) | 1 | 2 weeks | [1] |
-| The lean mass signal is concentrated in muscle cell types | 3 | 2 months | [2B] |
-| Muscle cell type scATAC is publicly available | 3 | 1 month | [2B] |
-| Some top loci colocalize with muscle eQTL | 3 | 4 months | [4] |
-| Changing a grade A gene gives a phenotype in C2C12 | 4 | 12 months | wet lab |
-| The same effect replicates in mice | 4 | 24 months | wet lab |
+| The ALM GWAS is well powered (h² z ≥ 4) | 1 | 2 weeks | [1] |
+| The lean mass signal is concentrated in muscle cell types | 3 | 2 months | [2B] |
+| Muscle cell type scATAC is publicly available | 3 | 1 month | [2B] |
+| Some top loci colocalize with muscle eQTL | 3 | 4 months | [4] |
+| Changing a grade A gene gives a phenotype in C2C12 | 4 | 12 months | wet lab |
+| The same effect replicates in mice | 4 | 24 months | wet lab |
 
-Risk: 1 almost certain · 2 likely · 3 a coin flip · 4 probably not · 5 almost certainly not. Score honestly, **leaning toward being wrong**.
+Risk (1–5): 1 almost certain · 2 likely · 3 a coin flip · 4 probably not · 5 almost certainly not. Score honestly, **leaning toward being wrong**.
 
 -   🚩 A risk 4–5 assumption checked only after 18 months / more than 2–3 assumptions at risk 4–5 / risky assumptions chained one after another / easy things first
 -   🟢 **The riskiest assumption checked within six months** / several outcomes are all meaningful / if A fails there is a path to B

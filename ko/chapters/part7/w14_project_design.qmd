@@ -225,12 +225,12 @@ locus window 안 모든 gene에 네 가지를 붙임. 서로 입력을 주고받
 
 공동연구용 표의 모습 (지어낸 예):
 
-| locus | gene | 등급 | 근거 요약 | cell type | 방향 · 권장 실험 |
-|--------------|------------|:---:|-------------------------|------------|--------------------|
-| locus 1 (ALM, grip) | GENE-A | A | 근육 eQTL coloc + pLoF burden + KO mouse grip 감소 | type II myofiber | **활성**: overexpression |
-| | GENE-B | B | 근육 sQTL coloc | type II myofiber | **불일치**: 양쪽 다 |
-| locus 2 (ALM) | GENE-C | A | missense (PIP 0.71) + Mendelian myopathy gene | satellite cell | **근거 없음**: variant knock-in |
-| locus 4 (grip) | – | | B 이상 gene 없음 → "후보 없음" sheet | | |
+| gene (locus) | 등급 | 근거 요약 | 방향 · 권장 실험 (cell type) |
+|------------|:---:|---------------------------|------------------------|
+| **GENE‑A** (locus 1: ALM, grip) | A | 근육 eQTL coloc + pLoF burden + KO mouse grip 감소 | **활성**: type II myofiber에서 overexpression |
+| **GENE‑B** (locus 1) | B | 근육 sQTL coloc | **불일치**: type II myofiber에서 양쪽 다 |
+| **GENE‑C** (locus 2: ALM) | A | missense (PIP 0.71) + Mendelian myopathy gene | **근거 없음**: satellite cell에서 variant knock‑in |
+| – (locus 4: grip) | | B 이상 gene 없음 → "후보 없음" sheet | |
 
 💡 locus 4처럼 **gene을 못 정한 locus도 결과**. 빼지 말고 따로 적기
 
@@ -242,16 +242,16 @@ locus window 안 모든 gene에 네 가지를 붙임. 서로 입력을 주고받
 
 §3에서 적은 숨은 가정마다 **위험도**와 **확인까지 걸리는 기간**을 매김
 
-| 가정 (sarcopenia) | 위험도 1–5 | 확인까지 | 어느 단계에서 |
+| 가정 (sarcopenia) | 위험도 | 확인까지 | 단계 |
 |-----------------------------------------|:---:|:---:|:---:|
 | ALM GWAS의 검정력이 충분하다 (h² z ≥ 4) | 1 | 2주 | [1] |
 | 근량 signal이 근육 cell type에 몰린다 | 3 | 2개월 | [2B] |
 | 근육 cell type scATAC이 공개돼 있다 | 3 | 1개월 | [2B] |
 | 근육 eQTL로 상위 locus 일부가 colocalize한다 | 3 | 4개월 | [4] |
-| A 등급 gene을 바꾸면 C2C12에서 표현형이 보인다 | 4 | 12개월 | wet lab |
-| 같은 효과가 mouse에서 재현된다 | 4 | 24개월 | wet lab |
+| A 등급 gene을 바꾸면 C2C12에서 표현형이 보인다 | 4 | 12개월 | wet lab |
+| 같은 효과가 mouse에서 재현된다 | 4 | 24개월 | wet lab |
 
-위험도: 1 거의 확실 · 2 그럴 것 · 3 반반 · 4 아마 아님 · 5 거의 안 됨. **내가 틀렸다는 쪽으로** 정직하게
+위험도 (1–5): 1 거의 확실 · 2 그럴 것 · 3 반반 · 4 아마 아님 · 5 거의 안 됨. **내가 틀렸다는 쪽으로** 정직하게
 
 -   🚩 위험도 4–5를 1년 반 뒤에야 확인 / 4–5가 2–3개 넘음 / 위험한 가정이 줄줄이 / 쉬운 것만 먼저
 -   🟢 **가장 위험한 가정을 6개월 안에** / 결과가 여러 가지여도 의미가 있음 / A가 안 되면 B로 갈 길이 있음
