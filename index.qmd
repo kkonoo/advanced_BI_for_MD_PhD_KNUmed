@@ -53,7 +53,7 @@ This course is about the layer above it: **being able to tell when an omics resu
 | **Integration** | [W11](chapters/part6/w11_multiomics.qmd) | Multi-omics integration | MOFA+, mixOmics |
 |  | [W12](chapters/part6/w12_network_drug.qmd) | Network analysis & drug targets | STRING, igraph, Open Targets |
 | **Capstone** | [W13](chapters/part7/w13_visualization.qmd) | Interpretation & visualisation | ggplot2, clusterProfiler |
-|  | [W14](chapters/part7/w14_project_design.qmd) | Individual project design | — |
+|  | [W14](chapters/part7/w14_project_design.qmd) | Research design | — |
 
 ## Chapter structure
 

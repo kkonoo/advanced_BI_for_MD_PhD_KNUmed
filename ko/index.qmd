@@ -53,7 +53,7 @@ categories: [의학연구, 생물정보학, R, 오믹스]
 | **통합 분석** | [W11](chapters/part6/w11_multiomics.qmd) | Multi-omics integration | MOFA+, mixOmics |
 |  | [W12](chapters/part6/w12_network_drug.qmd) | Network analysis와 drug target | STRING, igraph, Open Targets |
 | **종합 프로젝트** | [W13](chapters/part7/w13_visualization.qmd) | 해석과 시각화 | ggplot2, clusterProfiler |
-|  | [W14](chapters/part7/w14_project_design.qmd) | 개인 프로젝트 설계 | — |
+|  | [W14](chapters/part7/w14_project_design.qmd) | 연구 설계 | — |
 
 W1–W14의 한국어 페이지가 모두 연결되었습니다.
 
